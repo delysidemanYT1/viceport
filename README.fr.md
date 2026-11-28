@@ -1,15 +1,15 @@
-# Catalogue VI
+# VicePort
 
 [English](README.md)
 
 Gestionnaire Windows indépendant pour les ports communautaires de GTA VI. Il regroupe les projets en développement, leurs installations, les versions et les mesures de performance documentées.
 
-[**Télécharger pour Windows x64**](https://github.com/delysidemanYT1/catalogue-vi/releases/latest) · [Signaler un problème](https://github.com/delysidemanYT1/catalogue-vi/issues/new/choose) · [Contribuer](CONTRIBUTING.md)
+[**Télécharger pour Windows x64**](https://github.com/delysidemanYT1/viceport/releases/latest) · [Signaler un problème](https://github.com/delysidemanYT1/viceport/issues/new/choose) · [Contribuer](CONTRIBUTING.md)
 
 ## Installer
 
-1. Dans **Releases**, télécharge le fichier **Catalogue-VI-…-Windows-x64.zip** de la dernière version.
-2. Extrais l’archive entière et ouvre **Catalogue VI.exe**. Le service et le dossier `Catalog` doivent rester à côté.
+1. Dans **Releases**, télécharge le fichier **VicePort-…-Windows-x64.zip** de la dernière version.
+2. Extrais l’archive entière et ouvre **VicePort.exe**. Garde **VicePort.Service.exe** et le dossier `Catalog` à côté.
 3. Pour utiliser un port, importe dans l’application ton propre dossier Xbox compatible. **Télécharger la démo** teste le transfert avec des données synthétiques.
 
 Le paquet vise Windows 10/11 x64 avec [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download-section). Le runtime .NET du service est inclus. Le ZIP est accompagné de son SHA-256. Cette version est distribuée sans signature de code.
@@ -30,7 +30,7 @@ Prérequis de développement sur Windows x64 : PowerShell 7, [SDK .NET 8](https
 
 ```powershell
 pwsh -File scripts/Build-Windows.ps1
-pwsh -File scripts/Test-Windows.ps1 -PackageDirectory artifacts/Catalogue-VI-0.6.1-Windows-x64
+pwsh -File scripts/Test-Windows.ps1 -PackageDirectory artifacts/VicePort-0.6.2-Windows-x64
 ```
 
 La compilation produit le ZIP et son empreinte dans `artifacts/`. Le test rapide vérifie le dialogue avec le service publié, la pause, la reprise et la fin d’un transfert de démonstration en utilisant un état isolé.
@@ -44,6 +44,6 @@ La compilation produit le ZIP et son empreinte dans `artifacts/`. Le test rapide
 
 ## Données locales
 
-L’application utilise `%LOCALAPPDATA%\CatalogueGtaVI` pour SQLite, les installations gérées, les profils, les journaux et les fichiers temporaires. Elle consulte les dépôts des ports et le [suivi GTA VI PC Race](https://vuyp.github.io/gta6-pc-race/). Les fichiers du jeu et les sauvegardes sont gérés sur le PC.
+L’application utilise `%LOCALAPPDATA%\VicePort` pour SQLite, les installations gérées, les profils, les journaux et les fichiers temporaires. Après une mise à niveau depuis Catalogue VI, VicePort réutilise le dossier `%LOCALAPPDATA%\CatalogueGtaVI` pour préserver les accès aux installations, aux sauvegardes et aux transferts en cours. Les fichiers du jeu et les sauvegardes restent sur le PC. L’application consulte les dépôts des ports et le suivi communautaire. [GTA VI PC Race](https://vuyp.github.io/gta6-pc-race/)
 
 Pour un transfert Xbox depuis une source que tu es autorisé à utiliser, consulte [la configuration locale](docs/configuration-locale.md). Pour ajouter des mesures ou proposer un port, consulte [le guide de contribution](CONTRIBUTING.md).

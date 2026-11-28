@@ -17,7 +17,7 @@ for (const icon of document.querySelectorAll("[data-icon]")) {
 }
 
 const service = (action, args = {}) => {
-  if (!platform) return Promise.reject(new Error("Ouvre Catalogue VI depuis son exécutable."));
+  if (!platform) return Promise.reject(new Error("Ouvre VicePort depuis son exécutable."));
   return platform.core.invoke("service", { action, args });
 };
 const pick = (directory, title, filters = [], defaultPath) =>

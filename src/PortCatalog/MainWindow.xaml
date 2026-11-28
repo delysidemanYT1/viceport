@@ -1,7 +1,7 @@
 <Window x:Class="PortCatalog.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Title="Catalogue GTA VI" Width="1210" Height="770" MinWidth="850" MinHeight="470"
+    Title="VicePort" Width="1210" Height="770" MinWidth="850" MinHeight="470"
     WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="14"
     Foreground="#EFF2FA" Background="#11141D" UseLayoutRounding="True" SnapsToDevicePixels="True">
     <Window.Resources>
@@ -160,9 +160,9 @@
                 <StackPanel Margin="0,20,0,0">
                     <StackPanel Orientation="Horizontal" Margin="3,0,0,23">
                         <Border Width="29" Height="29" Background="{StaticResource AccentSurface}" CornerRadius="7">
-                            <TextBlock Text="VI" Foreground="{StaticResource Accent}" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <TextBlock Text="VP" Foreground="{StaticResource Accent}" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
-                        <TextBlock Text="Catalogue VI" FontWeight="Bold" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="VicePort" FontWeight="Bold" Margin="7,0,0,0" VerticalAlignment="Center"/>
                     </StackPanel>
                     <Button x:Name="CatalogNav" Tag="Catalogue" Style="{StaticResource Nav}" Click="Navigate" AutomationProperties.Name="Catalogue">
                         <StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8FD;" Margin="0,0,9,0"/><AccessText Text="_Catalogue"/></StackPanel>

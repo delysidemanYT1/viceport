@@ -6,7 +6,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <AssemblyName>Catalogue GTA VI</AssemblyName>
+    <AssemblyName>VicePort.Wpf</AssemblyName>
+    <Product>VicePort</Product>
     <Version>0.2.0</Version>
   </PropertyGroup>
   <ItemGroup>

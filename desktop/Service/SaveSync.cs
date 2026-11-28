@@ -11,8 +11,12 @@ internal static class SaveSync
     private static readonly Regex Slot = new(@"\A(?:SARC[0-9]{4}|Player)~[0-9a-fA-F]{16}\z", RegexOptions.CultureInvariant);
     private static readonly UTF8Encoding Utf8 = new(false, true);
 
-    public static string Backups(string savesRoot) =>
-        Path.Combine(Path.GetDirectoryName(savesRoot)!, "Copies de sauvegardes Catalogue VI");
+    public static string Backups(string savesRoot)
+    {
+        var parent = Path.GetDirectoryName(savesRoot)!;
+        var previous = Path.Combine(parent, "Copies de sauvegardes Catalogue VI");
+        return Directory.Exists(previous) ? previous : Path.Combine(parent, "Copies de sauvegardes VicePort");
+    }
 
     public static async Task<SaveSyncResult> PrepareAsync(string destination, IEnumerable<string> sources,
         Action ensureIdle, CancellationToken token = default)

@@ -12,7 +12,16 @@ namespace PortCatalog;
 internal sealed class PortManager(StateStore db, string root, string library)
 {
     public static string DefaultLibrary => @"C:\Game\Ports GTA VI";
-    public static string DefaultRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CatalogueGtaVI");
+    public static string DefaultRoot
+    {
+        get
+        {
+            var current = Path.Combine(Local, "VicePort");
+            var previous = Path.Combine(Local, "CatalogueGtaVI");
+            // Installed profiles and pending transfers can contain absolute paths into the existing data directory.
+            return !Directory.Exists(current) && Directory.Exists(previous) ? previous : current;
+        }
+    }
     private static string Local => Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
 
     public PortInstall[] Installed(PortSpec port) => db.Get<PortInstall[]>("versions:" + port.Id) ?? [];
@@ -406,7 +415,7 @@ internal sealed class PortManager(StateStore db, string root, string library)
     private static async Task<JsonDocument?> GitHubAsync(string repo, string endpoint)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, $"https://api.github.com/repos/{repo}/{endpoint}");
-        request.Headers.UserAgent.ParseAdd("CatalogueGtaVI/0.1");
+        request.Headers.UserAgent.ParseAdd("VicePort/0.6.2");
         request.Headers.Accept.ParseAdd("application/vnd.github+json");
         using var response = await Transfers.Http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead);
         if (response.StatusCode == HttpStatusCode.NotFound) return null;

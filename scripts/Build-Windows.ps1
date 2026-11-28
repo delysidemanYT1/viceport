@@ -8,7 +8,7 @@ $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $config = Get-Content -LiteralPath (Join-Path $repo 'desktop/src-tauri/tauri.conf.json') -Raw | ConvertFrom-Json
 $output = [IO.Path]::GetFullPath($OutputDirectory)
-$name = "Catalogue-VI-$($config.version)-Windows-x64"
+$name = "VicePort-$($config.version)-Windows-x64"
 $package = Join-Path $output $name
 if (Test-Path -LiteralPath $package) {
     throw "Le dossier $package existe. Choisis un dossier de sortie vide pour éviter de mélanger des builds."
@@ -41,8 +41,8 @@ $manifest = Join-Path $repo 'desktop/src-tauri/Cargo.toml'
 $cargoOutput = Join-Path $repo 'desktop/src-tauri/target'
 & cargo build --release --locked --manifest-path $manifest --target-dir $cargoOutput
 if ($LASTEXITCODE -ne 0) { throw "La compilation de l’application Tauri a échoué ($LASTEXITCODE)." }
-Copy-Item -LiteralPath (Join-Path $cargoOutput 'release/catalogue-vi.exe') -Destination (Join-Path $package 'Catalogue VI.exe')
-foreach ($document in 'README.md', 'LICENSE') {
+Copy-Item -LiteralPath (Join-Path $cargoOutput 'release/viceport.exe') -Destination (Join-Path $package 'VicePort.exe')
+foreach ($document in 'README.md', 'README.fr.md', 'LICENSE') {
     Copy-Item -LiteralPath (Join-Path $repo $document) -Destination $package
 }
 

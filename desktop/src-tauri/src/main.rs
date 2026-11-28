@@ -16,7 +16,7 @@ struct Service {
 impl Service {
     fn open() -> Result<Self, String> {
         let directory = std::env::current_exe().map_err(|e| e.to_string())?;
-        let backend = directory.with_file_name("Catalogue.Service.exe");
+        let backend = directory.with_file_name("VicePort.Service.exe");
         let mut child = Command::new(&backend)
             .creation_flags(0x08000000)
             .stdin(Stdio::piped())
@@ -113,7 +113,7 @@ fn main() {
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![service, open_repository])
         .build(tauri::generate_context!())
-        .expect("impossible de démarrer Catalogue VI")
+        .expect("impossible de démarrer VicePort")
         .run(|app, event| {
             if let tauri::RunEvent::Exit = event {
                 let session = app.state::<Session>();

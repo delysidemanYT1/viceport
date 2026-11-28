@@ -85,7 +85,7 @@ internal sealed class LiveCatalogFeed
         {
             var previous = cache;
             using var request = new HttpRequestMessage(HttpMethod.Get, Endpoint);
-            request.Headers.UserAgent.ParseAdd("CatalogueVI/0.5");
+            request.Headers.UserAgent.ParseAdd("VicePort/0.6.2");
             if (EntityTagHeaderValue.TryParse(previous?.ETag, out var tag)) request.Headers.IfNoneMatch.Add(tag);
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
             timeout.CancelAfter(TimeSpan.FromSeconds(12));

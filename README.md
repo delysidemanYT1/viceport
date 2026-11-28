@@ -1,15 +1,15 @@
-# Catalogue VI
+# VicePort
 
 [Français](README.fr.md)
 
-Catalogue VI is an independent Windows launcher and manager for GTA VI community ports. Browse active projects, compare documented in-game benchmarks, and manage installed versions from one place.
+VicePort is an independent Windows launcher and manager for GTA VI community ports. Browse active projects, compare documented in-game benchmarks, and manage installed versions from one place.
 
-[**Download for Windows x64**](https://github.com/delysidemanYT1/catalogue-vi/releases/latest) · [Report an issue](https://github.com/delysidemanYT1/catalogue-vi/issues/new/choose) · [Contribute (French)](CONTRIBUTING.md)
+[**Download for Windows x64**](https://github.com/delysidemanYT1/viceport/releases/latest) · [Report an issue](https://github.com/delysidemanYT1/viceport/issues/new/choose) · [Contribute (French)](CONTRIBUTING.md)
 
 ## Install
 
-1. Download the latest **Catalogue-VI-…-Windows-x64.zip** from **Releases**.
-2. Extract the entire archive and open **Catalogue VI.exe**. Keep **Catalogue.Service.exe** and the `Catalog` directory beside it.
+1. Download the latest **VicePort-…-Windows-x64.zip** from **Releases**.
+2. Extract the entire archive and open **VicePort.exe**. Keep **VicePort.Service.exe** and the `Catalog` directory beside it.
 3. Import your own compatible Xbox game folder to use a port. Select **Télécharger la démo** to try a resumable download with sample data.
 
 The portable package targets Windows 10 and 11 x64 with the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download-section). It includes the .NET runtime used by the local service. Releases include a SHA-256 checksum for the ZIP. The executable is unsigned.
@@ -22,7 +22,7 @@ The portable package targets Windows 10 and 11 x64 with the [Microsoft Edge WebV
 - **Sauvegardes** syncs game progress across compatible profiles before the next launch. Close the running game before switching ports. Each profile keeps its own settings and cache, and overwritten save files are backed up. XCL uses separate save storage.
 - **Réglages** provides access to logs, benchmark imports, and transfer settings. The app refreshes public catalogue data at startup and every 15 minutes while it runs. It labels figures from the community tracker with their source.
 
-The application code and catalogue are MIT-licensed. Game executables, archives, torrents, game data, and saves are excluded from distribution. Ports and dependencies retain their own licenses. Catalogue VI is an independent community project and has no affiliation with Rockstar Games or Take-Two Interactive.
+The application code and catalogue are MIT-licensed. Game executables, archives, torrents, game data, and saves are excluded from distribution. Ports and dependencies retain their own licenses. VicePort is an independent community project and has no affiliation with Rockstar Games or Take-Two Interactive.
 
 ## Build from source
 
@@ -30,10 +30,10 @@ On Windows x64, install PowerShell 7, the [.NET 8 SDK](https://dotnet.microsoft.
 
 ```powershell
 pwsh -File scripts/Build-Windows.ps1
-pwsh -File scripts/Test-Windows.ps1 -PackageDirectory artifacts/Catalogue-VI-0.6.1-Windows-x64
+pwsh -File scripts/Test-Windows.ps1 -PackageDirectory artifacts/VicePort-0.6.2-Windows-x64
 ```
 
-The build script writes the ZIP and its checksum to `artifacts/`. The smoke test checks that the packaged service responds and that a demo transfer can pause, resume, and finish in an isolated profile. [Windows build and test results](https://github.com/delysidemanYT1/catalogue-vi/actions/workflows/windows.yml)
+The build script writes the ZIP and its checksum to `artifacts/`. The smoke test checks that the packaged service responds and that a demo transfer can pause, resume, and finish in an isolated profile. [Windows build and test results](https://github.com/delysidemanYT1/viceport/actions/workflows/windows.yml)
 
 | Directory | Contents |
 | --- | --- |
@@ -44,6 +44,6 @@ The build script writes the ZIP and its checksum to `artifacts/`. The smoke test
 
 ## Local data
 
-The app stores its SQLite database, managed installations, profiles, logs, and temporary files under `%LOCALAPPDATA%\CatalogueGtaVI`. It fetches public information from the port repositories and the community tracker. Your game files and saves stay on your PC. [GTA VI PC Race tracker](https://vuyp.github.io/gta6-pc-race/)
+The app stores its SQLite database, managed installations, profiles, logs, and temporary files under `%LOCALAPPDATA%\VicePort`. Upgrading from Catalogue VI keeps using the existing `%LOCALAPPDATA%\CatalogueGtaVI` directory so that installed versions, saves, and partial transfers remain accessible. The app fetches public information from the port repositories and the community tracker. Your game files and saves stay on your PC. [GTA VI PC Race tracker](https://vuyp.github.io/gta6-pc-race/)
 
 For downloads from an Xbox source you are authorized to use, see the [local configuration guide (French)](docs/configuration-locale.md). To contribute benchmarks or suggest a port, see the [contribution guide (French)](CONTRIBUTING.md).

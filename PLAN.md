@@ -10,5 +10,7 @@
 - [x] Publier le dépôt public et le paquet Windows x64.
 - [x] Vérifier le téléchargement public, son SHA-256 et la reprise de la démonstration.
 - [x] Vérifier la compilation et le test du paquet dans GitHub Actions.
+- [x] Renommer l’application, la documentation et le paquet Windows en VicePort.
+- [ ] Renommer le dépôt, publier la version VicePort et vérifier sa compatibilité avec l’installation précédente.
 
-[Version publique 0.6.1](https://github.com/delysidemanYT1/catalogue-vi/releases/tag/v0.6.1) · [Vérification Windows](https://github.com/delysidemanYT1/catalogue-vi/actions/runs/46156766788)
+[Version publique 0.6.1](https://github.com/delysidemanYT1/viceport/releases/tag/v0.6.1) · [Vérification Windows](https://github.com/delysidemanYT1/viceport/actions/runs/46156766788)

@@ -2,7 +2,7 @@
 
 La version publique démarre avec un transfert de démonstration. Pour importer une installation existante, sélectionne le dossier du jeu depuis l’écran d’accueil. Le catalogue contrôle la présence et la taille des fichiers et utilise les empreintes disponibles. Dans **Réglages**, tu peux choisir un exécutable source. **Installer l’exécutable** vérifie ce fichier puis le place dans le dossier sélectionné.
 
-Pour activer une source de téléchargement autorisée, crée `catalog.local.json` dans `%LOCALAPPDATA%\CatalogueGtaVI` et relance l’application. Les paramètres ci-dessous se trouvent directement à la racine de ce fichier JSON. L’inventaire de la version compatible reste dans le catalogue livré.
+Pour activer une source de téléchargement autorisée, crée `catalog.local.json` dans `%LOCALAPPDATA%\VicePort` et relance l’application. Pour une installation mise à niveau depuis Catalogue VI, utilise le dossier existant `%LOCALAPPDATA%\CatalogueGtaVI`. Les paramètres ci-dessous se trouvent directement à la racine de ce fichier JSON. L’inventaire de la version compatible reste dans le catalogue livré.
 
 | Champ | Contenu |
 | --- | --- |

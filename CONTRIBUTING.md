@@ -1,4 +1,4 @@
-# Contribuer à Catalogue VI
+# Contribuer à VicePort
 
 Ouvre une issue pour signaler un problème ou proposer un port. Pour un correctif, ouvre une pull request avec une description, le comportement attendu et les vérifications effectuées. Les changements de code passent par la compilation et le test Windows de GitHub Actions.
 

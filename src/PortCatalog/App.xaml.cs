@@ -31,7 +31,7 @@ public partial class App : Application
                 {
                     instance.Dispose();
                     instance = null;
-                    MessageBox.Show("Le catalogue est déjà ouvert.", "Catalogue GTA VI");
+                    MessageBox.Show("Le catalogue est déjà ouvert.", "VicePort");
                     Shutdown();
                     return;
                 }
@@ -43,7 +43,7 @@ public partial class App : Application
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"Impossible d’ouvrir le catalogue.\n\n{ex.Message}", "Catalogue GTA VI", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show($"Impossible d’ouvrir le catalogue.\n\n{ex.Message}", "VicePort", MessageBoxButton.OK, MessageBoxImage.Error);
             Shutdown(1);
         }
     }

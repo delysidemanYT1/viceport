@@ -6,17 +6,17 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $package = (Resolve-Path -LiteralPath $PackageDirectory).Path
-foreach ($file in 'Catalogue VI.exe', 'Catalogue.Service.exe', 'Catalog/catalog.json', 'Catalog/exemple-mesures.json') {
+foreach ($file in 'VicePort.exe', 'VicePort.Service.exe', 'Catalog/catalog.json', 'Catalog/exemple-mesures.json') {
     if (-not (Test-Path -LiteralPath (Join-Path $package $file) -PathType Leaf)) {
         throw "Fichier absent du paquet : $file"
     }
 }
 
-$root = Join-Path ([IO.Path]::GetTempPath()) "CatalogueVI-test-$([Guid]::NewGuid())"
+$root = Join-Path ([IO.Path]::GetTempPath()) "VicePort-test-$([Guid]::NewGuid())"
 $null = New-Item -ItemType Directory -Path $root
 @{ defaultPath = (Join-Path $root 'jeu-absent') } | ConvertTo-Json |
     Set-Content -LiteralPath (Join-Path $root 'catalog.local.json') -Encoding utf8
-$options = [Diagnostics.ProcessStartInfo]::new((Join-Path $package 'Catalogue.Service.exe'))
+$options = [Diagnostics.ProcessStartInfo]::new((Join-Path $package 'VicePort.Service.exe'))
 $options.ArgumentList.Add('--test-root')
 $options.ArgumentList.Add($root)
 $options.UseShellExecute = $false

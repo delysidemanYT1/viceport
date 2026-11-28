@@ -436,8 +436,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "catalogue-vi"
-version = "0.6.1"
+name = "viceport"
+version = "0.6.2"
 dependencies = [
  "serde_json",
  "tauri",

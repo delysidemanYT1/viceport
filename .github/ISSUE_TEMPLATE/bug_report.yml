@@ -1,11 +1,11 @@
 name: Signaler un problème
-description: Décrire un problème avec Catalogue VI
+description: Décrire un problème avec VicePort
 title: "[Bug] "
 body:
   - type: input
     id: version
     attributes:
-      label: Version de Catalogue VI et version de Windows
+      label: Version de VicePort et version de Windows
     validations:
       required: true
   - type: textarea
