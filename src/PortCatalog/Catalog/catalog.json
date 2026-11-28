@@ -1,0 +1,2124 @@
+{
+  "schema": 1,
+  "version": "2026.11.27.5",
+  "xbox": {
+    "id": "1.0.2.1",
+    "defaultPath": "C:\\Game\\GTA_VI\\GTA6.Xbox.v1.0.2.1",
+    "executable": "game_scarlett_master.exe",
+    "dataFiles": [
+      {
+        "path": "amd_fidelityfx_loader_xbox.dll",
+        "bytes": 13312
+      },
+      {
+        "path": "amd_fidelityfx_upscaler_xbox.dll",
+        "bytes": 786432
+      },
+      {
+        "path": "anim.rpf",
+        "bytes": 4407626384
+      },
+      {
+        "path": "appdata0.rpf",
+        "bytes": 8880
+      },
+      {
+        "path": "appxmanifest.xml",
+        "bytes": 3394
+      },
+      {
+        "path": "audio.rpf",
+        "bytes": 28543454672
+      },
+      {
+        "path": "Bink2Scarlett.dll",
+        "bytes": 255488
+      },
+      {
+        "path": "Catalog000.bin",
+        "bytes": 815104
+      },
+      {
+        "path": "common.rpf",
+        "bytes": 6642192
+      },
+      {
+        "path": "concrt140.dll",
+        "bytes": 298992
+      },
+      {
+        "path": "data/ttdb/graphics/ttdb_graphics.ttpf",
+        "bytes": 34411776
+      },
+      {
+        "path": "data/ttdb/interiors/ttdb_interiors_0_3.ttpf",
+        "bytes": 883202048
+      },
+      {
+        "path": "data/ttdb/interiors/ttdb_interiors_1_3.ttpf",
+        "bytes": 898113536
+      },
+      {
+        "path": "data/ttdb/interiors/ttdb_interiors_2_3.ttpf",
+        "bytes": 881431552
+      },
+      {
+        "path": "data/ttdb/interiors/ttdb_interiors_3_3.ttpf",
+        "bytes": 900875008
+      },
+      {
+        "path": "data/ttdb/lighting/lighting.ttpf",
+        "bytes": 151531776
+      },
+      {
+        "path": "data/ttdb/maps/ttdb_maps_0_7.ttpf",
+        "bytes": 1765679616
+      },
+      {
+        "path": "data/ttdb/maps/ttdb_maps_1_7.ttpf",
+        "bytes": 1746187776
+      },
+      {
+        "path": "data/ttdb/maps/ttdb_maps_2_7.ttpf",
+        "bytes": 1818806528
+      },
+      {
+        "path": "data/ttdb/maps/ttdb_maps_3_7.ttpf",
+        "bytes": 1787349760
+      },
+      {
+        "path": "data/ttdb/maps/ttdb_maps_4_7.ttpf",
+        "bytes": 1791670784
+      },
+      {
+        "path": "data/ttdb/maps/ttdb_maps_5_7.ttpf",
+        "bytes": 1840029440
+      },
+      {
+        "path": "data/ttdb/maps/ttdb_maps_6_7.ttpf",
+        "bytes": 1745923072
+      },
+      {
+        "path": "data/ttdb/maps/ttdb_maps_7_7.ttpf",
+        "bytes": 1755748608
+      },
+      {
+        "path": "data/ttdb/peds/decorations_0_3.ttpf",
+        "bytes": 494316032
+      },
+      {
+        "path": "data/ttdb/peds/decorations_1_3.ttpf",
+        "bytes": 510001152
+      },
+      {
+        "path": "data/ttdb/peds/decorations_2_3.ttpf",
+        "bytes": 491507456
+      },
+      {
+        "path": "data/ttdb/peds/decorations_3_3.ttpf",
+        "bytes": 497391360
+      },
+      {
+        "path": "data/ttdb/peds/peds_loose.ttpf",
+        "bytes": 135676160
+      },
+      {
+        "path": "data/ttdb/peds/ttdb_peds_0_3.ttpf",
+        "bytes": 953116416
+      },
+      {
+        "path": "data/ttdb/peds/ttdb_peds_1_3.ttpf",
+        "bytes": 965556736
+      },
+      {
+        "path": "data/ttdb/peds/ttdb_peds_2_3.ttpf",
+        "bytes": 937699072
+      },
+      {
+        "path": "data/ttdb/peds/ttdb_peds_3_3.ttpf",
+        "bytes": 957291520
+      },
+      {
+        "path": "data/ttdb/props/octa_imposters.ttpf",
+        "bytes": 983620352
+      },
+      {
+        "path": "data/ttdb/props/ttdb_props_0_3.ttpf",
+        "bytes": 1304458240
+      },
+      {
+        "path": "data/ttdb/props/ttdb_props_1_3.ttpf",
+        "bytes": 1256908800
+      },
+      {
+        "path": "data/ttdb/props/ttdb_props_2_3.ttpf",
+        "bytes": 1239990784
+      },
+      {
+        "path": "data/ttdb/props/ttdb_props_3_3.ttpf",
+        "bytes": 1328911616
+      },
+      {
+        "path": "data/ttdb/terrain/ttdb_terrain_0_7.ttpf",
+        "bytes": 2775084288
+      },
+      {
+        "path": "data/ttdb/terrain/ttdb_terrain_1_7.ttpf",
+        "bytes": 2739444480
+      },
+      {
+        "path": "data/ttdb/terrain/ttdb_terrain_2_7.ttpf",
+        "bytes": 2780145920
+      },
+      {
+        "path": "data/ttdb/terrain/ttdb_terrain_3_7.ttpf",
+        "bytes": 2718679808
+      },
+      {
+        "path": "data/ttdb/terrain/ttdb_terrain_4_7.ttpf",
+        "bytes": 2741339648
+      },
+      {
+        "path": "data/ttdb/terrain/ttdb_terrain_5_7.ttpf",
+        "bytes": 2674379008
+      },
+      {
+        "path": "data/ttdb/terrain/ttdb_terrain_6_7.ttpf",
+        "bytes": 2688808960
+      },
+      {
+        "path": "data/ttdb/terrain/ttdb_terrain_7_7.ttpf",
+        "bytes": 2828296704
+      },
+      {
+        "path": "data/ttdb/terrain/ttdb_terrain_image_based_0_1.ttpf",
+        "bytes": 1946070528
+      },
+      {
+        "path": "data/ttdb/terrain/ttdb_terrain_image_based_1_1.ttpf",
+        "bytes": 1890978048
+      },
+      {
+        "path": "data/ttdb/ui/platform.ttpf",
+        "bytes": 222976
+      },
+      {
+        "path": "data/ttdb/ui/ttdb_ui.ttpf",
+        "bytes": 845115648
+      },
+      {
+        "path": "data/ttdb/vehicles/ttdb_vehicles.ttpf",
+        "bytes": 195418624
+      },
+      {
+        "path": "data/ttdb/vehicles/ttdb_vehicles_loose_0_1.ttpf",
+        "bytes": 838474496
+      },
+      {
+        "path": "data/ttdb/vehicles/ttdb_vehicles_loose_1_1.ttpf",
+        "bytes": 890206208
+      },
+      {
+        "path": "data/ttdb/vfx/ttdb_vfx.ttpf",
+        "bytes": 238897664
+      },
+      {
+        "path": "data/ttdb/weapons/ttdb_weapons.ttpf",
+        "bytes": 1421518080
+      },
+      {
+        "path": "data/ttdb/weapons/weapon_liveries.ttpf",
+        "bytes": 739758848
+      },
+      {
+        "path": "data.rpf",
+        "bytes": 481544304
+      },
+      {
+        "path": "gameos.xvd",
+        "bytes": 348069888
+      },
+      {
+        "path": "layout_3202719e-b4b4-421c-9f8f-70d1c4a7d60b_xs.xml",
+        "bytes": 13698
+      },
+      {
+        "path": "levels.rpf",
+        "bytes": 76155065056
+      },
+      {
+        "path": "libHttpClient.GDK.dll",
+        "bytes": 975856
+      },
+      {
+        "path": "microsoft_gameconfig.bin",
+        "bytes": 8192
+      },
+      {
+        "path": "MicrosoftGame.Config",
+        "bytes": 2542
+      },
+      {
+        "path": "movies.rpf",
+        "bytes": 8832481776
+      },
+      {
+        "path": "msvcp140.dll",
+        "bytes": 565232
+      },
+      {
+        "path": "msvcp140_1.dll",
+        "bytes": 26104
+      },
+      {
+        "path": "msvcp140_2.dll",
+        "bytes": 187888
+      },
+      {
+        "path": "msvcp140_atomic_wait.dll",
+        "bytes": 57312
+      },
+      {
+        "path": "msvcp140_codecvt_ids.dll",
+        "bytes": 22008
+      },
+      {
+        "path": "navmeshes.rpf",
+        "bytes": 6707512496
+      },
+      {
+        "path": "pack/core_bvh4/core_bvh4.rpf",
+        "bytes": 8297921520
+      },
+      {
+        "path": "pack/core_licenses/core_licenses_data.rpf",
+        "bytes": 13536
+      },
+      {
+        "path": "pack/core_restofworld/core_restofworld.rpf",
+        "bytes": 1295760752
+      },
+      {
+        "path": "pack/core_restofworld/data/ttdb/peds/ttdb_peds.ttpf",
+        "bytes": 24529408
+      },
+      {
+        "path": "pack/core_restofworld/data/ttdb/props/ttdb_props.ttpf",
+        "bytes": 35286784
+      },
+      {
+        "path": "pack/core_restofworld/data/ttdb/textures_loose.ttpf",
+        "bytes": 21081856
+      },
+      {
+        "path": "pack/core_restofworld/data/ttdb/ui/ttdb_ui.ttpf",
+        "bytes": 4729600
+      },
+      {
+        "path": "pack/core_restofworld/data/ttdb/vfx/ttdb_vfx.ttpf",
+        "bytes": 3129600
+      },
+      {
+        "path": "pack/core_restofworld001/core_restofworld001.rpf",
+        "bytes": 791984
+      },
+      {
+        "path": "pack/core_restofworld001/data/ttdb/ui/ttdb_ui.ttpf",
+        "bytes": 38656
+      },
+      {
+        "path": "pack/shared_minigame000/data/ttdb/maps/ttdb_maps.ttpf",
+        "bytes": 193522176
+      },
+      {
+        "path": "pack/shared_minigame000/data/ttdb/terrain/ttdb_terrain_image_based.ttpf",
+        "bytes": 1427712
+      },
+      {
+        "path": "pack/shared_minigame000/shared_minigame000.rpf",
+        "bytes": 810581008
+      },
+      {
+        "path": "pack/shared_minigame000_bvh4/shared_minigame000_bvh4.rpf",
+        "bytes": 61987040
+      },
+      {
+        "path": "pack/story000/data/ttdb/maps/ttdb_maps.ttpf",
+        "bytes": 697378560
+      },
+      {
+        "path": "pack/story000/data/ttdb/terrain/ttdb_terrain_image_based.ttpf",
+        "bytes": 222333440
+      },
+      {
+        "path": "pack/story000/data/ttdb/vfx/ttdb_vfx.ttpf",
+        "bytes": 3357184
+      },
+      {
+        "path": "pack/story000/story000.rpf",
+        "bytes": 20022508672
+      },
+      {
+        "path": "pack/story000/story000_script.rpf",
+        "bytes": 78023728
+      },
+      {
+        "path": "pack/story000_bvh4/story000_bvh4.rpf",
+        "bytes": 5632
+      },
+      {
+        "path": "pack/story000_restofworld/story000_restofworld.rpf",
+        "bytes": 198354992
+      },
+      {
+        "path": "packs.rpf",
+        "bytes": 4798213264
+      },
+      {
+        "path": "resources.pri",
+        "bytes": 1152
+      },
+      {
+        "path": "script.rpf",
+        "bytes": 4358960
+      },
+      {
+        "path": "shaders.rpf",
+        "bytes": 411695600
+      },
+      {
+        "path": "textures.rpf",
+        "bytes": 192585024
+      },
+      {
+        "path": "Update.alignmentchunk",
+        "bytes": 1
+      },
+      {
+        "path": "vccorlib140.dll",
+        "bytes": 336888
+      },
+      {
+        "path": "vcomp140.dll",
+        "bytes": 72176
+      },
+      {
+        "path": "vcruntime140.dll",
+        "bytes": 97776
+      },
+      {
+        "path": "vcruntime140_1.dll",
+        "bytes": 37848
+      },
+      {
+        "path": "XboxBvhBuilder.dll",
+        "bytes": 884224
+      },
+      {
+        "path": "xbs_logo_150.png",
+        "bytes": 54536
+      },
+      {
+        "path": "xbs_logo_44.png",
+        "bytes": 7102
+      },
+      {
+        "path": "xbs_logo_480.png",
+        "bytes": 404663
+      },
+      {
+        "path": "xbs_logo_store.png",
+        "bytes": 29356
+      },
+      {
+        "path": "xbs_splash.png",
+        "bytes": 2507194
+      },
+      {
+        "path": "XCurl.dll",
+        "bytes": 199152
+      }
+    ],
+    "executableFile": {
+      "path": "game_scarlett_master.exe",
+      "bytes": 120181760,
+      "sha256": "E95020B2FA4A721DB3DF59FDECF75621730AC559D8835252F6C3B658D5A08993"
+    }
+  },
+  "demo": {
+    "id": "demo-1",
+    "executable": "demo-runtime.bin",
+    "dataFiles": [
+      {
+        "path": "data/demo.dat",
+        "bytes": 6291456,
+        "sha256": "b69dae56a14d1a8314ed40664c4033ea0a550eea2673e04df42a66ac6b9faf2c"
+      }
+    ],
+    "executableFile": {
+      "path": "demo-runtime.bin",
+      "bytes": 524288,
+      "sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541"
+    },
+    "data": {
+      "uri": "demo://fixture/data.zip",
+      "format": "zip"
+    },
+    "binary": {
+      "uri": "demo://fixture/demo-runtime.bin",
+      "format": "file"
+    }
+  },
+  "ports": [
+    {
+      "id": "coldfox",
+      "name": "Cold Fox original",
+      "author": "codec-d",
+      "repository": "https://github.com/codec-d/cool_fox",
+      "releaseRepo": null,
+      "adapter": "coldfox",
+      "localVersion": "f4b48ad",
+      "localFolder": "ColdFox",
+      "libraryMarker": "Cold Fox (codec-d)",
+      "gpus": [
+        "RTX 5070 Ti"
+      ],
+      "prerequisites": "Windows x64, CPU AVX2, GPU Direct3D 12. Runtime fourni par le paquet ou l’installation locale.",
+      "options": [
+        "Profil Series S",
+        "Résolution de sortie"
+      ],
+      "knownIssues": [
+        "Textures tardives",
+        "Couleurs incorrectes signalées",
+        "Chutes observées en rotation rapide"
+      ],
+      "packages": [],
+      "description": "Compilateur de shaders et couche de compatibilité issus de VIctory. Version Series S utilisée pour les essais locaux.",
+      "milestone": "Scène 3D",
+      "vendors": [
+        "NVIDIA"
+      ],
+      "installNote": "Le dépôt d’origine est indisponible. La version locale reste utilisable si elle est déjà importée."
+    },
+    {
+      "id": "doubleghosty",
+      "name": "Cold Fox · DoubleGhosty",
+      "author": "DoubleGhosty",
+      "repository": "https://github.com/DoubleGhosty/cool_fox",
+      "releaseRepo": "DoubleGhosty/cool_fox",
+      "adapter": "doubleghosty",
+      "localVersion": "28ebb28",
+      "localFolder": "ColdFox-DoubleGhosty",
+      "libraryMarker": "Cold Fox (DoubleGhosty)",
+      "gpus": [
+        "RTX 5070 Ti"
+      ],
+      "prerequisites": "Windows x64, CPU AVX2, GPU Direct3D 12. Runtime fourni par le paquet ou l’installation locale.",
+      "options": [
+        "Profil Series X",
+        "Sortie 1080p",
+        "Attente des textures et lecture de l’eau"
+      ],
+      "knownIssues": [
+        "Eau défectueuse signalée",
+        "Chutes et faible débit en jeu",
+        "Écran noir temporaire au démarrage signalé"
+      ],
+      "packages": [],
+      "description": "Continuation communautaire de Cold Fox. Le profil local utilise les lectures de textures et un éclairage ambiant constant.",
+      "milestone": "Jouabilité rapportée",
+      "vendors": [
+        "NVIDIA"
+      ],
+      "sourceBuild": {
+        "version": "42b95b9",
+        "revision": 1,
+        "commit": "42b95b990f2dd05c34cf174f35b81df07a714cd7",
+        "cargoArgs": [
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "victory"
+        ],
+        "runtime": {
+          "path": "target/release/victory.exe",
+          "args": [
+            "run",
+            "{exe}",
+            "--execute",
+            "--console",
+            "series-s"
+          ],
+          "environment": {
+            "VICTORY_TEXTURE_BACK": "1",
+            "VICTORY_TEXTURE_NO_WAIT": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "belobug",
+      "name": "VIctory · Belobug",
+      "author": "Belobug",
+      "repository": "https://github.com/Belobug/VIctory-Belobug-AMD",
+      "releaseRepo": "Belobug/VIctory-Belobug-AMD",
+      "adapter": "belobug",
+      "localVersion": "cd8dfc0",
+      "localFolder": "VIctory-Belobug-AMD",
+      "libraryMarker": "VIctory (Belobug-AMD)",
+      "gpus": [
+        "RTX 5070 Ti · profil local sans mesure",
+        "RX 9060 XT 16 Go · rapport externe",
+        "RX 7900 XTX 24 Go",
+        "Intel Arc B580 · essai au menu"
+      ],
+      "prerequisites": "Windows x64, CPU AVX2, GPU Direct3D 12. Runtime fourni par le paquet ou l’installation locale.",
+      "options": [
+        "Profil Safe 1080p",
+        "Adaptateur RTX 5070 Ti",
+        "Ray tracing et FSR selon la version du port"
+      ],
+      "knownIssues": [
+        "Rendu et performances à mesurer sur ce PC",
+        "Éclairage irrégulier en intérieur rapporté sur AMD",
+        "Textures tardives et objets distants qui clignotent signalés par le projet"
+      ],
+      "packages": [],
+      "description": "Branche VIctory axée sur les Radeon. Elle dispose d’un profil local NVIDIA et de rapports détaillés sur plusieurs RX.",
+      "milestone": "Jouabilité rapportée",
+      "vendors": [
+        "AMD",
+        "NVIDIA",
+        "Intel"
+      ],
+      "sourceBuild": {
+        "version": "4eb6cfd",
+        "revision": 1,
+        "commit": "4eb6cfdf9e61cb112f1f811344ec0dd309eddd6c",
+        "cargoArgs": [
+          "build",
+          "--locked",
+          "--profile",
+          "diag",
+          "-p",
+          "victory",
+          "--features",
+          "diagnostics"
+        ],
+        "runtime": {
+          "path": "target/diag/victory.exe",
+          "args": [
+            "run",
+            "{exe}",
+            "--execute",
+            "--console",
+            "series-s"
+          ]
+        }
+      }
+    },
+    {
+      "id": "vicetay",
+      "name": "Vice-Tay",
+      "author": "TaynanGT",
+      "repository": "https://github.com/TaynanGT/Vice-Tay",
+      "adapter": "runtime",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [
+        "RTX 4090 24 Go"
+      ],
+      "prerequisites": "Windows x64 · Direct3D 12 · Git, Rust/Cargo et outils C++ de Visual Studio pour la compilation.",
+      "options": [
+        "Series S",
+        "DLSS",
+        "Génération d’images expérimentale"
+      ],
+      "knownIssues": [
+        "Le dépôt signale un débit sous 30 FPS dans le monde.",
+        "La mémoire augmente pendant certains essais prolongés."
+      ],
+      "packages": [],
+      "description": "Fork VIctory optimisé sur RTX 4090. Le test documenté couvre le prologue, le bateau et l’île à pied.",
+      "milestone": "Jouabilité rapportée",
+      "vendors": [
+        "NVIDIA"
+      ],
+      "platform": "Xbox Series → Windows",
+      "releaseRepo": "TaynanGT/Vice-Tay",
+      "sourceBuild": {
+        "version": "2776268",
+        "revision": 1,
+        "commit": "277626893291eca546ff902fb9fe3ec796200c9f",
+        "cargoArgs": [
+          "build",
+          "--locked",
+          "--profile",
+          "diag",
+          "-p",
+          "victory",
+          "--features",
+          "diagnostics"
+        ],
+        "runtime": {
+          "path": "target/diag/victory.exe",
+          "args": [
+            "run",
+            "{exe}",
+            "--execute",
+            "--console",
+            "series-s"
+          ]
+        }
+      }
+    },
+    {
+      "id": "vilocity",
+      "name": "Vilocity",
+      "author": "voidopcode",
+      "repository": "https://github.com/voidopcode/vilocity",
+      "adapter": "runtime",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [
+        "RTX 5080"
+      ],
+      "prerequisites": "Plateforme · Xbox Series → Windows. Prérequis de compilation dans le dépôt.",
+      "options": [
+        "DLSS",
+        "Series S et Series X"
+      ],
+      "knownIssues": [
+        "Ray tracing essayé à 3–5 FPS.",
+        "Des variantes d’éclairage testées ont produit des blocs sur l’eau ou les cheveux."
+      ],
+      "packages": [
+        {
+          "version": "v0.1.76",
+          "revision": 1,
+          "runtime": {
+            "path": "vilocity-native.exe",
+            "args": [
+              "run",
+              "{exe}",
+              "--execute",
+              "--console",
+              "series-s"
+            ],
+            "environment": {
+              "VILOCITY_CACHE_DIR": "{cache}",
+              "VILOCITY_DATA_DIR": "{data}",
+              "VILOCITY_GAME_DIR": "{build}"
+            }
+          },
+          "package": {
+            "uri": "https://github.com/voidopcode/vilocity/releases/download/v0.1.76/vilocity-native-v0.1.76-windows-x64.zip",
+            "format": "zip",
+            "bytes": 4276001,
+            "sha256": "c329f466f15391a17354145877f4de11031429923e01e91273e6e5750a0e1efc"
+          }
+        }
+      ],
+      "description": "Runtime indépendant et traducteur D3D12. Le développeur publie un trajet scripté dans une scène de jour.",
+      "milestone": "Jouabilité rapportée",
+      "vendors": [
+        "NVIDIA"
+      ],
+      "platform": "Xbox Series → Windows",
+      "releaseRepo": "voidopcode/vilocity"
+    },
+    {
+      "id": "victory-nvidia",
+      "name": "VIctory-NVIDIA",
+      "author": "trustno1-coder",
+      "repository": "https://github.com/trustno1-coder/VIctory-NVIDIA",
+      "adapter": "trustno1",
+      "localVersion": "d12eb1b",
+      "localFolder": "VIctory-NVIDIA-Ports/Trustno1-Foxhound",
+      "libraryMarker": "VIctory NVIDIA (Trustno1)",
+      "gpus": [
+        "RTX 5070 12 Go"
+      ],
+      "prerequisites": "Plateforme · Xbox Series → Windows. Prérequis de compilation dans le dépôt.",
+      "options": [
+        "DLSS Qualité",
+        "Frame Generation",
+        "Éclairage de l’eau"
+      ],
+      "knownIssues": [
+        "Ray tracing expérimental et rendu incorrect sur ce profil.",
+        "Hésitations à la première compilation.",
+        "Sans le mode d’éclairage de l’eau, elle est plus sombre et plus bleue."
+      ],
+      "packages": [],
+      "description": "Branche NVIDIA passée sur Foxhound. Le rapport distingue les images rendues de celles générées.",
+      "milestone": "Jouabilité rapportée",
+      "vendors": [
+        "NVIDIA"
+      ],
+      "platform": "Xbox Series → Windows",
+      "releaseRepo": "trustno1-coder/VIctory-NVIDIA",
+      "sourceBuild": {
+        "version": "d12eb1b",
+        "revision": 1,
+        "commit": "d12eb1b23da4cad2f551a3dd49e82a87e564122a",
+        "cargoArgs": [
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "victory"
+        ],
+        "runtime": {
+          "path": "target/release/victory.exe",
+          "args": [
+            "run",
+            "{exe}",
+            "--execute",
+            "--console",
+            "series-s"
+          ]
+        }
+      }
+    },
+    {
+      "id": "foxhound",
+      "name": "Foxhound",
+      "author": "readmet3xt-lab",
+      "repository": "https://github.com/readmet3xt-lab/foxhound",
+      "adapter": "runtime",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [
+        "RTX 4070 SUPER"
+      ],
+      "prerequisites": "Plateforme · Xbox Series → Windows. Prérequis de compilation dans le dépôt.",
+      "options": [
+        "DLSS Super Resolution",
+        "DLSS Frame Generation"
+      ],
+      "knownIssues": [
+        "Réfraction de chaleur omise.",
+        "Saccades possibles aux changements de scène.",
+        "L’eau reflète le ciel, sans reflet des bateaux ni des îles dans le rapport cité."
+      ],
+      "packages": [
+        {
+          "version": "v0.2.0-pre.5",
+          "revision": 1795863479,
+          "runtime": {
+            "path": "victory.exe",
+            "args": [
+              "run",
+              "{exe}",
+              "--execute",
+              "--console",
+              "series-s"
+            ],
+            "requiredFiles": [
+              "Foxhound.exe"
+            ]
+          },
+          "package": {
+            "uri": "https://github.com/readmet3xt-lab/foxhound/releases/download/v0.2.0-pre.5/foxhound-windows-x64.zip",
+            "format": "zip",
+            "bytes": 4278401,
+            "sha256": "cd09f2c39ad8848bacba9054becd90e27bfbdd6d1f3dcb9f71ae2bef2e4224d1"
+          }
+        },
+        {
+          "version": "v0.2.0-pre.2",
+          "revision": 1,
+          "runtime": {
+            "path": "victory.exe",
+            "args": [
+              "run",
+              "{exe}",
+              "--execute",
+              "--console",
+              "series-s"
+            ],
+            "requiredFiles": [
+              "Foxhound.exe"
+            ]
+          },
+          "package": {
+            "uri": "https://github.com/readmet3xt-lab/foxhound/releases/download/v0.2.0-pre.2/foxhound-windows-x64.zip",
+            "format": "zip",
+            "bytes": 4228609,
+            "sha256": "455dc0d6660bf71fe6852c8487b09a6b0a39512f40bcc3bb9a509dfe82815435"
+          }
+        }
+      ],
+      "description": "Base Series X 1440p de VIctory-NVIDIA. Intègre NVIDIA Streamline au chargement.",
+      "milestone": "Jouabilité rapportée",
+      "vendors": [
+        "NVIDIA"
+      ],
+      "platform": "Xbox Series → Windows",
+      "releaseRepo": "readmet3xt-lab/foxhound",
+      "followPackageAsset": "foxhound-windows-x64.zip"
+    },
+    {
+      "id": "avatarmanz",
+      "name": "VIctory-7900XTX",
+      "author": "avatarmanz",
+      "repository": "https://github.com/avatarmanz/VIctory-7900XTX",
+      "adapter": "runtime",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [
+        "RX 7900 XTX 24 Go"
+      ],
+      "prerequisites": "Windows x64 · Direct3D 12 · Git, Rust/Cargo et outils C++ de Visual Studio pour la compilation.",
+      "options": [
+        "Series S et Series X",
+        "Ray tracing",
+        "FSR"
+      ],
+      "knownIssues": [
+        "Textures et modèles longtemps à leur niveau de détail le plus bas au démarrage.",
+        "Structures ray tracing de certains objets en mouvement incomplètes."
+      ],
+      "packages": [],
+      "description": "Branche RDNA 3 qui travaille le rendu et le coût de soumission des images.",
+      "milestone": "Jouabilité rapportée",
+      "vendors": [
+        "AMD"
+      ],
+      "platform": "Xbox Series → Windows",
+      "releaseRepo": "avatarmanz/VIctory-7900XTX",
+      "sourceBuild": {
+        "version": "014d52d",
+        "revision": 1,
+        "commit": "014d52dedf837d1ac660a0bd256c4704be9eeb40",
+        "cargoArgs": [
+          "build",
+          "--locked",
+          "--profile",
+          "diag",
+          "-p",
+          "victory",
+          "--features",
+          "diagnostics"
+        ],
+        "runtime": {
+          "path": "target/diag/victory.exe",
+          "args": [
+            "run",
+            "{exe}",
+            "--execute",
+            "--console",
+            "series-s"
+          ]
+        }
+      }
+    },
+    {
+      "id": "flamingo",
+      "name": "Flamingo",
+      "author": "realblastex",
+      "repository": "https://github.com/realblastex/flamingo",
+      "adapter": "flamingo",
+      "localVersion": "ffd778e",
+      "localFolder": "Flamingo",
+      "libraryMarker": "Flamingo (realblastex)",
+      "gpus": [
+        "RTX 4070"
+      ],
+      "prerequisites": "Plateforme · Xbox Series → Windows. Prérequis de compilation dans le dépôt.",
+      "options": [
+        "Compteur de performances F9",
+        "DualSense"
+      ],
+      "knownIssues": [
+        "Blocs sombres dans l’eau.",
+        "Certains corps ou têtes sont partiellement absents.",
+        "Éclairage indirect approximé et lointains simplifiés."
+      ],
+      "packages": [],
+      "description": "Fork optimisé sur une RTX 4070. Le journal documente la cinématique de la première mission.",
+      "milestone": "Scène 3D",
+      "vendors": [
+        "NVIDIA"
+      ],
+      "platform": "Xbox Series → Windows",
+      "releaseRepo": "realblastex/flamingo",
+      "sourceBuild": {
+        "version": "0d0128f",
+        "revision": 1,
+        "commit": "0d0128ff65d564c86969f567583e2b8f3c2446ab",
+        "cargoArgs": [
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "victory"
+        ],
+        "runtime": {
+          "path": "target/release/victory.exe",
+          "args": [
+            "run",
+            "{exe}",
+            "--execute",
+            "--console",
+            "series-s"
+          ],
+          "environment": {
+            "FLAMINGO_OSD": "1",
+            "FLAMINGO_DISCORD": "0"
+          }
+        }
+      }
+    },
+    {
+      "id": "kitty6",
+      "name": "Kitty6",
+      "author": "kitty-core",
+      "repository": "https://github.com/kitty-core/Kitty6",
+      "adapter": "runtime",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [
+        "RTX 4070 12 Go"
+      ],
+      "prerequisites": "Windows x64 · Direct3D 12 · Git, Rust/Cargo et outils C++ de Visual Studio pour la compilation.",
+      "options": [
+        "Profils graphiques du fork"
+      ],
+      "knownIssues": [],
+      "packages": [],
+      "description": "Fork pour PC NVIDIA de milieu de gamme. Le projet signale une image reconnaissable en jeu, sous 30 FPS.",
+      "milestone": "Scène 3D",
+      "vendors": [
+        "NVIDIA"
+      ],
+      "platform": "Xbox Series → Windows",
+      "releaseRepo": "kitty-core/Kitty6",
+      "sourceBuild": {
+        "version": "c8defbb",
+        "revision": 1,
+        "commit": "c8defbb52ad8fe4654e7c2bb3871cf847db56157",
+        "cargoArgs": [
+          "build",
+          "--locked",
+          "--profile",
+          "diag",
+          "-p",
+          "victory",
+          "--features",
+          "diagnostics"
+        ],
+        "runtime": {
+          "path": "target/diag/victory.exe",
+          "args": [
+            "run",
+            "{exe}",
+            "--execute",
+            "--console",
+            "series-s"
+          ]
+        }
+      }
+    },
+    {
+      "id": "kelvaroq",
+      "name": "Kelvaroq",
+      "author": "stellarr-studio",
+      "repository": "https://github.com/stellarr-studio/kelvaroq",
+      "adapter": "runtime",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [
+        "RTX 5080",
+        "RTX 4090 24 Go"
+      ],
+      "prerequisites": "Plateforme · Xbox Series → Windows. Prérequis de compilation dans le dépôt.",
+      "options": [],
+      "knownIssues": [],
+      "packages": [
+        {
+          "version": "v0.2.0",
+          "revision": 1,
+          "runtime": {
+            "path": "kelvaroq-cli.exe",
+            "args": [
+              "play",
+              "{exe}",
+              "--console",
+              "series-s"
+            ],
+            "requiredFiles": [
+              "native/kelvaroq-engine.exe",
+              "kelvaroq_simd.dll"
+            ]
+          },
+          "package": {
+            "uri": "https://github.com/stellarr-studio/kelvaroq/releases/download/v0.2.0/Kelvaroq-0.2.0-windows-x64.zip",
+            "format": "zip",
+            "bytes": 31856767,
+            "sha256": "c2f99a3cdaab06bcf025d0f5a1b0c25143dd8ce7edfd4362edbfd84f9d1d5885"
+          }
+        }
+      ],
+      "description": "Runtime Xbox Series expérimental en Rust. Le dépôt publie l’état d’exécution et le profil des essais.",
+      "milestone": "Jouabilité rapportée",
+      "vendors": [
+        "NVIDIA"
+      ],
+      "platform": "Xbox Series → Windows",
+      "releaseRepo": "stellarr-studio/kelvaroq"
+    },
+    {
+      "id": "neptune",
+      "name": "Neptune VI",
+      "author": "zm0kiemedia",
+      "repository": "https://github.com/zm0kiemedia/Neptune_VI",
+      "adapter": "runtime",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [],
+      "prerequisites": "Windows x64 · Direct3D 12 · Git, Rust/Cargo et outils C++ de Visual Studio pour la compilation.",
+      "options": [
+        "Physique de l’eau",
+        "Profils Ryzen et NVIDIA"
+      ],
+      "knownIssues": [
+        "Chutes pendant le chargement du monde rapportées."
+      ],
+      "packages": [],
+      "description": "Branche VIctory pour Ryzen et NVIDIA qui renvoie les hauteurs d’eau au jeu.",
+      "milestone": "Jouabilité rapportée",
+      "vendors": [
+        "NVIDIA"
+      ],
+      "platform": "Xbox Series → Windows",
+      "releaseRepo": "zm0kiemedia/Neptune_VI",
+      "sourceBuild": {
+        "version": "b900c64",
+        "revision": 1,
+        "commit": "b900c6467c17b488dc448cf7f81ecb248f6b0573",
+        "cargoArgs": [
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "victory"
+        ],
+        "runtime": {
+          "path": "target/release/victory.exe",
+          "args": [
+            "run",
+            "{exe}",
+            "--execute",
+            "--console",
+            "series-s"
+          ]
+        },
+        "files": null
+      }
+    },
+    {
+      "id": "maykzera",
+      "name": "VIctory · RTX 3060",
+      "author": "Maykzera",
+      "repository": "https://github.com/Maykzera/victory-rtx3060",
+      "adapter": "runtime",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [
+        "RTX 3060 12 Go"
+      ],
+      "prerequisites": "Windows x64 · Direct3D 12 · Git, Rust/Cargo et outils C++ de Visual Studio pour la compilation.",
+      "options": [
+        "Échelle de rendu",
+        "Mesure de régularité",
+        "Cache NVIDIA"
+      ],
+      "knownIssues": [],
+      "packages": [],
+      "description": "Fork configuré pour une RTX 3060. Les résultats du monde ouvert utilisent le profil Series S à échelle réduite.",
+      "milestone": "Jouabilité rapportée",
+      "vendors": [
+        "NVIDIA"
+      ],
+      "platform": "Xbox Series → Windows",
+      "releaseRepo": "Maykzera/victory-rtx3060",
+      "sourceBuild": {
+        "version": "c413a23",
+        "revision": 1,
+        "commit": "c413a23114ed1ad9c07e5f844a51f7aea3d57837",
+        "cargoArgs": [
+          "build",
+          "--locked",
+          "--profile",
+          "diag",
+          "-p",
+          "victory",
+          "--features",
+          "diagnostics"
+        ],
+        "runtime": {
+          "path": "target/diag/victory.exe",
+          "args": [
+            "run",
+            "{exe}",
+            "--execute",
+            "--console",
+            "series-s"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dexnom",
+      "name": "DexNom RayTime",
+      "author": "DexNom",
+      "repository": "https://github.com/DexNom/VIctory",
+      "adapter": "runtime",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [
+        "RX 7900 XTX"
+      ],
+      "prerequisites": "Windows x64 · Direct3D 12 · Git, Rust/Cargo et outils C++ de Visual Studio pour la compilation.",
+      "options": [
+        "FSR 4.1.2",
+        "Ray tracing expérimental"
+      ],
+      "knownIssues": [
+        "Des matériaux et certains objets du quai restent noirs dans la sauvegarde testée."
+      ],
+      "packages": [],
+      "description": "Développement du ray tracing Direct3D 12 et de FSR sur les Radeon. Le dépôt décrit les chemins graphiques en cours.",
+      "milestone": "Scène 3D",
+      "vendors": [
+        "AMD"
+      ],
+      "platform": "Xbox Series → Windows",
+      "releaseRepo": "DexNom/VIctory",
+      "sourceBuild": {
+        "version": "8114ff7",
+        "revision": 1,
+        "commit": "8114ff779b5e1c7112b87476753dc8d0992ed97c",
+        "cargoArgs": [
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "victory",
+          "--features",
+          "diagnostics",
+          "--bins"
+        ],
+        "runtime": {
+          "path": "target/release/victory-play.exe",
+          "args": [
+            "{exe}"
+          ],
+          "requiredFiles": [
+            "target/release/victory.exe",
+            "target/release/victory-warm.exe"
+          ]
+        },
+        "files": [
+          {
+            "path": "crates/victory-formats/src/bcpack-tables.bin",
+            "uri": "https://raw.githubusercontent.com/Marvisak/VIctory/2849477415a46f5a079c85cf3e64a3dff32f713c/crates/victory-formats/src/bcpack-tables.bin",
+            "sha256": "1F1D4760419202BB5672F0C428CE51E456B5D08FBAEC8F371D043FD94E01C36B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "klbf",
+      "name": "KLBF Lab",
+      "author": "PastiiJay",
+      "repository": "https://github.com/PastiiJay/klbf-lab",
+      "adapter": "runtime",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [
+        "RX 9070 XT 16 Go"
+      ],
+      "prerequisites": "Windows x64 · Direct3D 12 · Git, Rust/Cargo et outils C++ de Visual Studio pour la compilation.",
+      "options": [
+        "Physique de l’eau",
+        "FSR expérimental"
+      ],
+      "knownIssues": [
+        "Eau invisible ou scintillante selon les scènes rapportées.",
+        "Miroirs noirs et vitres de véhicules invisibles signalés.",
+        "L’essai local historique s’est arrêté à un écran noir."
+      ],
+      "packages": [],
+      "description": "Fork VIctory centré sur Radeon et la physique de l’eau. Le dépôt documente des essais en jeu et un parcours de cinq minutes sur une sauvegarde de référence.",
+      "milestone": "Jouabilité rapportée",
+      "vendors": [
+        "AMD"
+      ],
+      "platform": "Xbox Series → Windows",
+      "releaseRepo": "PastiiJay/klbf-lab",
+      "sourceBuild": {
+        "version": "4c79ac5",
+        "revision": 1,
+        "commit": "4c79ac52728f29163a4bad807911838a9f1c9774",
+        "cargoArgs": [
+          "build",
+          "--locked",
+          "--profile",
+          "diag",
+          "-p",
+          "victory",
+          "--features",
+          "diagnostics"
+        ],
+        "runtime": {
+          "path": "target/diag/victory.exe",
+          "args": [
+            "run",
+            "{exe}",
+            "--execute",
+            "--console",
+            "series-s"
+          ]
+        }
+      }
+    },
+    {
+      "id": "anyxboxx",
+      "name": "AnyXboxX",
+      "author": "LooperSalty",
+      "repository": "https://github.com/LooperSalty/AnyXboxX",
+      "adapter": "tracked",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [
+        "RTX 4070 SUPER"
+      ],
+      "prerequisites": "Plateforme · Xbox Series → Windows. Prérequis de compilation dans le dépôt.",
+      "options": [],
+      "knownIssues": [
+        "Perte du périphérique graphique à la fin d’un essai antérieur."
+      ],
+      "packages": [],
+      "description": "Prototype HLE avec un parcours d’intégration VIctory documenté pour la prison du prologue.",
+      "milestone": "Jouabilité rapportée",
+      "vendors": [
+        "NVIDIA"
+      ],
+      "platform": "Xbox Series → Windows",
+      "installNote": "Le projet fournit son propre lanceur et ses flux de préparation. L’intégration au build partagé reste à vérifier."
+    },
+    {
+      "id": "vitoriabr",
+      "name": "VItoriaBr",
+      "author": "uiliannn",
+      "repository": "https://github.com/uiliannn/VItoriaBr",
+      "adapter": "runtime",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [
+        "RTX 5060 Ti"
+      ],
+      "prerequisites": "Windows x64 · Direct3D 12 · Git, Rust/Cargo et outils C++ de Visual Studio pour la compilation.",
+      "options": [
+        "Préréglages du moteur",
+        "Rendu DXIL"
+      ],
+      "knownIssues": [
+        "Le dépôt signale des arrêts ponctuels à l’entrée dans le monde ou lors de certaines scènes."
+      ],
+      "packages": [],
+      "description": "Runtime Windows avec traduction D3D12 et documentation en portugais et en anglais.",
+      "milestone": "Scène 3D",
+      "vendors": [
+        "NVIDIA"
+      ],
+      "platform": "Xbox Series → Windows",
+      "releaseRepo": "uiliannn/VItoriaBr",
+      "sourceBuild": {
+        "version": "15779f8",
+        "revision": 1,
+        "commit": "15779f8197fe846b0cdf4509c15a8ef00433e216",
+        "cargoArgs": [
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "victory"
+        ],
+        "runtime": {
+          "path": "target/release/victory.exe",
+          "args": [
+            "run",
+            "{exe}",
+            "--execute",
+            "--console",
+            "series-s"
+          ]
+        }
+      }
+    },
+    {
+      "id": "scarlettport",
+      "name": "ScarlettPort",
+      "author": "ZigZagBoi1",
+      "repository": "https://github.com/ZigZagBoi1/ScarlettPort",
+      "adapter": "runtime",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [
+        "RTX 3060 12 Go"
+      ],
+      "prerequisites": "Plateforme · Xbox Series → Windows. Prérequis de compilation dans le dépôt.",
+      "options": [],
+      "knownIssues": [],
+      "packages": [
+        {
+          "version": "v0.5.4",
+          "revision": 1,
+          "runtime": {
+            "path": "runtime/ScarlettPort-Runtime.exe",
+            "args": [
+              "run",
+              "{exe}",
+              "--execute",
+              "--console",
+              "series-s"
+            ],
+            "requiredFiles": [
+              "runtime/D3D12/D3D12Core.dll"
+            ],
+            "workingDirectory": "runtime",
+            "environment": {
+              "SCARLETT_CACHE_DIR": "{cache}",
+              "SCARLETT_DATA_DIR": "{data}",
+              "SCARLETT_GAME_DIR": "{build}"
+            }
+          },
+          "package": {
+            "uri": "https://github.com/ZigZagBoi1/ScarlettPort/releases/download/v0.5.4/ScarlettPort-v0.5.4-win64.zip",
+            "format": "zip",
+            "bytes": 13794492,
+            "sha256": "02035b58510643fe2ba98a0ca41383cbd6a5ba7c994644e8bc12a860c18a90c3"
+          }
+        }
+      ],
+      "description": "Branche native qui convertit les shaders RDNA2. Le dépôt documente le profil de la première mission.",
+      "milestone": "Scène 3D",
+      "vendors": [
+        "NVIDIA"
+      ],
+      "platform": "Xbox Series → Windows",
+      "releaseRepo": "ZigZagBoi1/ScarlettPort"
+    },
+    {
+      "id": "victory-fork",
+      "name": "VIctory-fork",
+      "author": "fxceless",
+      "repository": "https://github.com/fxceless/victory-fork",
+      "adapter": "fxceless",
+      "localVersion": "0b0074e",
+      "localFolder": "victory",
+      "libraryMarker": "VIctory-fork (fxceless)",
+      "gpus": [
+        "RTX 5070 Ti · démarrage local"
+      ],
+      "prerequisites": "Plateforme · Xbox Series → Windows. Prérequis de compilation dans le dépôt.",
+      "options": [],
+      "knownIssues": [],
+      "packages": [],
+      "description": "Branche de travail intégrant de nombreuses améliorations de rendu et de compatibilité issues de la communauté.",
+      "milestone": "Scène 3D",
+      "vendors": [
+        "NVIDIA"
+      ],
+      "platform": "Xbox Series → Windows",
+      "releaseRepo": "fxceless/victory-fork",
+      "sourceBuild": {
+        "version": "9195780",
+        "revision": 1,
+        "commit": "9195780019bc2d040f95841ac8dcd6389208f74f",
+        "cargoArgs": [
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "victory"
+        ],
+        "runtime": {
+          "path": "target/release/victory.exe",
+          "args": [
+            "run",
+            "{exe}",
+            "--execute",
+            "--console",
+            "series-s"
+          ]
+        }
+      }
+    },
+    {
+      "id": "victory-upstream",
+      "name": "VIctory original",
+      "author": "Marvisak",
+      "repository": "https://github.com/Marvisak/VIctory",
+      "adapter": "runtime",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [
+        "RX 6700 XT"
+      ],
+      "prerequisites": "Windows x64 · Direct3D 12 · Git, Rust/Cargo et outils C++ de Visual Studio pour la compilation.",
+      "options": [
+        "Cache de shaders",
+        "Diagnostics D3D12"
+      ],
+      "knownIssues": [
+        "Débit faible dans le prologue sur le rapport amont."
+      ],
+      "packages": [],
+      "description": "Couche de compatibilité à l’origine de nombreux forks. Le dépôt documente un lancement lent du prologue et la préparation des shaders.",
+      "milestone": "Scène 3D",
+      "vendors": [
+        "AMD"
+      ],
+      "platform": "Xbox Series → Windows",
+      "releaseRepo": "Marvisak/VIctory",
+      "sourceBuild": {
+        "version": "63bcca4",
+        "revision": 1,
+        "commit": "63bcca43c6a00a758510398fa43096ce7e4f7df0",
+        "cargoArgs": [
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "victory"
+        ],
+        "runtime": {
+          "path": "target/release/victory.exe",
+          "args": [
+            "run",
+            "{exe}",
+            "--execute",
+            "--console",
+            "series-s"
+          ]
+        }
+      }
+    },
+    {
+      "id": "victory-united",
+      "name": "Victory United",
+      "author": "Fayberr",
+      "repository": "https://github.com/Fayberr/Victory-United",
+      "adapter": "runtime",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [],
+      "prerequisites": "Windows x64 · Direct3D 12 · Git, Rust/Cargo et outils C++ de Visual Studio pour la compilation.",
+      "options": [],
+      "knownIssues": [],
+      "packages": [],
+      "description": "Regroupe des modifications sélectionnées de VIctory et de ses forks dans un même arbre.",
+      "milestone": "Scène 3D",
+      "vendors": [],
+      "platform": "Xbox Series → Windows",
+      "releaseRepo": "Fayberr/Victory-United",
+      "sourceBuild": {
+        "version": "f792fdc",
+        "revision": 1,
+        "commit": "f792fdc9f6c3a59def3b984649d264ed34f0750f",
+        "cargoArgs": [
+          "build",
+          "--locked",
+          "--profile",
+          "diag",
+          "-p",
+          "victory",
+          "--features",
+          "diagnostics"
+        ],
+        "runtime": {
+          "path": "target/diag/victory.exe",
+          "args": [
+            "run",
+            "{exe}",
+            "--execute",
+            "--console",
+            "series-s"
+          ]
+        }
+      }
+    },
+    {
+      "id": "corgi",
+      "name": "Corgi Victory",
+      "author": "Corgansm",
+      "repository": "https://github.com/Corgansm/Corgi-victoryGTA6",
+      "adapter": "runtime",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [],
+      "prerequisites": "Windows x64 · Direct3D 12 · Git, Rust/Cargo et outils C++ de Visual Studio pour la compilation.",
+      "options": [],
+      "knownIssues": [
+        "Les barrières wave64 restent désactivées par défaut après une régression signalée."
+      ],
+      "packages": [],
+      "description": "Branche expérimentale VIctory axée sur le diagnostic graphique et la stabilité des pipelines.",
+      "milestone": "Scène 3D",
+      "vendors": [],
+      "platform": "Xbox Series → Windows",
+      "releaseRepo": "Corgansm/Corgi-victoryGTA6",
+      "sourceBuild": {
+        "version": "65772b3",
+        "revision": 1,
+        "commit": "65772b39354e8ebb157222250c8d2d9cddb108a1",
+        "cargoArgs": [
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "victory"
+        ],
+        "runtime": {
+          "path": "target/release/victory.exe",
+          "args": [
+            "run",
+            "{exe}",
+            "--execute",
+            "--console",
+            "series-s"
+          ]
+        }
+      }
+    },
+    {
+      "id": "xcl",
+      "name": "XCL",
+      "author": "xcl-dev",
+      "repository": "https://github.com/xcl-dev/xcl",
+      "adapter": "runtime",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [],
+      "prerequisites": "Windows x64 · Direct3D 12 · Git, Rust/Cargo et outils C++ de Visual Studio pour la compilation.",
+      "options": [],
+      "knownIssues": [],
+      "packages": [],
+      "description": "Compatibilité Xbox Series et recompilation RDNA2 vers DXIL. Les essais GTA VI référencés documentent les menus.",
+      "milestone": "Menus",
+      "vendors": [
+        "AMD",
+        "NVIDIA"
+      ],
+      "platform": "Xbox Series → Windows",
+      "releaseRepo": "xcl-dev/xcl",
+      "sourceBuild": {
+        "version": "f9a0cb8",
+        "revision": 1,
+        "commit": "f9a0cb80f9decb41d6f6315f6cf4e06270ba2bda",
+        "cargoArgs": [
+          "build",
+          "--locked",
+          "--release",
+          "--workspace"
+        ],
+        "runtime": {
+          "path": "target/release/xcl.exe",
+          "args": [
+            "run",
+            "{build}"
+          ]
+        }
+      }
+    },
+    {
+      "id": "leonida",
+      "name": "Leonida communautaire",
+      "author": "ubiquitarianism",
+      "repository": "https://github.com/ubiquitarianism/leonida",
+      "adapter": "tracked",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [],
+      "prerequisites": "Plateforme · Xbox Series → Windows. Prérequis de compilation dans le dépôt.",
+      "options": [],
+      "knownIssues": [],
+      "packages": [],
+      "description": "Continuation du runtime Leonida, de la traduction de shaders et du chemin de démarrage.",
+      "milestone": "Démarrage",
+      "vendors": [],
+      "platform": "Xbox Series → Windows",
+      "installNote": "Le projet est encore au stade du démarrage. Aucun runtime jouable Windows vérifié."
+    },
+    {
+      "id": "leonida-legacy",
+      "name": "Leonida Legacy",
+      "author": "ProjectLeonidaL",
+      "repository": "https://github.com/ProjectLeonidaL/leonida",
+      "adapter": "tracked",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [],
+      "prerequisites": "Plateforme · Xbox Series → Windows. Prérequis de compilation dans le dépôt.",
+      "options": [],
+      "knownIssues": [],
+      "packages": [],
+      "description": "Continuation basée sur victory-gta6. Réimplémente les services de la console et les shaders au premier usage.",
+      "milestone": "Démarrage",
+      "vendors": [],
+      "platform": "Xbox Series → Windows",
+      "installNote": "Continuation expérimentale. Aucun parcours automatique de lancement vérifié."
+    },
+    {
+      "id": "palmetto",
+      "name": "Palmetto",
+      "author": "luizwidmer",
+      "repository": "https://github.com/luizwidmer/palmetto",
+      "adapter": "tracked",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [],
+      "prerequisites": "Plateforme · Xbox Series → Windows. Prérequis de compilation dans le dépôt.",
+      "options": [],
+      "knownIssues": [
+        "Images du monde encore noires dans les observations documentées."
+      ],
+      "packages": [],
+      "description": "Continuation de Leonida avec chargeur PE, backend Vulkan et traduction SPIR-V.",
+      "milestone": "Démarrage",
+      "vendors": [],
+      "platform": "Xbox Series → Windows",
+      "installNote": "Le dépôt documente des images noires. L’installation comme port jouable reste à vérifier."
+    },
+    {
+      "id": "openscarlett",
+      "name": "OpenScarlett",
+      "author": "OpenCommunityEdition",
+      "repository": "https://github.com/OpenCommunityEdition/OpenScarlett",
+      "adapter": "tracked",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [],
+      "prerequisites": "Plateforme · Xbox Series → Windows. Prérequis de compilation dans le dépôt.",
+      "options": [],
+      "knownIssues": [],
+      "packages": [],
+      "description": "Couche Xbox Series générale. Les progrès D3D12 et d’entrée sont documentés sur des titres de test.",
+      "milestone": "Recherche",
+      "vendors": [],
+      "platform": "Xbox Series → Windows",
+      "installNote": "La couche est documentée sur d’autres titres. Une configuration GTA VI reste à valider."
+    },
+    {
+      "id": "g6recomp",
+      "name": "G6Recomp",
+      "author": "Kajcsi",
+      "repository": "https://github.com/Kajcsi/G6Recomp",
+      "adapter": "tracked",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [],
+      "prerequisites": "Plateforme · Xbox Series → Windows. Prérequis de compilation dans le dépôt.",
+      "options": [],
+      "knownIssues": [],
+      "packages": [],
+      "description": "Réimplémentation du chargeur, du runtime et de la couche Direct3D. Le stade publié est le développement initial.",
+      "milestone": "Recherche",
+      "vendors": [],
+      "platform": "Xbox Series → Windows",
+      "installNote": "Prototype en recherche. Aucun paquet Windows jouable publié."
+    },
+    {
+      "id": "recity",
+      "name": "Project ReCity",
+      "author": "pixl27",
+      "repository": "https://github.com/pixl27/ProjectReCity",
+      "adapter": "tracked",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [],
+      "prerequisites": "Plateforme · Xbox Series → Windows. Prérequis de compilation dans le dépôt.",
+      "options": [],
+      "knownIssues": [],
+      "packages": [],
+      "description": "Projet de recompilation statique et de rendu Vulkan. Le dépôt décrit l’état du runtime et des formats de ressources.",
+      "milestone": "Recherche",
+      "vendors": [],
+      "platform": "Xbox Series → Windows",
+      "installNote": "Projet en développement. L’intégration du runtime Vulkan et des ressources reste à vérifier."
+    },
+    {
+      "id": "xbox2windows",
+      "name": "Xbox2Windows",
+      "author": "R0Y00",
+      "repository": "https://github.com/R0Y00/Xbox2Windows",
+      "adapter": "tracked",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": [],
+      "prerequisites": "Plateforme · Xbox Series → Windows. Prérequis de compilation dans le dépôt.",
+      "options": [],
+      "knownIssues": [],
+      "packages": [],
+      "description": "Recherche de recompilation statique de Scarlett vers Windows x64. Le dépôt suit la progression de l’analyse et du runtime.",
+      "milestone": "Recherche",
+      "vendors": [],
+      "platform": "Xbox Series → Windows",
+      "installNote": "Outils de recherche et d’analyse. Aucun paquet Windows jouable publié."
+    }
+  ],
+  "benchmarks": [
+    {
+      "port": "coldfox",
+      "version": "f4b48ad",
+      "origin": "Test local historique",
+      "reference": "Essais du 24 novembre et inventaire local des ports",
+      "gpu": "RTX 5070 Ti 16 Go",
+      "cpu": "Ryzen 7 7800X3D",
+      "ram": 32,
+      "scene": "En jeu, emplacement non consigné",
+      "resolution": "Non consignée · Series S",
+      "date": "2026-11-24",
+      "fps": 24,
+      "low": 12,
+      "menu": null,
+      "water": null,
+      "textures": "Défaut",
+      "notes": "Chutes de 12 à 14 FPS en rotation. Des couleurs incorrectes ont aussi été signalées."
+    },
+    {
+      "port": "doubleghosty",
+      "version": "28ebb28",
+      "origin": "Test local historique",
+      "reference": "Essais du 24 novembre et inventaire local des ports",
+      "gpu": "RTX 5070 Ti 16 Go",
+      "cpu": "Ryzen 7 7800X3D",
+      "ram": 32,
+      "scene": "En jeu, emplacement non consigné",
+      "resolution": "1920 × 1080 · Series X",
+      "date": "2026-11-24",
+      "fps": null,
+      "low": 11,
+      "menu": 30,
+      "water": "Défaut",
+      "textures": null,
+      "notes": "11 à 16 FPS observés en jeu. La moyenne et le protocole de mesure ne sont pas consignés. Le réglage de lecture de l’eau a été activé sans confirmation de correction.",
+      "fpsMax": 16
+    },
+    {
+      "port": "belobug",
+      "version": "cd8dfc0 + changements locaux",
+      "origin": "Rapport externe",
+      "reference": "https://github.com/Belobug/VIctory-Belobug-AMD/issues/313",
+      "gpu": "Radeon RX 9060 XT 16 Go",
+      "cpu": "Ryzen 7 9700X",
+      "ram": 32,
+      "scene": "Intérieur fixe, relevé sur environ 90 s après 15 s d’attente",
+      "resolution": "1920 × 1080 · Series X",
+      "date": "2026-11-26",
+      "fps": 19.8,
+      "low": 5.3,
+      "notes": "Ray tracing désactivé pour ce relevé. Le profil avec ray tracing fait l’objet de résultats séparés dans le rapport."
+    },
+    {
+      "port": "vicetay",
+      "version": "bc090416",
+      "origin": "Rapport externe",
+      "reference": "https://github.com/TaynanGT/Vice-Tay/blob/main/docs/measurements.md",
+      "gpu": "RTX 4090 24 Go",
+      "cpu": "Ryzen 9 9950X3D",
+      "ram": 48,
+      "scene": "Prologue, bateau et trajet sur l’île · 30 min",
+      "resolution": "Profil Series S",
+      "date": "2026-11-26",
+      "fps": 21.1,
+      "low": 17,
+      "fpsMax": null,
+      "menu": null,
+      "notes": "Médiane des FPS rendus. Point bas : 1 % low. Le test de génération d’images est distinct.",
+      "water": null,
+      "textures": null,
+      "lighting": null,
+      "characters": null
+    },
+    {
+      "port": "victory-nvidia",
+      "version": "Base Foxhound 02fc18a + changements du fork",
+      "origin": "Rapport externe",
+      "reference": "https://github.com/trustno1-coder/VIctory-NVIDIA#where-it-stands",
+      "gpu": "RTX 5070 12 Go",
+      "cpu": "Ryzen 7 9800X3D",
+      "ram": 64,
+      "scene": "Premières pièces",
+      "resolution": "2560 × 1440 · Series X · DLSS Qualité",
+      "date": "2026-11-27",
+      "fps": null,
+      "low": 26,
+      "fpsMax": 30,
+      "menu": null,
+      "notes": "Plage généralement observée, images réellement rendues. Date de consultation de la source.",
+      "water": null,
+      "textures": null,
+      "lighting": null,
+      "characters": null
+    },
+    {
+      "port": "vilocity",
+      "version": "Révision non indiquée pour le relevé",
+      "origin": "Rapport externe",
+      "reference": "https://github.com/voidopcode/vilocity",
+      "gpu": "RTX 5080",
+      "cpu": "Ryzen 9 9950X3D",
+      "ram": null,
+      "scene": "Marche et course scriptées, scène de jour",
+      "resolution": "Profil Series S",
+      "date": "2026-11-27",
+      "fps": null,
+      "low": 24,
+      "fpsMax": 29,
+      "menu": null,
+      "notes": "Plage rapportée après optimisations. Date de consultation de la source.",
+      "water": null,
+      "textures": null,
+      "lighting": null,
+      "characters": null
+    },
+    {
+      "port": "avatarmanz",
+      "version": "merge-5",
+      "origin": "Rapport externe",
+      "reference": "https://github.com/avatarmanz/VIctory-7900XTX",
+      "gpu": "RX 7900 XTX 24 Go",
+      "cpu": "Intel Core i9-12900K",
+      "ram": 64,
+      "scene": "Rue · réglages du moteur 1, 2, 5, 6 et 7",
+      "resolution": "Profil Series S · RT désactivé",
+      "date": "2026-11-26",
+      "fps": 22,
+      "low": null,
+      "fpsMax": null,
+      "menu": null,
+      "notes": "≈ 44,9 ms par image. Ce relevé figure aussi dans la documentation du fork Belobug.",
+      "water": null,
+      "textures": null,
+      "lighting": null,
+      "characters": null
+    },
+    {
+      "port": "flamingo",
+      "version": "Run 222",
+      "origin": "Rapport externe",
+      "reference": "https://github.com/realblastex/flamingo/blob/main/README.md",
+      "gpu": "RTX 4070",
+      "cpu": "CPU non indiqué pour ce relevé",
+      "ram": null,
+      "scene": "Cinématique du bateau · première mission",
+      "resolution": "Sortie non consignée",
+      "date": "2026-11-27",
+      "fps": 10.4,
+      "low": null,
+      "fpsMax": null,
+      "menu": 30,
+      "notes": "Médiane dans une cinématique 3D. Date de consultation de la source.",
+      "water": "Défaut",
+      "textures": null,
+      "lighting": "Défaut",
+      "characters": "Défaut",
+      "inGame": false
+    },
+    {
+      "port": "anyxboxx",
+      "version": "Intégration d279e69",
+      "origin": "Rapport externe",
+      "reference": "https://github.com/LooperSalty/AnyXboxX/blob/main/docs/running-gta6.md",
+      "gpu": "RTX 4070 SUPER",
+      "cpu": "Intel Core i7-13700KF",
+      "ram": null,
+      "scene": "Prison du prologue · 13 min",
+      "resolution": "Sortie non consignée",
+      "date": "2026-11-24",
+      "fps": 4,
+      "low": null,
+      "fpsMax": null,
+      "menu": null,
+      "notes": "Contrôle et interaction avec des personnages rapportés, puis perte du périphérique graphique.",
+      "water": null,
+      "textures": null,
+      "lighting": null,
+      "characters": null
+    },
+    {
+      "port": "maykzera",
+      "version": "Révision non indiquée pour la plage",
+      "origin": "Rapport externe",
+      "reference": "https://github.com/Maykzera/victory-rtx3060",
+      "gpu": "RTX 3060 12 Go",
+      "cpu": "Ryzen 5 5600X",
+      "ram": 32,
+      "scene": "Déplacement dans le monde ouvert",
+      "resolution": "Series S · demi-échelle",
+      "date": "2026-11-27",
+      "fps": null,
+      "low": 14,
+      "fpsMax": 17,
+      "menu": null,
+      "notes": "Plage rapportée par le dépôt. Date de consultation de la source.",
+      "water": null,
+      "textures": null,
+      "lighting": null,
+      "characters": null
+    },
+    {
+      "port": "vitoriabr",
+      "version": "main · profil par défaut",
+      "origin": "Rapport externe",
+      "reference": "https://github.com/uiliannn/VItoriaBr",
+      "gpu": "RTX 5060 Ti 16 Go",
+      "cpu": "Ryzen 7 5700X",
+      "ram": 40,
+      "scene": "Premières scènes et monde 3D",
+      "resolution": "Non consignée pour le profil par défaut",
+      "date": "2026-11-27",
+      "low": 4,
+      "fpsMax": 6,
+      "menu": 30,
+      "notes": "Le dépôt signale 22 FPS sur un profil expérimental distinct. Date de consultation de la source."
+    },
+    {
+      "port": "klbf",
+      "version": "AMD beta v12",
+      "origin": "Rapport externe",
+      "reference": "https://github.com/PastiiJay/klbf-lab",
+      "gpu": "RX 9070 XT 16 Go",
+      "cpu": "Ryzen 7 9800X3D",
+      "ram": 32,
+      "scene": "Bayside Morning v1 · 5 min",
+      "resolution": "Series X · natif",
+      "date": "2026-11-27",
+      "fps": 16.4,
+      "low": 8.7,
+      "notes": "Moyenne et 1 % low donnés par le projet. Débit local sur RTX non mesuré."
+    },
+    {
+      "port": "dexnom",
+      "version": "Révision non précisée",
+      "origin": "Rapport externe",
+      "reference": "https://github.com/DexNom/VIctory#things-to-be-done",
+      "gpu": "RX 7900 XTX",
+      "cpu": "CPU non indiqué pour ce relevé",
+      "ram": null,
+      "scene": "Sauvegarde du front de mer en ville",
+      "resolution": "FSR 4.1.2 · RT activé",
+      "date": "2026-11-27",
+      "low": 1.1,
+      "fpsMax": 1.3,
+      "notes": "Échantillons après compilation des pipelines, selon le dépôt consulté le 27 novembre."
+    },
+    {
+      "port": "foxhound",
+      "version": "Révision non précisée dans le relevé",
+      "origin": "Rapport externe",
+      "reference": "https://github.com/readmet3xt-lab/foxhound#where-it-stands",
+      "gpu": "RTX 4070 SUPER 12 Go",
+      "cpu": "Ryzen 7 7800X3D",
+      "ram": 32,
+      "scene": "Premier trajet en bateau",
+      "resolution": "2560 × 1440 · Series X · DLSS Qualité",
+      "fps": 30,
+      "low": null,
+      "notes": "Débit plafonné dans cette scène, génération d’images désactivée. Des saccades ont été signalées à d’autres moments.",
+      "date": "2026-11-27"
+    },
+    {
+      "port": "kitty6",
+      "version": "Relevé du 26 novembre 2026",
+      "origin": "Rapport externe",
+      "reference": "https://github.com/kitty-core/Kitty6#where-it-stands-26-november-2026",
+      "gpu": "RTX 4070 12 Go",
+      "cpu": "CPU non communiqué",
+      "ram": 32,
+      "scene": "Scène d’ouverture · personnage immobile",
+      "resolution": "Profil Series S",
+      "fps": 20.5,
+      "low": null,
+      "notes": "Médiane sur les relevés du mainteneur. Les déplacements scriptés donnent un autre résultat.",
+      "date": "2026-11-26"
+    },
+    {
+      "port": "kelvaroq",
+      "version": "v0.2.0",
+      "origin": "Rapport externe",
+      "reference": "https://github.com/stellarr-studio/kelvaroq/releases/tag/v0.2.0",
+      "gpu": "RTX 5080",
+      "cpu": "CPU non communiqué",
+      "ram": null,
+      "scene": "Séquence à cache chaud · 300 s",
+      "resolution": "Non consignée",
+      "fps": 7.6,
+      "low": null,
+      "notes": "Chiffre indiqué par les notes de version pour le relevé RTX 5080.",
+      "date": "2026-11-27"
+    },
+    {
+      "port": "kelvaroq",
+      "version": "Relevé externe cité par la v0.2.0",
+      "origin": "Rapport externe",
+      "reference": "https://github.com/stellarr-studio/kelvaroq/releases/tag/v0.2.0",
+      "gpu": "RTX 4090",
+      "cpu": "Ryzen 9 7950X",
+      "ram": 32,
+      "scene": "Session de 36 min",
+      "resolution": "2560 × 1440",
+      "fps": 10,
+      "low": null,
+      "notes": "Moyenne globale, 10,9 FPS après chargement selon les notes de version.",
+      "date": "2026-11-27"
+    },
+    {
+      "port": "scarlettport",
+      "version": "v0.4.3",
+      "origin": "Rapport externe",
+      "reference": "https://github.com/ZigZagBoi1/ScarlettPort/releases/tag/v0.4.3",
+      "gpu": "RTX 3060 12 Go",
+      "cpu": "Ryzen 5 5600X",
+      "ram": 32,
+      "scene": "Marche et rotation en jeu",
+      "resolution": "Profil Series S",
+      "fps": 5.4,
+      "low": null,
+      "notes": "Résultat de la version citée. La version proposée à l’installation est plus récente.",
+      "date": "2026-11-27"
+    }
+  ]
+}

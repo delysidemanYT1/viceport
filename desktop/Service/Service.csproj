@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Catalogue.Service</AssemblyName>
+    <Version>0.6.1</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/PortCatalog/Models.cs" Link="Models.cs" />
+    <Compile Include="../../src/PortCatalog/StateStore.cs" Link="StateStore.cs" />
+    <Compile Include="../../src/PortCatalog/Ports.cs" Link="Ports.cs" />
+    <Compile Include="../../src/PortCatalog/SourceInstaller.cs" Link="SourceInstaller.cs" />
+    <Compile Include="../../src/PortCatalog/Transfers.cs" Link="Transfers.cs" />
+    <Compile Include="../../src/PortCatalog/TorrentEngine.cs" Link="TorrentEngine.cs" />
+    <Content Include="../../src/PortCatalog/Catalog/*.json" Link="Catalog/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true"/>
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="8.0.28" />
+    <PackageReference Include="SQLitePCLRaw.provider.winsqlite3" Version="2.1.11" />
+  </ItemGroup>
+</Project>

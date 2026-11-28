@@ -1,0 +1,16 @@
+name: Proposer un port ou une mesure
+description: Compléter le catalogue communautaire
+body:
+  - type: input
+    id: repository
+    attributes:
+      label: Lien vers le dépôt public du port
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Version, stade ou résultat en jeu
+      description: Pour une mesure, indique la source, la date, le matériel, la scène, la résolution, les FPS et les défauts observés.
+    validations:
+      required: true

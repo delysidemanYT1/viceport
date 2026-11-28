@@ -1,0 +1,7 @@
+{
+ "identifier": "catalogue-desktop",
+ "description": "Commandes de la fenêtre et sélection locale de fichiers",
+ "windows": ["main"],
+ "permissions": ["core:default", "core:window:allow-start-dragging", "core:window:allow-toggle-maximize",
+                 "core:window:allow-minimize", "core:window:allow-close", "dialog:allow-open"]
+}

@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+artifacts/
+.vs/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+*.torrent
+*.exe
+*.dll
+*.zip
+*.db
+*.db-shm
+*.db-wal
+catalog.local.json
+.env
+.env.*

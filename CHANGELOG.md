@@ -1,0 +1,17 @@
+# Historique des versions
+
+## 0.6.1 — 2026-11-28
+
+Première publication publique. ZIP portable Windows x64, service .NET autonome, vérification automatique sous Windows et configuration des sources du jeu propre à chaque PC. Le tri par matériel de référence est identifié dans l’interface.
+
+## 0.6.0
+
+Synchronisation de la progression au changement de port compatible avec copies de secours. Gestion des préversions Windows de Foxhound et maintien de la révision précédente.
+
+## 0.5.0
+
+Interface bleu nuit et actualisation du suivi communautaire. Distinction entre essais documentés et chiffres remontés par le flux.
+
+## 0.4.0
+
+Stades documentés, ventilation des FPS par constructeur et installations à partir d’archives et de révisions sources contrôlées.

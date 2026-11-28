@@ -1,0 +1,22 @@
+[
+  {
+    "port": "coldfox",
+    "version": "f4b48ad",
+    "origin": "Test local",
+    "reference": "Indiquer le journal, la capture ou la référence du relevé",
+    "gpu": "RTX 5070 Ti 16 Go",
+    "cpu": "Ryzen 7 7800X3D",
+    "ram": 32,
+    "scene": "Décrire l’emplacement et le trajet",
+    "resolution": "Indiquer le profil et la résolution de sortie",
+    "date": "AAAA-MM-JJ",
+    "fps": null,
+    "low": null,
+    "menu": null,
+    "water": null,
+    "textures": null,
+    "lighting": null,
+    "characters": null,
+    "notes": "Indiquer la durée du relevé et les réglages"
+  }
+]

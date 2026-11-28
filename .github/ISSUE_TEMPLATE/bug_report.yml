@@ -1,0 +1,24 @@
+name: Signaler un problème
+description: Décrire un problème avec Catalogue VI
+title: "[Bug] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version de Catalogue VI et version de Windows
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Étapes pour reproduire
+      description: Indique le port et sa version si le problème concerne un port.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Résultat observé et résultat attendu
+      description: Ajoute les extraits utiles du journal en retirant tes informations personnelles.
+    validations:
+      required: true
