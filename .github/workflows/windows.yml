@@ -1,0 +1,38 @@
+name: Windows x64
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+      - name: Configurer Rust MSVC
+        run: rustup default stable-x86_64-pc-windows-msvc
+      - name: Compiler et empaqueter
+        run: ./scripts/Build-Windows.ps1
+      - name: Vérifier le paquet
+        run: |
+          $version = (Get-Content desktop/src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          ./scripts/Test-Windows.ps1 -PackageDirectory "artifacts/Catalogue-VI-$version-Windows-x64"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Catalogue-VI-Windows-x64
+          path: |
+            artifacts/Catalogue-VI-*-Windows-x64.zip
+            artifacts/Catalogue-VI-*-Windows-x64.zip.sha256
+          if-no-files-found: error
