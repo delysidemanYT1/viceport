@@ -7,5 +7,8 @@
 - [x] Synchronisation locale des sauvegardes entre adaptateurs compatibles.
 - [x] Séparer la configuration privée du catalogue public.
 - [x] Préparer le code source, la documentation, les modèles d’issues et la vérification Windows.
-- [ ] Publier le dépôt public et le paquet Windows x64.
-- [ ] Vérifier le téléchargement public et le résultat de GitHub Actions.
+- [x] Publier le dépôt public et le paquet Windows x64.
+- [x] Vérifier le téléchargement public, son SHA-256 et la reprise de la démonstration.
+- [x] Vérifier la compilation et le test du paquet dans GitHub Actions.
+
+[Version publique 0.6.1](https://github.com/delysidemanYT1/catalogue-vi/releases/tag/v0.6.1) · [Vérification Windows](https://github.com/delysidemanYT1/catalogue-vi/actions/runs/46156766788)
