@@ -1,0 +1,49 @@
+# Catalogue VI
+
+[English](README.md)
+
+Gestionnaire Windows indépendant pour les ports communautaires de GTA VI. Il regroupe les projets en développement, leurs installations, les versions et les mesures de performance documentées.
+
+[**Télécharger pour Windows x64**](https://github.com/delysidemanYT1/catalogue-vi/releases/latest) · [Signaler un problème](https://github.com/delysidemanYT1/catalogue-vi/issues/new/choose) · [Contribuer](CONTRIBUTING.md)
+
+## Installer
+
+1. Dans **Releases**, télécharge le fichier **Catalogue-VI-…-Windows-x64.zip** de la dernière version.
+2. Extrais l’archive entière et ouvre **Catalogue VI.exe**. Le service et le dossier `Catalog` doivent rester à côté.
+3. Pour utiliser un port, importe dans l’application ton propre dossier Xbox compatible. **Télécharger la démo** teste le transfert avec des données synthétiques.
+
+Le paquet vise Windows 10/11 x64 avec [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download-section). Le runtime .NET du service est inclus. Le ZIP est accompagné de son SHA-256. Cette version est distribuée sans signature de code.
+
+## Utiliser
+
+- **Catalogue** affiche les stades documentés, les défauts de rendu et les FPS en jeu, filtrables par NVIDIA, AMD et Intel. Les valeurs manquantes s’affichent comme **Non connu**. Le tri **PC de référence** utilise les essais RTX 5070 Ti, Ryzen 7 7800X3D et 32 Go pour les versions concernées.
+- **Installer** télécharge un paquet contrôlé ou compile une révision précise. Certains ports demandent une installation manuelle, expliquée dans leur fiche. Une compilation à la volée nécessite Git, Rust et les outils C++ de Visual Studio.
+- **Installations** permet de lancer, d’épingler et de rétablir une version. Les mises à jour automatiques sont configurables par port lorsque le catalogue dispose d’un paquet pris en charge.
+- **Sauvegardes** synchronise la progression entre profils compatibles avant le lancement suivant. Ferme la partie avant de changer de port. Chaque profil conserve ses réglages et son cache. Les fichiers remplacés sont conservés dans des copies de secours. XCL utilise un stockage séparé.
+- **Réglages** donne accès aux journaux, à l’import de mesures et à la configuration des transferts. Le catalogue actualise les données publiques au démarrage puis toutes les 15 minutes pendant son exécution. Les relevés importés du suivi communautaire restent identifiés.
+
+Le code et le catalogue de l’application sont disponibles sous licence MIT. Les exécutables, archives, torrents, données et sauvegardes du jeu sont exclus de la distribution. Les ports et dépendances conservent leurs propres licences. Projet communautaire indépendant de Rockstar Games et de Take-Two Interactive.
+
+## Compiler
+
+Prérequis de développement sur Windows x64 : PowerShell 7, [SDK .NET 8](https://dotnet.microsoft.com/download/dotnet/8.0), [Rust MSVC](https://rustup.rs/) et [prérequis Tauri pour Windows](https://v2.tauri.app/start/prerequisites/#windows). Les outils C++ de Visual Studio doivent inclure MSVC et le SDK Windows.
+
+```powershell
+pwsh -File scripts/Build-Windows.ps1
+pwsh -File scripts/Test-Windows.ps1 -PackageDirectory artifacts/Catalogue-VI-0.6.1-Windows-x64
+```
+
+La compilation produit le ZIP et son empreinte dans `artifacts/`. Le test rapide vérifie le dialogue avec le service publié, la pause, la reprise et la fin d’un transfert de démonstration en utilisant un état isolé.
+
+| Dossier | Contenu |
+| --- | --- |
+| `desktop/src-tauri` | Fenêtre native et liaison avec le service |
+| `desktop/ui` | Interface HTML, CSS et JavaScript |
+| `desktop/Service` | Service .NET, suivi du catalogue et synchronisation des sauvegardes |
+| `src/PortCatalog` | Catalogue JSON, adaptateurs, transferts, SQLite et ancienne interface WPF |
+
+## Données locales
+
+L’application utilise `%LOCALAPPDATA%\CatalogueGtaVI` pour SQLite, les installations gérées, les profils, les journaux et les fichiers temporaires. Elle consulte les dépôts des ports et le [suivi GTA VI PC Race](https://vuyp.github.io/gta6-pc-race/). Les fichiers du jeu et les sauvegardes sont gérés sur le PC.
+
+Pour un transfert Xbox depuis une source que tu es autorisé à utiliser, consulte [la configuration locale](docs/configuration-locale.md). Pour ajouter des mesures ou proposer un port, consulte [le guide de contribution](CONTRIBUTING.md).

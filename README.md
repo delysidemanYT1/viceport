@@ -1,47 +1,49 @@
 # Catalogue VI
 
-Gestionnaire Windows indépendant pour les ports communautaires de GTA VI. Il regroupe les projets en développement, leurs installations, les versions et les mesures de performance documentées.
+[Français](README.fr.md)
 
-[**Télécharger pour Windows x64**](https://github.com/delysidemanYT1/catalogue-vi/releases/latest) · [Signaler un problème](https://github.com/delysidemanYT1/catalogue-vi/issues/new/choose) · [Contribuer](CONTRIBUTING.md)
+Catalogue VI is an independent Windows launcher and manager for GTA VI community ports. Browse active projects, compare documented in-game benchmarks, and manage installed versions from one place.
 
-## Installer
+[**Download for Windows x64**](https://github.com/delysidemanYT1/catalogue-vi/releases/latest) · [Report an issue](https://github.com/delysidemanYT1/catalogue-vi/issues/new/choose) · [Contribute (French)](CONTRIBUTING.md)
 
-1. Dans **Releases**, télécharge le fichier **Catalogue-VI-…-Windows-x64.zip** de la dernière version.
-2. Extrais l’archive entière et ouvre **Catalogue VI.exe**. Le service et le dossier `Catalog` doivent rester à côté.
-3. Pour utiliser un port, importe dans l’application ton propre dossier Xbox compatible. **Télécharger la démo** teste le transfert avec des données synthétiques.
+## Install
 
-Le paquet vise Windows 10/11 x64 avec [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download-section). Le runtime .NET du service est inclus. Le ZIP est accompagné de son SHA-256. Cette version est distribuée sans signature de code.
+1. Download the latest **Catalogue-VI-…-Windows-x64.zip** from **Releases**.
+2. Extract the entire archive and open **Catalogue VI.exe**. Keep **Catalogue.Service.exe** and the `Catalog` directory beside it.
+3. Import your own compatible Xbox game folder to use a port. Select **Télécharger la démo** to try a resumable download with sample data.
 
-## Utiliser
+The portable package targets Windows 10 and 11 x64 with the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download-section). It includes the .NET runtime used by the local service. Releases include a SHA-256 checksum for the ZIP. The executable is unsigned.
 
-- **Catalogue** affiche les stades documentés, les défauts de rendu et les FPS en jeu, filtrables par NVIDIA, AMD et Intel. Les valeurs manquantes s’affichent comme **Non connu**. Le tri **PC de référence** utilise les essais RTX 5070 Ti, Ryzen 7 7800X3D et 32 Go pour les versions concernées.
-- **Installer** télécharge un paquet contrôlé ou compile une révision précise. Certains ports demandent une installation manuelle, expliquée dans leur fiche. Une compilation à la volée nécessite Git, Rust et les outils C++ de Visual Studio.
-- **Installations** permet de lancer, d’épingler et de rétablir une version. Les mises à jour automatiques sont configurables par port lorsque le catalogue dispose d’un paquet pris en charge.
-- **Sauvegardes** synchronise la progression entre profils compatibles avant le lancement suivant. Ferme la partie avant de changer de port. Chaque profil conserve ses réglages et son cache. Les fichiers remplacés sont conservés dans des copies de secours. XCL utilise un stockage séparé.
-- **Réglages** donne accès aux journaux, à l’import de mesures et à la configuration des transferts. Le catalogue actualise les données publiques au démarrage puis toutes les 15 minutes pendant son exécution. Les relevés importés du suivi communautaire restent identifiés.
+## Use
 
-Le code et le catalogue de l’application sont disponibles sous licence MIT. Les exécutables, archives, torrents, données et sauvegardes du jeu sont exclus de la distribution. Les ports et dépendances conservent leurs propres licences. Projet communautaire indépendant de Rockstar Games et de Take-Two Interactive.
+- **Catalogue** shows documented development milestones, rendering issues, and in-game FPS. Filter by NVIDIA, AMD, or Intel. Missing measurements are marked **Non connu** (unknown). **PC de référence** ranks recorded tests for an RTX 5070 Ti, Ryzen 7 7800X3D, and 32 GB of RAM, using results associated with the relevant port versions.
+- **Installer** downloads a verified package or builds a pinned source revision. The port page explains any manual installation steps. Building a port from source requires Git, Rust, and the Visual Studio C++ build tools.
+- **Installations** lets you launch ports, pin versions, and roll back. Enable automatic updates per port when a supported package is available.
+- **Sauvegardes** syncs game progress across compatible profiles before the next launch. Close the running game before switching ports. Each profile keeps its own settings and cache, and overwritten save files are backed up. XCL uses separate save storage.
+- **Réglages** provides access to logs, benchmark imports, and transfer settings. The app refreshes public catalogue data at startup and every 15 minutes while it runs. It labels figures from the community tracker with their source.
 
-## Compiler
+The application code and catalogue are MIT-licensed. Game executables, archives, torrents, game data, and saves are excluded from distribution. Ports and dependencies retain their own licenses. Catalogue VI is an independent community project and has no affiliation with Rockstar Games or Take-Two Interactive.
 
-Prérequis de développement sur Windows x64 : PowerShell 7, [SDK .NET 8](https://dotnet.microsoft.com/download/dotnet/8.0), [Rust MSVC](https://rustup.rs/) et [prérequis Tauri pour Windows](https://v2.tauri.app/start/prerequisites/#windows). Les outils C++ de Visual Studio doivent inclure MSVC et le SDK Windows.
+## Build from source
+
+On Windows x64, install PowerShell 7, the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), [Rust with the MSVC toolchain](https://rustup.rs/), and the [Tauri Windows prerequisites](https://v2.tauri.app/start/prerequisites/#windows). The Visual Studio C++ tools must include MSVC and the Windows SDK.
 
 ```powershell
 pwsh -File scripts/Build-Windows.ps1
 pwsh -File scripts/Test-Windows.ps1 -PackageDirectory artifacts/Catalogue-VI-0.6.1-Windows-x64
 ```
 
-La compilation produit le ZIP et son empreinte dans `artifacts/`. Le test rapide vérifie le dialogue avec le service publié, la pause, la reprise et la fin d’un transfert de démonstration en utilisant un état isolé.
+The build script writes the ZIP and its checksum to `artifacts/`. The smoke test checks that the packaged service responds and that a demo transfer can pause, resume, and finish in an isolated profile. [Windows build and test results](https://github.com/delysidemanYT1/catalogue-vi/actions/workflows/windows.yml)
 
-| Dossier | Contenu |
+| Directory | Contents |
 | --- | --- |
-| `desktop/src-tauri` | Fenêtre native et liaison avec le service |
-| `desktop/ui` | Interface HTML, CSS et JavaScript |
-| `desktop/Service` | Service .NET, suivi du catalogue et synchronisation des sauvegardes |
-| `src/PortCatalog` | Catalogue JSON, adaptateurs, transferts, SQLite et ancienne interface WPF |
+| `desktop/src-tauri` | Native window and local service bridge |
+| `desktop/ui` | HTML, CSS, and JavaScript interface |
+| `desktop/Service` | .NET service, catalogue tracking, and save sync |
+| `src/PortCatalog` | JSON catalogue, port adapters, transfers, SQLite storage, and the earlier WPF interface |
 
-## Données locales
+## Local data
 
-L’application utilise `%LOCALAPPDATA%\CatalogueGtaVI` pour SQLite, les installations gérées, les profils, les journaux et les fichiers temporaires. Elle consulte les dépôts des ports et le [suivi GTA VI PC Race](https://vuyp.github.io/gta6-pc-race/). Les fichiers du jeu et les sauvegardes sont gérés sur le PC.
+The app stores its SQLite database, managed installations, profiles, logs, and temporary files under `%LOCALAPPDATA%\CatalogueGtaVI`. It fetches public information from the port repositories and the community tracker. Your game files and saves stay on your PC. [GTA VI PC Race tracker](https://vuyp.github.io/gta6-pc-race/)
 
-Pour un transfert Xbox depuis une source que tu es autorisé à utiliser, consulte [la configuration locale](docs/configuration-locale.md). Pour ajouter des mesures ou proposer un port, consulte [le guide de contribution](CONTRIBUTING.md).
+For downloads from an Xbox source you are authorized to use, see the [local configuration guide (French)](docs/configuration-locale.md). To contribute benchmarks or suggest a port, see the [contribution guide (French)](CONTRIBUTING.md).
