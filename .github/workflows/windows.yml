@@ -28,11 +28,11 @@ jobs:
       - name: Vérifier le paquet
         run: |
           $version = (Get-Content desktop/src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
-          ./scripts/Test-Windows.ps1 -PackageDirectory "artifacts/Catalogue-VI-$version-Windows-x64"
+          ./scripts/Test-Windows.ps1 -PackageDirectory "artifacts/VicePort-$version-Windows-x64"
       - uses: actions/upload-artifact@v4
         with:
-          name: Catalogue-VI-Windows-x64
+          name: VicePort-Windows-x64
           path: |
-            artifacts/Catalogue-VI-*-Windows-x64.zip
-            artifacts/Catalogue-VI-*-Windows-x64.zip.sha256
+            artifacts/VicePort-*-Windows-x64.zip
+            artifacts/VicePort-*-Windows-x64.zip.sha256
           if-no-files-found: error
