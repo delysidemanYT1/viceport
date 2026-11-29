@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2026.11.27.5",
+  "version": "2026.11.29.1",
   "xbox": {
     "id": "1.0.2.1",
     "defaultPath": "C:\\Game\\GTA_VI\\GTA6.Xbox.v1.0.2.1",
@@ -698,6 +698,31 @@
       ],
       "packages": [
         {
+          "version": "v0.2.0",
+          "revision": 1795910436,
+          "runtime": {
+            "path": "vilocity-native.exe",
+            "args": [
+              "run",
+              "{exe}",
+              "--execute",
+              "--console",
+              "series-s"
+            ],
+            "environment": {
+              "VILOCITY_CACHE_DIR": "{cache}",
+              "VILOCITY_DATA_DIR": "{data}",
+              "VILOCITY_GAME_DIR": "{build}"
+            }
+          },
+          "package": {
+            "uri": "https://github.com/voidopcode/vilocity/releases/download/v0.2.0/vilocity-native-v0.2.0-windows-x64.zip",
+            "format": "zip",
+            "bytes": 4442266,
+            "sha256": "f5090f25324cb1d1c054d8402be0414106bcc58a931d82a6438ec2d75c4ddf22"
+          }
+        },
+        {
           "version": "v0.1.76",
           "revision": 1,
           "runtime": {
@@ -729,7 +754,8 @@
         "NVIDIA"
       ],
       "platform": "Xbox Series → Windows",
-      "releaseRepo": "voidopcode/vilocity"
+      "releaseRepo": "voidopcode/vilocity",
+      "followPackageAsset": "vilocity-native-{tag}-windows-x64.zip"
     },
     {
       "id": "victory-nvidia",
@@ -754,7 +780,50 @@
         "Hésitations à la première compilation.",
         "Sans le mode d’éclairage de l’eau, elle est plus sombre et plus bleue."
       ],
-      "packages": [],
+      "packages": [
+        {
+          "version": "v2026.11.29.02",
+          "revision": 1795976241,
+          "runtime": {
+            "path": "victory.exe",
+            "args": [
+              "play",
+              "{exe}",
+              "--series-s"
+            ],
+            "environment": {
+              "VICTORY_HOME": "{profile}"
+            }
+          },
+          "package": {
+            "uri": "https://github.com/trustno1-coder/VIctory-NVIDIA/releases/download/v2026.11.29.02/victory.exe",
+            "format": "file",
+            "bytes": 15780352,
+            "sha256": "21f7b43bc15ce046966ac365e8572f84b5c544bf11153140b8d80660d2707c92"
+          }
+        },
+        {
+          "version": "v2026.11.29.01",
+          "revision": 1795940837,
+          "runtime": {
+            "path": "victory.exe",
+            "args": [
+              "play",
+              "{exe}",
+              "--series-s"
+            ],
+            "environment": {
+              "VICTORY_HOME": "{profile}"
+            }
+          },
+          "package": {
+            "uri": "https://github.com/trustno1-coder/VIctory-NVIDIA/releases/download/v2026.11.29.01/victory.exe",
+            "format": "file",
+            "bytes": 15784448,
+            "sha256": "0d3dae51870bad44aa529c9fddd762a513d677ff8d08147134968ba7ed67dffd"
+          }
+        }
+      ],
       "description": "Branche NVIDIA passée sur Foxhound. Le rapport distingue les images rendues de celles générées.",
       "milestone": "Jouabilité rapportée",
       "vendors": [
@@ -783,7 +852,8 @@
             "series-s"
           ]
         }
-      }
+      },
+      "followPackageAsset": "victory.exe"
     },
     {
       "id": "foxhound",
@@ -808,6 +878,29 @@
         "L’eau reflète le ciel, sans reflet des bateaux ni des îles dans le rapport cité."
       ],
       "packages": [
+        {
+          "version": "v0.8.1",
+          "revision": 1795939795,
+          "runtime": {
+            "path": "victory.exe",
+            "args": [
+              "run",
+              "{exe}",
+              "--execute",
+              "--console",
+              "series-s"
+            ],
+            "requiredFiles": [
+              "Foxhound.exe"
+            ]
+          },
+          "package": {
+            "uri": "https://github.com/readmet3xt-lab/foxhound/releases/download/v0.8.1/foxhound-windows-x64.zip",
+            "format": "zip",
+            "bytes": 4428651,
+            "sha256": "dbe7b443dcffec81369dd78e397af5884378c74a1190bfc3c5c66b841c93a7d1"
+          }
+        },
         {
           "version": "v0.2.0-pre.5",
           "revision": 1795863479,
@@ -1075,7 +1168,8 @@
         "NVIDIA"
       ],
       "platform": "Xbox Series → Windows",
-      "releaseRepo": "stellarr-studio/kelvaroq"
+      "releaseRepo": "stellarr-studio/kelvaroq",
+      "followPackageAsset": "Kelvaroq-{version}-windows-x64.zip"
     },
     {
       "id": "neptune",
@@ -1391,6 +1485,35 @@
       "knownIssues": [],
       "packages": [
         {
+          "version": "v0.5.9",
+          "revision": 1795975956,
+          "runtime": {
+            "path": "runtime/ScarlettPort-Runtime.exe",
+            "args": [
+              "run",
+              "{exe}",
+              "--execute",
+              "--console",
+              "series-s"
+            ],
+            "requiredFiles": [
+              "runtime/D3D12/D3D12Core.dll"
+            ],
+            "workingDirectory": "runtime",
+            "environment": {
+              "SCARLETT_CACHE_DIR": "{cache}",
+              "SCARLETT_DATA_DIR": "{data}",
+              "SCARLETT_GAME_DIR": "{build}"
+            }
+          },
+          "package": {
+            "uri": "https://github.com/ZigZagBoi1/ScarlettPort/releases/download/v0.5.9/ScarlettPort-v0.5.9-win64.zip",
+            "format": "zip",
+            "bytes": 14385542,
+            "sha256": "6bf4f077c6f6d62b4f73104d4ff157bba3aee57561931ce59eb232ec9b449ffc"
+          }
+        },
+        {
           "version": "v0.5.4",
           "revision": 1,
           "runtime": {
@@ -1426,7 +1549,8 @@
         "NVIDIA"
       ],
       "platform": "Xbox Series → Windows",
-      "releaseRepo": "ZigZagBoi1/ScarlettPort"
+      "releaseRepo": "ZigZagBoi1/ScarlettPort",
+      "followPackageAsset": "ScarlettPort-{tag}-win64.zip"
     },
     {
       "id": "victory-fork",

@@ -9,7 +9,8 @@ Console.OutputEncoding = new UTF8Encoding(false);
 var wireJson = new JsonSerializerOptions(Catalog.Json) { WriteIndented = false };
 try
 {
-    var service = new LibraryService(args is ["--test-root", var testRoot] ? testRoot : null);
+    var testRoot = args.Length >= 2 && args[0] == "--test-root" ? args[1] : null;
+    var service = new LibraryService(testRoot, testRoot is null || args.Contains("--online"));
     while (await Console.In.ReadLineAsync() is { } line)
     {
         try
@@ -39,10 +40,14 @@ internal sealed class LibraryService : IAsyncDisposable
     private readonly StateStore db;
     private readonly PortManager ports;
     private readonly LiveCatalogFeed feed;
+    private readonly PublishedCatalog published;
+    private readonly bool online;
     private readonly CancellationTokenSource lifetime = new();
     private readonly Task? feedLoop;
+    private readonly Task? scanLoop;
+    private readonly object scanGate = new();
     private readonly Dictionary<string, Process> games = [];
-    private Catalog catalog;
+    private volatile Catalog catalog;
     private volatile ImportedBuild? build;
     private volatile TransferJob? pending;
     private volatile CancellationTokenSource? cancellation;
@@ -53,11 +58,13 @@ internal sealed class LibraryService : IAsyncDisposable
     private Task? scanTask;
     private Task? initialImport;
 
-    public LibraryService(string? rootOverride)
+    public LibraryService(string? rootOverride, bool online)
     {
         root = rootOverride ?? PortManager.DefaultRoot;
-        catalog = Catalog.Load(catalogDirectory, root);
         db = new(root);
+        this.online = online;
+        published = new(db, online, rootOverride is null || online ? null : Path.Combine(root, "catalog.published.test.json"));
+        catalog = published.WithCache(Catalog.Load(catalogDirectory, root));
         feed = new(db);
         ports = new(db, root, db.Get<string>("library") ?? PortManager.DefaultLibrary);
         foreach (var port in catalog.Ports) ports.Detect(port);
@@ -66,7 +73,11 @@ internal sealed class LibraryService : IAsyncDisposable
         var folder = Directory.Exists(previous) ? previous : catalog.Xbox.DefaultPath;
         if (folder is not null && Directory.Exists(folder))
             initialImport = ImportInitiallyAsync(folder);
-        if (rootOverride is null) feedLoop = TrackFeedAsync(lifetime.Token);
+        if (rootOverride is null)
+        {
+            feedLoop = TrackFeedAsync(lifetime.Token);
+            scanLoop = TrackVersionsAsync(lifetime.Token);
+        }
     }
 
     public async Task<object?> DispatchAsync(string action, JsonElement args)
@@ -78,8 +89,9 @@ internal sealed class LibraryService : IAsyncDisposable
         switch (action)
         {
             case "catalog":
-                return new { version = feed.Revision(catalog.Version), ports = feed.Merge(catalog.Ports),
-                    benchmarks = catalog.Benchmarks.Concat(db.Get<Benchmark[]>("benchmarks") ?? []) };
+                var currentCatalog = catalog;
+                return new { version = feed.Revision(currentCatalog.Version), ports = feed.Merge(currentCatalog.Ports),
+                    benchmarks = currentCatalog.Benchmarks.Concat(db.Get<Benchmark[]>("benchmarks") ?? []) };
             case "sync-feed":
                 _ = feed.RefreshAsync(lifetime.Token);
                 break;
@@ -93,16 +105,16 @@ internal sealed class LibraryService : IAsyncDisposable
                 StartBuildTransfer();
                 break;
             case "exe":
-                Begin(new("executable", Target: Required("folder")));
+                _ = Begin(new("executable", Target: Required("folder")));
                 break;
             case "demo":
-                Begin(new("demo"));
+                _ = Begin(new("demo"));
                 break;
             case "pause":
                 PauseTransfer();
                 break;
             case "resume":
-                if (pending is { } job) Begin(job);
+                if (pending is { } job) _ = Begin(job);
                 break;
             case "dismiss":
                 if (cancellation is not null) throw new IOException("Mets le transfert en pause avant de le retirer.");
@@ -118,15 +130,7 @@ internal sealed class LibraryService : IAsyncDisposable
                 db.Set(setting, Required("path"));
                 break;
             case "scan":
-                if (scanTask is null || scanTask.IsCompleted)
-                {
-                    if (pending is null)
-                    {
-                        var next = Catalog.Load(catalogDirectory, root);
-                        catalog = next;
-                    }
-                    scanTask = ScanAsync();
-                }
+                _ = StartScan();
                 break;
             case "import-port":
                 ports.Import(Port(), Required("version"), Required("folder"));
@@ -145,7 +149,7 @@ internal sealed class LibraryService : IAsyncDisposable
                 break;
             case "install-port":
                 var port = Port();
-                Begin(InstallJob(port) ?? throw new IOException(port.InstallNote ?? "Aucune méthode d’installation automatique disponible pour ce port."));
+                _ = Begin(InstallJob(port) ?? throw new IOException(port.InstallNote ?? "Aucune méthode d’installation automatique disponible pour ce port."));
                 break;
             case "pin":
                 ports.SetPinned(Port(), Enabled());
@@ -153,7 +157,7 @@ internal sealed class LibraryService : IAsyncDisposable
             case "auto":
                 var enabled = Enabled();
                 ports.SetAuto(Port(), enabled);
-                if (enabled && (scanTask is null || scanTask.IsCompleted)) scanTask = ScanAsync();
+                if (enabled) _ = StartScan();
                 break;
             case "activate":
                 ports.Activate(Port(), Required("version"));
@@ -183,7 +187,6 @@ internal sealed class LibraryService : IAsyncDisposable
                 Open(Path.Combine(catalogDirectory, "exemple-mesures.json"));
                 break;
             case "shutdown":
-                await DisposeAsync();
                 return null;
             default:
                 throw new IOException("Action inconnue.");
@@ -199,13 +202,16 @@ internal sealed class LibraryService : IAsyncDisposable
             if (game.ExitCode != 0) notice = $"Le port {id} s’est arrêté (code {game.ExitCode}). Consulte les journaux.";
         }
         var current = build;
+        var currentCatalog = catalog;
         var activeTransfer = cancellation;
         var spec = catalog.Xbox.LocalTorrent;
         var destination = Destination();
         return new
         {
-            version = feed.Revision(catalog.Version),
-            catalogVersion = catalog.Version,
+            version = feed.Revision(currentCatalog.Version),
+            catalogVersion = currentCatalog.Version,
+            publishedCatalog = published.Status,
+            scanningVersions = scanTask is { IsCompleted: false },
             feed = feed.Status(),
             build = current,
             checking = initialImport is { IsCompleted: false },
@@ -217,7 +223,7 @@ internal sealed class LibraryService : IAsyncDisposable
                 progress,
                 error = transferError
             },
-            ports = catalog.Ports.Where(p => p.Adapter != "tracked").ToDictionary(p => p.Id, p => new
+            ports = currentCatalog.Ports.Where(p => p.Adapter != "tracked").ToDictionary(p => p.Id, p => new
             {
                 active = ports.Active(p), installed = ports.Installed(p), choice = ports.Choice(p),
                 candidate = InstallJob(p), remote = ports.Remote(p), playing = games.ContainsKey(p.Id),
@@ -273,9 +279,9 @@ internal sealed class LibraryService : IAsyncDisposable
             var need = Transfers.RemainingSpace(catalog.Xbox, destination);
             if (Transfers.AvailableSpace(destination) is { } free && free < need)
                 throw new IOException($"Espace insuffisant sur {Path.GetPathRoot(destination)}. {free / 1e9:0.0} Go libres, {need / 1e9:0.0} Go requis. Choisis un autre disque dans Réglages.");
-            Begin(new("torrent", Target: destination));
+            _ = Begin(new("torrent", Target: destination));
         }
-        else Begin(new(catalog.Xbox.Data is null ? "demo" : "build"));
+        else _ = Begin(new(catalog.Xbox.Data is null ? "demo" : "build"));
     }
 
     private TransferJob? InstallJob(PortSpec port)
@@ -286,10 +292,11 @@ internal sealed class LibraryService : IAsyncDisposable
 
     private readonly object transferGate = new();
 
-    private void Begin(TransferJob job)
+    private Task Begin(TransferJob job)
     {
         lock (transferGate)
         {
+            lifetime.Token.ThrowIfCancellationRequested();
             if (cancellation is not null || pending is not null && pending != job)
                 throw new IOException("Reprends ou retire le transfert en attente avant de continuer.");
             db.Set("pending", job);
@@ -298,7 +305,7 @@ internal sealed class LibraryService : IAsyncDisposable
             transferError = null;
             var token = new CancellationTokenSource();
             cancellation = token;
-            transferTask = Task.Run(() => ExecuteTransferAsync(job, token));
+            return transferTask = Task.Run(() => ExecuteTransferAsync(job, token));
         }
     }
 
@@ -369,23 +376,52 @@ internal sealed class LibraryService : IAsyncDisposable
         }
     }
 
-    private async Task ScanAsync()
+    private Task StartScan()
+    {
+        lock (scanGate)
+            return scanTask is { IsCompleted: false } ? scanTask : scanTask = ScanAsync(lifetime.Token);
+    }
+
+    private async Task ScanAsync(CancellationToken token)
     {
         try
         {
+            await published.RefreshAsync(token);
+            if (pending is not { Kind: "port" or "port-source" })
+            {
+                var next = published.WithCache(pending is null ? Catalog.Load(catalogDirectory, root) : catalog);
+                if (catalog.Version != next.Version)
+                    foreach (var port in next.Ports) ports.Detect(port);
+                catalog = next;
+            }
             var candidates = catalog.Ports.Where(p => p.Adapter != "tracked").ToArray();
-            await Task.WhenAll(candidates.Select(ports.CheckRemoteAsync));
+            if (online)
+                await Parallel.ForEachAsync(candidates, new ParallelOptions { MaxDegreeOfParallelism = 4, CancellationToken = token },
+                    (port, stop) => new ValueTask(ports.CheckRemoteAsync(port, stop)));
             foreach (var port in candidates)
             {
+                token.ThrowIfCancellationRequested();
                 var choice = ports.Choice(port);
                 if (choice.AutoUpdate && ports.Active(port) is not null && InstallJob(port) is { } install && pending is null)
                 {
-                    try { Begin(install); }
+                    try { await Begin(install); }
                     catch (IOException) when (pending is not null) { }
                 }
             }
         }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception ex) { notice = $"Recherche des mises à jour interrompue. {ex.Message}"; }
+    }
+
+    private async Task TrackVersionsAsync(CancellationToken token)
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromMinutes(LiveCatalogFeed.IntervalMinutes));
+        try
+        {
+            do { await StartScan(); }
+            while (await timer.WaitForNextTickAsync(token));
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
     }
 
     private async Task TrackFeedAsync(CancellationToken token)
@@ -482,6 +518,8 @@ internal sealed class LibraryService : IAsyncDisposable
             catch (TimeoutException) { }
         }
         if (feedLoop is not null) await feedLoop;
+        if (scanLoop is not null) await scanLoop;
+        if (scanTask is not null) await scanTask;
     }
 
     private sealed record ImportedBuild(string Path, BuildCheck Check);

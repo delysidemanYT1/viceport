@@ -25,8 +25,8 @@ $options.RedirectStandardOutput = $true
 $options.StandardOutputEncoding = [Text.Encoding]::UTF8
 $options.CreateNoWindow = $true
 
-function Invoke-Service([string] $Action) {
-    $request = @{ action = $Action; args = @{} } | ConvertTo-Json -Compress
+function Invoke-Service([string] $Action, [hashtable] $Arguments = @{}) {
+    $request = @{ action = $Action; args = $Arguments } | ConvertTo-Json -Compress
     $service.StandardInput.WriteLine($request)
     $service.StandardInput.Flush()
     $line = $service.StandardOutput.ReadLineAsync().WaitAsync([TimeSpan]::FromSeconds(20)).GetAwaiter().GetResult()
@@ -47,6 +47,28 @@ function Wait-ForSnapshot([scriptblock] $Condition) {
     throw "Le service n’a pas atteint l’étape attendue."
 }
 
+$fixture = Join-Path $root 'catalog.published.test.json'
+$bundled = Get-Content -Raw -LiteralPath (Join-Path $package 'Catalog/catalog.json') | ConvertFrom-Json
+$initialVersion = [version]$bundled.version
+$firstVersion = "$($initialVersion.Major).$($initialVersion.Minor).$($initialVersion.Build).$($initialVersion.Revision + 1)"
+$secondVersion = "$($initialVersion.Major).$($initialVersion.Minor).$($initialVersion.Build).$($initialVersion.Revision + 2)"
+function Write-CatalogFixture([string] $Version, [int] $Revision) {
+    $ports = foreach ($id in 'test-port-a', 'test-port-b') {
+        @{
+            id = $id; name = $id; author = 'Fixture'; repository = ''; adapter = 'demo'; localVersion = ''
+            localFolder = ''; libraryMarker = ''; gpus = @(); prerequisites = ''; options = @(); knownIssues = @()
+            packages = @(@{
+                version = "demo-$Revision"; revision = $Revision
+                package = @{ uri = "demo://fixture/port-$Revision.zip"; format = 'zip' }
+            })
+        }
+    }
+    @{
+        schema = 1; version = $Version; ports = @($bundled.ports) + @($ports); benchmarks = $bundled.benchmarks
+        xbox = @{ localTorrent = @{ fileName = 'should-never-be-used.torrent' } }
+    } | ConvertTo-Json -Depth 30 | Set-Content -Encoding utf8 -LiteralPath $fixture
+}
+
 $service = [Diagnostics.Process]::Start($options)
 try {
     $catalog = Invoke-Service 'catalog'
@@ -65,11 +87,46 @@ try {
     $done = Wait-ForSnapshot { param($s) -not $s.transfer }
     if ($done.notice -notlike '*terminé et contrôlé*') { throw "Le transfert n’a pas été validé." }
 
+    Write-CatalogFixture $firstVersion 1
+    $null = Invoke-Service 'scan'
+    $first = Wait-ForSnapshot { param($s) $s.catalogVersion -eq $firstVersion -and -not $s.scanningVersions }
+    if ($first.settings.buildSourceConfigured) { throw 'Une source Xbox distante a remplacé la configuration locale.' }
+    foreach ($id in 'test-port-a', 'test-port-b') {
+        $null = Invoke-Service 'install-port' @{ port = $id }
+        $null = Wait-ForSnapshot { param($s) $s.ports.$id.active.version -eq 'demo-1' -and -not $s.transfer }
+        $null = Invoke-Service 'auto' @{ port = $id; enabled = $true }
+    }
+    $null = Wait-ForSnapshot { param($s) -not $s.scanningVersions }
+
+    Write-CatalogFixture $secondVersion 2
+    $null = Invoke-Service 'scan'
+    $updated = Wait-ForSnapshot { param($s) $s.catalogVersion -eq $secondVersion -and -not $s.scanningVersions }
+    foreach ($id in 'test-port-a', 'test-port-b') {
+        if ($updated.ports.$id.active.version -ne 'demo-2' -or @($updated.ports.$id.installed).Count -ne 2) {
+            throw "La mise à jour automatique de $id a échoué."
+        }
+    }
+    $rolledBack = Invoke-Service 'rollback' @{ port = 'test-port-a' }
+    if ($rolledBack.ports.'test-port-a'.active.version -ne 'demo-1' -or -not $rolledBack.ports.'test-port-a'.choice.pinned) {
+        throw 'La version précédente devait rester accessible après la mise à jour.'
+    }
+    Write-CatalogFixture $firstVersion 1
+    $null = Invoke-Service 'scan'
+    $null = Wait-ForSnapshot { param($s) $s.catalogVersion -eq $secondVersion -and -not $s.scanningVersions }
+
     $null = Invoke-Service 'shutdown'
     if (-not $service.WaitForExit(10000) -or $service.ExitCode -ne 0) {
         throw "Le service ne s’est pas arrêté correctement."
     }
-    Write-Output "Paquet Windows vérifié. $(@($catalog.ports).Count) fiches et reprise de la démonstration."
+    $service.Dispose()
+    $service = [Diagnostics.Process]::Start($options)
+    $cached = Invoke-Service 'snapshot'
+    if ($cached.catalogVersion -ne $secondVersion -or $cached.ports.'test-port-a'.active.version -ne 'demo-1') {
+        throw 'Le catalogue ou la version épinglée ont été perdus au redémarrage.'
+    }
+    $null = Invoke-Service 'shutdown'
+    if (-not $service.WaitForExit(10000) -or $service.ExitCode -ne 0) { throw "Le service ne s’arrête pas." }
+    Write-Output "Paquet Windows vérifié. $(@($catalog.ports).Count) fiches, démo reprenable, catalogue en cache, deux mises à jour automatiques et retour de version."
 }
 finally {
     if (-not $service.HasExited) {

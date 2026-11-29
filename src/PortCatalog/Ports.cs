@@ -4,8 +4,6 @@ using System.Net;
 using System.Net.Http;
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using System.Xml;
-using System.Xml.Linq;
 
 namespace PortCatalog;
 
@@ -106,6 +104,14 @@ internal sealed class PortManager(StateStore db, string root, string library)
     public async Task InstallAsync(PortSpec port, PortRelease release, Transfers transfers, IProgress<TransferProgress> progress,
                                    CancellationToken token)
     {
+        var existing = Installed(port).FirstOrDefault(install => install.Managed && install.Version == release.Version &&
+            IsUsable(port, install));
+        if (existing is not null)
+        {
+            token.ThrowIfCancellationRequested();
+            Register(port, existing, respectPin: true);
+            return;
+        }
         var staging = await transfers.PackageAsync(port.Id, release, progress, token);
         var install = new PortInstall(port.Id, release.Version, staging, Profile(port), true, release.Revision, release.Runtime);
         if (!IsUsable(port, install))
@@ -299,7 +305,10 @@ internal sealed class PortManager(StateStore db, string root, string library)
         var cache = Path.Combine(install.Profile, "Cache");
         var data = Path.Combine(install.Profile, "Data");
         foreach (var (key, value) in runtime.Environment ?? [])
-            launch.Environment[key] = value switch { "{cache}" => cache, "{data}" => data, "{build}" => build, _ => value };
+            launch.Environment[key] = value switch
+            {
+                "{cache}" => cache, "{data}" => data, "{build}" => build, "{profile}" => install.Profile, _ => value
+            };
         launch.Environment["VICTORY_GAME_DIR"] = build;
         launch.Environment["VICTORY_CACHE_DIR"] = cache;
         launch.Environment["VICTORY_DATA_DIR"] = data;
@@ -344,83 +353,99 @@ internal sealed class PortManager(StateStore db, string root, string library)
         }
     }
 
-    public async Task CheckRemoteAsync(PortSpec port)
+    public async Task CheckRemoteAsync(PortSpec port, CancellationToken token = default)
     {
         if (port.ReleaseRepo is null) return;
         var repo = port.ReleaseRepo;
         if (!Regex.IsMatch(repo, @"\A[\w.-]+/[\w.-]+\z")) throw new InvalidDataException("Dépôt GitHub invalide.");
+        var cached = Remote(port);
+        var now = DateTimeOffset.UtcNow;
+        if (port.FollowPackageAsset is null && cached?.Checked is { } checkedAt &&
+            now - checkedAt < TimeSpan.FromHours(1)) return;
         try
         {
             if (port.FollowPackageAsset is not null)
             {
-                var package = await PublishedPackageAsync(port, repo);
-                if (package is not null) db.Set($"release-package:{port.Id}:{package.Version}", package);
-                db.Set("remote:" + port.Id, new RemoteVersion(package?.Version, null,
-                    package is not null ? "Archive Windows vérifiée par empreinte, préversions incluses."
-                        : "Aucune archive Windows vérifiable dans les publications récentes.", package));
+                using var releases = await GitHubAsync(repo, "releases?per_page=8", token);
+                var package = releases is null ? null : PublishedPackage(port, repo, releases.RootElement);
+                var previous = cached?.Package;
+                var publishedTag = releases?.RootElement.EnumerateArray().FirstOrDefault() is { ValueKind: JsonValueKind.Object } recent
+                    ? recent.GetProperty("tag_name").GetString() : null;
+                if (previous is not null && (package is null || previous.Revision > package.Revision)) package = previous;
+                var note = publishedTag is not null && publishedTag == package?.Version
+                    ? "Publication Windows vérifiée par SHA-256."
+                    : "Dernière publication sans paquet compatible vérifiable. La dernière version prise en charge reste disponible.";
+                if (package is not null)
+                {
+                    db.SetMany(($"release-package:{port.Id}:{package.Version}", package),
+                        ("remote:" + port.Id, new RemoteVersion(publishedTag, null, note, package)));
+                    return;
+                }
+                db.Set("remote:" + port.Id, new RemoteVersion(publishedTag, null, note));
                 return;
             }
 
             var followRelease = port.Packages.Length > 0;
             var followCommit = port.SourceBuild is not null || !followRelease;
-            using var release = followRelease ? await GitHubAsync(repo, "releases?per_page=1") : null;
-            using var commit = followCommit ? await GitHubAsync(repo, "commits/HEAD") : null;
+            using var release = followRelease ? await GitHubAsync(repo, "releases?per_page=1", token) : null;
+            using var commit = followCommit ? await GitHubAsync(repo, "commits/HEAD", token) : null;
             var tag = release?.RootElement.EnumerateArray().FirstOrDefault() is { ValueKind: JsonValueKind.Object } latest
                 ? latest.GetProperty("tag_name").GetString() : null;
             var head = commit?.RootElement.GetProperty("sha").GetString();
             db.Set("remote:" + port.Id, new RemoteVersion(tag, head,
-                tag != null ? "Version publiée détectée." : head != null ? "Dernier commit détecté." : "Dépôt ou version non accessible."));
+                tag != null ? "Version publiée détectée." : head != null ? "Dernier commit détecté." : "Dépôt ou version non accessible.",
+                Checked: now));
         }
-        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException or XmlException or IOException)
+        catch (Exception ex) when (!token.IsCancellationRequested &&
+            ex is HttpRequestException or TaskCanceledException or JsonException or IOException or InvalidOperationException or KeyNotFoundException)
         {
-            var cached = Remote(port);
-            db.Set("remote:" + port.Id, new RemoteVersion(cached?.Version, cached?.Commit, "Vérification indisponible. Réessaie depuis Réglages.", cached?.Package));
+            db.Set("remote:" + port.Id, new RemoteVersion(cached?.Version, cached?.Commit,
+                "Vérification indisponible. Réessaie depuis Réglages.", cached?.Package, cached?.Checked));
         }
     }
 
-    private static async Task<PortRelease?> PublishedPackageAsync(PortSpec port, string repo)
+    private static PortRelease? PublishedPackage(PortSpec port, string repo, JsonElement releases)
     {
-        if (port.FollowPackageAsset is not { } name ||
-            port.Packages.OrderByDescending(package => package.Revision).FirstOrDefault()?.Runtime is not { } runtime)
+        var reference = port.Packages.OrderByDescending(package => package.Revision).FirstOrDefault();
+        if (port.FollowPackageAsset is not { } pattern || reference?.Runtime is not { } runtime)
             return null;
 
-        var baseUrl = $"https://github.com/{repo}/releases";
-        using var response = await Transfers.Http.GetAsync(baseUrl + ".atom");
-        response.EnsureSuccessStatusCode();
-        using var stream = await response.Content.ReadAsStreamAsync();
-        using var reader = XmlReader.Create(stream, new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit });
-        var feed = XDocument.Load(reader);
-        XNamespace atom = "http://www.w3.org/2005/Atom";
-        var tagPrefix = baseUrl + "/tag/";
-        var digestPattern = @"(?<![a-fA-F0-9])([a-fA-F0-9]{64})[ \t]+\*?" + Regex.Escape(name) + @"(?=\s|<|$)";
-
-        foreach (var entry in feed.Root?.Elements(atom + "entry") ?? [])
+        PortRelease? latest = null;
+        foreach (var release in releases.EnumerateArray())
         {
-            var url = (string?)entry.Element(atom + "link")?.Attribute("href");
-            if (url is null || !url.StartsWith(tagPrefix, StringComparison.Ordinal)) continue;
-            var tag = url[tagPrefix.Length..];
-            if (!Regex.IsMatch(tag, @"\Av[0-9]+\.[0-9]+\.[0-9]+(?:-pre\.[0-9]+)?\z") ||
-                !DateTimeOffset.TryParse((string?)entry.Element(atom + "updated"),
-                    System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AssumeUniversal, out var date))
+            if (release.GetProperty("draft").GetBoolean() ||
+                release.GetProperty("tag_name").GetString() is not { } tag ||
+                !Regex.IsMatch(tag, @"\Av?[0-9]+(?:\.[0-9]+){1,3}(?:-[a-zA-Z0-9]+(?:[.-][a-zA-Z0-9]+)*)?\z") ||
+                !release.GetProperty("published_at").TryGetDateTimeOffset(out var date))
                 continue;
             var revision = date.ToUnixTimeSeconds();
-            if (revision is <= 0 or > int.MaxValue) continue;
-            var digest = Regex.Match((string?)entry.Element(atom + "content") ?? "", digestPattern);
-            if (!digest.Success) continue;
-            return new(tag, (int)revision, new($"{baseUrl}/download/{tag}/{name}", "zip", null, digest.Groups[1].Value, null), runtime);
+            if (revision <= reference.Revision || revision > int.MaxValue || revision <= latest?.Revision) continue;
+            var name = pattern.Replace("{tag}", tag).Replace("{version}", tag.TrimStart('v'));
+            var expectedUrl = $"https://github.com/{repo}/releases/download/{tag}/{Uri.EscapeDataString(name)}";
+            foreach (var asset in release.GetProperty("assets").EnumerateArray())
+            {
+                if (asset.GetProperty("name").GetString() != name ||
+                    !asset.TryGetProperty("digest", out var digest) || digest.GetString() is not { } hash ||
+                    !Regex.IsMatch(hash, @"\Asha256:[0-9a-fA-F]{64}\z") ||
+                    !asset.GetProperty("size").TryGetInt64(out var size) || size <= 0 ||
+                    !string.Equals(asset.GetProperty("browser_download_url").GetString(), expectedUrl, StringComparison.OrdinalIgnoreCase))
+                    continue;
+                latest = new(tag, (int)revision, reference.Package with { Uri = expectedUrl, Bytes = size, Sha256 = hash[7..] }, runtime);
+                break;
+            }
         }
-        return null;
+        return latest ?? reference;
     }
 
-    private static async Task<JsonDocument?> GitHubAsync(string repo, string endpoint)
+    private static async Task<JsonDocument?> GitHubAsync(string repo, string endpoint, CancellationToken token)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, $"https://api.github.com/repos/{repo}/{endpoint}");
-        request.Headers.UserAgent.ParseAdd("VicePort/0.6.2");
+        request.Headers.UserAgent.ParseAdd("VicePort/0.6.3");
         request.Headers.Accept.ParseAdd("application/vnd.github+json");
-        using var response = await Transfers.Http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead);
+        using var response = await Transfers.Http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token);
         if (response.StatusCode == HttpStatusCode.NotFound) return null;
         response.EnsureSuccessStatusCode();
-        return await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync());
+        return await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync(token), cancellationToken: token);
     }
 
     public string Saves(PortSpec port) => Saves(port, Active(port));

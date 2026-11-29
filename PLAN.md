@@ -14,3 +14,12 @@
 - [x] Renommer le dépôt, publier la version VicePort et vérifier sa compatibilité avec l’installation précédente.
 
 [VicePort 0.6.2](https://github.com/delysidemanYT1/viceport/releases/tag/v0.6.2) · [Vérification Windows](https://github.com/delysidemanYT1/viceport/actions/runs/46158312367)
+
+## Catalogue et versions en ligne
+
+- [x] Identifier les versions installées uniquement sur le PC et vérifier les publications amont.
+- [x] Synchroniser le catalogue public depuis GitHub au démarrage et périodiquement, avec un cache hors ligne.
+- [x] Détecter et installer les archives vérifiées et le binaire officiel de VIctory-NVIDIA, avec retour à la version précédente.
+- [x] Afficher les versions disponibles et l’état de la synchronisation dans l’interface.
+- [x] Vérifier l’installation de quatre paquets amont, la détection d’une version absente du ZIP et deux mises à jour automatiques consécutives.
+- [ ] Vérifier la synchronisation depuis le catalogue public après publication, le ZIP GitHub et le résultat de GitHub Actions.

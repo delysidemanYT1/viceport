@@ -245,9 +245,13 @@ internal sealed class Transfers(string root, string? aria2)
         var work = Path.Combine(tempRoot, "ports", id, release.Version);
         var staging = Path.Combine(work, "assembly");
         Directory.CreateDirectory(staging);
-        if (release.Package.Format != "zip" || (release.Package.Sha256 is not { Length: 64 } && !IsDemo(release.Package.Uri)))
-            throw new InvalidDataException("Le paquet doit être un ZIP avec une empreinte SHA-256.");
-        await MaterializeAsync(release.Package, Path.Combine(work, "archive"), staging, null, "Paquet du port", progress, token);
+        if (release.Package.Format is not ("zip" or "file") ||
+            (release.Package.Sha256 is not { Length: 64 } && !IsDemo(release.Package.Uri)))
+            throw new InvalidDataException("Le paquet doit avoir une empreinte SHA-256 et être un ZIP ou un exécutable.");
+        var output = release.Package.Format == "file"
+            ? release.Runtime?.Path ?? throw new InvalidDataException("Le chemin du lanceur est absent du catalogue.")
+            : null;
+        await MaterializeAsync(release.Package, Path.Combine(work, "archive"), staging, output, "Paquet du port", progress, token);
         return staging;
     }
 

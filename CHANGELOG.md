@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 0.6.3
+
+Synchronisation du catalogue public avec GitHub, cache hors ligne et détection des paquets amont vérifiables. Nouveaux paquets de Foxhound, VIctory-NVIDIA, Vilocity et ScarlettPort. La liste affiche la version disponible et permet de mettre à jour un port directement.
+
 ## 0.6.2
 
 L’application devient VicePort. Le dépôt, la fenêtre, les exécutables et le paquet Windows portent ce nom. Les installations existantes retrouvent leurs profils, leurs préférences et leurs sauvegardes.

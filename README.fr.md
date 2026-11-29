@@ -18,9 +18,9 @@ Le paquet vise Windows 10/11 x64 avec [Microsoft Edge WebView2 Runtime](https://
 
 - **Catalogue** affiche les stades documentés, les défauts de rendu et les FPS en jeu, filtrables par NVIDIA, AMD et Intel. Les valeurs manquantes s’affichent comme **Non connu**. Le tri **PC de référence** utilise les essais RTX 5070 Ti, Ryzen 7 7800X3D et 32 Go pour les versions concernées.
 - **Installer** télécharge un paquet contrôlé ou compile une révision précise. Certains ports demandent une installation manuelle, expliquée dans leur fiche. Une compilation à la volée nécessite Git, Rust et les outils C++ de Visual Studio.
-- **Installations** permet de lancer, d’épingler et de rétablir une version. Les mises à jour automatiques sont configurables par port lorsque le catalogue dispose d’un paquet pris en charge.
+- **Installations** permet de lancer, d’épingler et de rétablir une version. Active **Mises à jour automatiques** dans la fiche d’un port installé pour recevoir ses mises à jour compatibles en arrière-plan. Les versions restent installées côte à côte.
 - **Sauvegardes** synchronise la progression entre profils compatibles avant le lancement suivant. Ferme la partie avant de changer de port. Chaque profil conserve ses réglages et son cache. Les fichiers remplacés sont conservés dans des copies de secours. XCL utilise un stockage séparé.
-- **Réglages** donne accès aux journaux, à l’import de mesures et à la configuration des transferts. Le catalogue actualise les données publiques au démarrage puis toutes les 15 minutes pendant son exécution. Les relevés importés du suivi communautaire restent identifiés.
+- **Réglages** donne accès aux journaux, à l’import de mesures et à la configuration des transferts. Au démarrage et toutes les 15 minutes, VicePort vérifie le catalogue public et les publications GitHub des ports pris en charge. Le dernier catalogue reste disponible hors ligne. Le suivi communautaire fournit les rapports de projets. Les fiches indiquent l’état de l’installation quand aucun paquet ou parcours de compilation compatible n’est disponible.
 
 Le code et le catalogue de l’application sont disponibles sous licence MIT. Les exécutables, archives, torrents, données et sauvegardes du jeu sont exclus de la distribution. Les ports et dépendances conservent leurs propres licences. Projet communautaire indépendant de Rockstar Games et de Take-Two Interactive.
 
@@ -30,7 +30,7 @@ Prérequis de développement sur Windows x64 : PowerShell 7, [SDK .NET 8](https
 
 ```powershell
 pwsh -File scripts/Build-Windows.ps1
-pwsh -File scripts/Test-Windows.ps1 -PackageDirectory artifacts/VicePort-0.6.2-Windows-x64
+pwsh -File scripts/Test-Windows.ps1 -PackageDirectory artifacts/VicePort-0.6.3-Windows-x64
 ```
 
 La compilation produit le ZIP et son empreinte dans `artifacts/`. Le test rapide vérifie le dialogue avec le service publié, la pause, la reprise et la fin d’un transfert de démonstration en utilisant un état isolé.

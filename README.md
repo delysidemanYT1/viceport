@@ -18,9 +18,9 @@ The portable package targets Windows 10 and 11 x64 with the [Microsoft Edge WebV
 
 - **Catalogue** shows documented development milestones, rendering issues, and in-game FPS. Filter by NVIDIA, AMD, or Intel. Missing measurements are marked **Non connu** (unknown). **PC de référence** ranks recorded tests for an RTX 5070 Ti, Ryzen 7 7800X3D, and 32 GB of RAM, using results associated with the relevant port versions.
 - **Installer** downloads a verified package or builds a pinned source revision. The port page explains any manual installation steps. Building a port from source requires Git, Rust, and the Visual Studio C++ build tools.
-- **Installations** lets you launch ports, pin versions, and roll back. Enable automatic updates per port when a supported package is available.
+- **Installations** lets you launch ports, pin versions, and roll back. Turn on **Mises à jour automatiques** for an installed port to download compatible updates in the background. Versions are kept side by side.
 - **Sauvegardes** syncs game progress across compatible profiles before the next launch. Close the running game before switching ports. Each profile keeps its own settings and cache, and overwritten save files are backed up. XCL uses separate save storage.
-- **Réglages** provides access to logs, benchmark imports, and transfer settings. The app refreshes public catalogue data at startup and every 15 minutes while it runs. It labels figures from the community tracker with their source.
+- **Réglages** provides access to logs, benchmark imports, and transfer settings. VicePort checks the public catalogue and supported GitHub releases at startup and every 15 minutes while it runs. The last known catalogue stays available offline. The community tracker supplies project reports. Ports without a supported package or build recipe are displayed with the installation information available.
 
 The application code and catalogue are MIT-licensed. Game executables, archives, torrents, game data, and saves are excluded from distribution. Ports and dependencies retain their own licenses. VicePort is an independent community project and has no affiliation with Rockstar Games or Take-Two Interactive.
 
@@ -30,7 +30,7 @@ On Windows x64, install PowerShell 7, the [.NET 8 SDK](https://dotnet.microsoft.
 
 ```powershell
 pwsh -File scripts/Build-Windows.ps1
-pwsh -File scripts/Test-Windows.ps1 -PackageDirectory artifacts/VicePort-0.6.2-Windows-x64
+pwsh -File scripts/Test-Windows.ps1 -PackageDirectory artifacts/VicePort-0.6.3-Windows-x64
 ```
 
 The build script writes the ZIP and its checksum to `artifacts/`. The smoke test checks that the packaged service responds and that a demo transfer can pause, resume, and finish in an isolated profile. [Windows build and test results](https://github.com/delysidemanYT1/viceport/actions/workflows/windows.yml)

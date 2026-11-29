@@ -60,7 +60,7 @@ internal record PortRelease(string Version, int Revision, SourceSpec Package, Ru
 internal record PortInstall(string Port, string Version, string Root, string Profile, bool Managed, int Revision,
                             RuntimeSpec? Runtime = null);
 internal record PortChoice(string? Active = null, string? Previous = null, bool Pinned = false, bool AutoUpdate = false);
-internal record RemoteVersion(string? Version, string? Commit, string Note, PortRelease? Package = null);
+internal record RemoteVersion(string? Version, string? Commit, string Note, PortRelease? Package = null, DateTimeOffset? Checked = null);
 internal record Benchmark(string Port, string Version, string Origin, string Reference, string Gpu, string Cpu, int? Ram,
                           string Scene, string Resolution, string Date, double? Fps, double? Low, double? Menu,
                           string? Water, string? Textures, string? Lighting, string? Characters, string? Notes, double? FpsMax = null,

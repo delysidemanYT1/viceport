@@ -163,8 +163,10 @@ function renderLibrary() {
 
 function portRow({ port, local, makers, measure }, sort) {
   const built = local?.active;
-  const actual = built ? "Jouer" : "Installer";
-  const act = built ? "play" : local?.candidate ? "install-port" : "details";
+  const release = local?.candidate;
+  const actual = built ? (release ? "Mettre à jour" : "Jouer") : "Installer";
+  const act = release ? "install-port" : built ? "play" : "details";
+  const version = built && release ? built.version + " → " + release.version : built?.version ?? release?.version;
   const foot = measure?.origin?.startsWith("Test local")
     ? measure.low != null && measure.fpsMax == null ? "Bas : " + fmt(measure.low) : "Essai local"
     : measure?.isTracker ? "Suivi communautaire" : "Rapport externe";
@@ -172,7 +174,7 @@ function portRow({ port, local, makers, measure }, sort) {
   const detail = measure ? [measure.origin, measure.gpu, measure.version].join(" · ") : "Mesure non documentée";
   return '<div class="port-row' + (selected === port.id ? ' selected' : '') + '">' +
     '<button class="port-name" data-act="details" data-port="' + code(port.id) + '" aria-label="Fiche · ' + esc(port.name) + '">' +
-    '<strong>' + esc(port.name) + '</strong><small>' + esc([port.author, built?.version].filter(Boolean).join(" · ")) + '</small></button>' +
+    '<strong>' + esc(port.name) + '</strong><small>' + esc([port.author, version].filter(Boolean).join(" · ")) + '</small></button>' +
     '<span class="gpu-pill" title="' + esc(port.gpus.join(" · ")) + '">' + esc(makers.join(" / ") || "Non connu") + '</span>' +
     '<div class="fps" title="' + esc(detail) + '"><strong>' + esc(measured) + '</strong>' +
     (measure && sort !== "quality" ? "<small>" + esc(foot) + "</small>" : "") + '</div>' +
@@ -226,7 +228,7 @@ function versions(port, local) {
   if (local?.remote) out += '<p>' + esc([local.remote.note, local.remote.version ?? local.remote.commit?.slice(0, 7)].filter(Boolean).join(" ")) + '</p>';
   if (local?.active) out += action(local.playing ? "En cours" : "Jouer", "play", port.id, local.playing ? " disabled" : "");
   if (local?.candidate) {
-    out += '<p>' + esc((local.candidate.kind === "port-source" ? "Compilation automatique" : "Archive officielle contrôlée") +
+    out += '<p>' + esc((local.candidate.kind === "port-source" ? "Compilation automatique" : "Publication Windows vérifiée") +
       " · " + local.candidate.version) + '</p>';
     out += action(local.active ? "Installer cette version" : "Installer", "install-port", port.id);
   } else if (!local?.active) out += '<p>' + esc(port.installNote || "L’installation automatique reste indisponible.") + '</p>';
@@ -304,7 +306,9 @@ function renderBuild() {
 function renderSettings() {
   const s = state?.settings;
   const feed = state?.feed;
-  const key = JSON.stringify([model.version, feed, s, !!state?.transfer]);
+  const published = state?.publishedCatalog;
+  const scanning = state?.scanningVersions;
+  const key = JSON.stringify([model.version, feed, published, scanning, s, !!state?.transfer]);
   if (settingsKey === key) return;
   settingsKey = key;
   $("settings").innerHTML = '<h1 id="settings-title">Réglages</h1>' +
@@ -315,8 +319,11 @@ function renderSettings() {
     (feed?.published ? '<p>Relevé du flux · ' + esc(compactTime(feed.published)) + '</p>' : '') +
     action("Actualiser le catalogue", "sync-feed", "", feed?.updating ? " disabled" : "") +
     link("GTA VI PC Race", feed?.source) + '</section>' +
-    '<section class="section"><h2>Versions installables</h2><p>Catalogue local ' + esc(state?.catalogVersion ?? "—") + '</p>' +
-    action("Rechercher les mises à jour", "scan") + action("Ouvrir le dossier du catalogue", "open-catalog") + '</section>' +
+    '<section class="section"><h2>Versions installables</h2><p>Catalogue ' + esc(state?.catalogVersion ?? "—") + '</p><p>' +
+    esc(scanning ? "Recherche de mises à jour en cours…" : published?.error || (published?.checked
+      ? "Catalogue GitHub vérifié · " + compactTime(published.checked) : "Catalogue inclus dans VicePort.")) + '</p>' +
+    action("Rechercher les mises à jour", "scan", "", scanning ? " disabled" : "") +
+    action("Ouvrir le dossier du catalogue", "open-catalog") + '</section>' +
     '<section class="section"><h2>Sauvegardes</h2>' +
     '<label class="option"><input type="checkbox" data-change="save-sync"' +
     (s?.syncSaves === false ? "" : " checked") +
@@ -514,7 +521,5 @@ document.addEventListener("keydown", event => {
 (async () => {
   await refresh(true);
   if (!state) return;
-  service("scan").catch(() => {});
   setInterval(refresh, 650);
-  setInterval(() => service("scan").catch(() => {}), 30 * 60 * 1000);
 })();
