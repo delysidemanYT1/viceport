@@ -22,4 +22,6 @@
 - [x] Détecter et installer les archives vérifiées et le binaire officiel de VIctory-NVIDIA, avec retour à la version précédente.
 - [x] Afficher les versions disponibles et l’état de la synchronisation dans l’interface.
 - [x] Vérifier l’installation de quatre paquets amont, la détection d’une version absente du ZIP et deux mises à jour automatiques consécutives.
-- [ ] Vérifier la synchronisation depuis le catalogue public après publication, le ZIP GitHub et le résultat de GitHub Actions.
+- [x] Vérifier le ZIP public, la synchronisation du catalogue GitHub et les tests Windows de GitHub Actions.
+
+[VicePort 0.6.3](https://github.com/delysidemanYT1/viceport/releases/tag/v0.6.3) · [Vérification Windows](https://github.com/delysidemanYT1/viceport/actions/runs/46303059554)
