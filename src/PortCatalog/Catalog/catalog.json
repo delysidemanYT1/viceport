@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2026.11.29.1",
+  "version": "2026.11.29.2",
   "xbox": {
     "id": "1.0.2.1",
     "defaultPath": "C:\\Game\\GTA_VI\\GTA6.Xbox.v1.0.2.1",
@@ -781,6 +781,27 @@
         "Sans le mode d’éclairage de l’eau, elle est plus sombre et plus bleue."
       ],
       "packages": [
+        {
+          "version": "v2026.11.29.03",
+          "revision": 1795981208,
+          "runtime": {
+            "path": "victory.exe",
+            "args": [
+              "play",
+              "{exe}",
+              "--series-s"
+            ],
+            "environment": {
+              "VICTORY_HOME": "{profile}"
+            }
+          },
+          "package": {
+            "uri": "https://github.com/trustno1-coder/VIctory-NVIDIA/releases/download/v2026.11.29.03/victory.exe",
+            "format": "file",
+            "bytes": 15782912,
+            "sha256": "70ad17b9ed02f396a2c512d933153a073716de4e2f9b41be6d19be89ac92c9a3"
+          }
+        },
         {
           "version": "v2026.11.29.02",
           "revision": 1795976241,
