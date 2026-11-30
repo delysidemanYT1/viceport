@@ -30,4 +30,7 @@
 
 - [x] Vérifier les commandes et les dépendances des versions prises en charge.
 - [x] Ajouter les réglages graphiques par port, la détection du matériel et les motifs d’indisponibilité.
-- [ ] Vérifier les commandes de lancement et publier le paquet Windows.
+- [x] Vérifier les commandes de lancement sur des profils isolés, dont RTX 30/40/50, AMD et planification GPU désactivée.
+- [x] Publier le paquet Windows, vérifier le ZIP public et relire le profil graphique après redémarrage du service.
+
+[VicePort 0.6.4](https://github.com/delysidemanYT1/viceport/releases/tag/v0.6.4)
