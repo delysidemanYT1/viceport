@@ -168,6 +168,11 @@ internal sealed class LibraryService : IAsyncDisposable
             case "resolution":
                 ports.SetOutput(Port(), Arg("value"));
                 break;
+            case "console-profile":
+                var consolePort = Port();
+                var consoleInstall = ports.Active(consolePort) ?? throw new IOException("Installe d’abord une version du port.");
+                ports.Consoles.Set(consolePort, consoleInstall, Arg("value"));
+                break;
             case "graphics":
                 var graphicsPort = Port();
                 var graphicsInstall = ports.Active(graphicsPort) ?? throw new IOException("Installe d’abord une version du port.");
@@ -239,6 +244,7 @@ internal sealed class LibraryService : IAsyncDisposable
                     active, installed = ports.Installed(p), choice = ports.Choice(p),
                     candidate = InstallJob(p), remote = ports.Remote(p), playing = games.ContainsKey(p.Id),
                     output = ports.Output(p), saves = ports.Saves(p),
+                    consoleProfile = active is null ? null : ports.Consoles.Describe(p, active),
                     graphics = active is null ? null : ports.Graphics.Describe(p, active),
                     canSyncSaves = SupportsSaveSync(p),
                     hasSaveBackups = Directory.Exists(SaveSync.Backups(ports.Saves(p)))

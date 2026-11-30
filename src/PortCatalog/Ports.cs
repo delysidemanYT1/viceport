@@ -10,6 +10,7 @@ namespace PortCatalog;
 internal sealed class PortManager(StateStore db, string root, string library)
 {
     public GraphicsProfiles Graphics { get; } = new(db, root);
+    public ConsoleProfiles Consoles { get; } = new(db);
     public static string DefaultLibrary => @"C:\Game\Ports GTA VI";
     public static string DefaultRoot
     {
@@ -272,7 +273,8 @@ internal sealed class PortManager(StateStore db, string root, string library)
         }
         if (direct)
         {
-            foreach (var arg in new[] { "run", game, "--execute", "--console", port.Adapter == "flamingo" ? "series-s" : "series-x" })
+            var profile = Consoles.Selected(port, install) ?? (port.Adapter == "flamingo" ? "series-s" : "series-x");
+            foreach (var arg in new[] { "run", game, "--execute", "--console", profile })
                 start.ArgumentList.Add(arg);
         }
         else if (powerShell)
@@ -316,9 +318,10 @@ internal sealed class PortManager(StateStore db, string root, string library)
         Directory.CreateDirectory(cache);
         Directory.CreateDirectory(data);
         if (Output(port) is { } output) launch.Environment["VICTORY_OUTPUT"] = output;
-        foreach (var arg in runtime.Args)
+        var profile = Consoles.Selected(port, install);
+        foreach (var arg in ConsoleProfiles.ApplyArguments(port, install, profile))
             launch.ArgumentList.Add(arg switch { "{exe}" => game, "{build}" => build, "{profile}" => install.Profile, _ => arg });
-        Graphics.Apply(port, install, launch);
+        Graphics.Apply(port, install, launch, profile);
         return LaunchAndLog(port, install, launch);
     }
 

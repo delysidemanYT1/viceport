@@ -241,6 +241,7 @@ function versions(port, local) {
     out += '<label><input type="checkbox" data-change="pin" data-port="' + code(port.id) + '"' + (local.choice.pinned ? " checked" : "") +
       '> Épingler la version active</label><label><input type="checkbox" data-change="auto" data-port="' + code(port.id) + '"' +
       (local.choice.autoUpdate ? " checked" : "") + '> Mises à jour automatiques</label>' +
+      consoleOptions(port.id, local.consoleProfile) +
       '<label>Résolution de sortie<select data-change="resolution" data-port="' + code(port.id) + '">' +
       ["", "1280x720", "1600x900", "1920x1080"].map(x => '<option value="' + code(x) + '"' +
         ((local.output ?? "") === x ? " selected" : "") + '>' + esc(x || "Profil du port") + '</option>').join("") +
@@ -250,6 +251,16 @@ function versions(port, local) {
       (local.hasSaveBackups ? action("Ouvrir les copies de secours", "save-backups", port.id) : "");
   }
   return out + "</section>";
+}
+
+function consoleOptions(id, profile) {
+  if (!profile) return "";
+  const choices = [["", "Profil du port"], ["series-s", "Series S"], ["series-x", "Series X"]];
+  const options = choices.map(([value, label]) => '<option value="' + code(value) + '"' +
+    (value === (profile.selected ?? "") ? " selected" : "") + '>' + esc(label) + '</option>').join("");
+  return '<label>Profil Xbox<select data-change="console-profile" data-port="' + code(id) + '"' +
+    (profile.reason ? " disabled" : "") + '>' + options + '</select></label>' +
+    (profile.reason ? '<p>' + esc(profile.reason) + '</p>' : '');
 }
 
 function graphicsOptions(id, graphics) {

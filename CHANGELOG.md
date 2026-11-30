@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 0.6.5
+
+Choix du profil Xbox Series S ou Series X sur les versions compatibles. Le réglage est enregistré par port et s’applique au prochain lancement.
+
 ## 0.6.4
 
 Réglages graphiques par port avec upscaling, DLAA et génération d’images. La disponibilité tient compte de la version active, du GPU et des composants requis.

@@ -12,6 +12,7 @@ internal sealed record GraphicsView(string Gpu, GraphicsPreference Preference, G
 
 internal sealed class GraphicsProfiles(StateStore db, string root)
 {
+    private readonly ConsoleProfiles consoles = new(db);
     private static readonly string[] DlssFiles = ["sl.interposer.dll", "sl.dlss.dll", "nvngx_dlss.dll"];
     private static readonly string[] FrameFiles = ["sl.dlss_g.dll", "nvngx_dlssg.dll"];
     private const string FsrFile = "amd_fidelityfx_upscaler_dx12.dll";
@@ -32,7 +33,9 @@ internal sealed class GraphicsProfiles(StateStore db, string root)
         var fsrReason = engine != "vilocity" ? "FSR pour PC est configurable dans VicePort avec Vilocity." :
             !hardware.OtherGpu ? "Cette option de Vilocity nécessite un GPU AMD ou Intel détecté comme principal." :
             fsr is null ? "Sélectionne le dossier contenant le composant AMD FidelityFX." : null;
-        var dlssSelected = preference.Upscaler is { } mode && mode.StartsWith("dlss-", StringComparison.Ordinal);
+        var trustNeedsSeriesX = engine == "trust" && consoles.Selected(port, install) != "series-x";
+        var dlssSelected = preference.Upscaler is { } mode && mode.StartsWith("dlss-", StringComparison.Ordinal)
+            && (!trustNeedsSeriesX || mode != "dlss-dlaa");
         var fg = dlss ?? (hardware.Rtx < 40 ? "La génération DLSS nécessite une GeForce RTX 40 ou plus récente." :
             hardware.SchedulingOff ? "Active la planification GPU matérielle dans Windows, puis redémarre." :
             !Has(streamline, FrameFiles) ? "Les DLL DLSS Frame Generation sont absentes du dossier Streamline." :
@@ -44,7 +47,7 @@ internal sealed class GraphicsProfiles(StateStore db, string root)
         return new(hardware.Name, preference,
         [
             new("", "Profil du port"), new("native", "Upscaler du jeu", needsPort),
-            new("dlss-dlaa", "NVIDIA DLAA · résolution native", dlss ?? (engine == "trust" ? "DLAA est indisponible sur ce profil Series S." : null)),
+            new("dlss-dlaa", "NVIDIA DLAA · résolution native", dlss ?? (trustNeedsSeriesX ? "Sélectionne explicitement Series X pour utiliser le DLAA avec ce port." : null)),
             new("dlss-quality", "DLSS Qualité", dlss), new("dlss-balanced", "DLSS Équilibré", dlss),
             new("dlss-performance", "DLSS Performance", dlss),
             new("dlss-ultraperformance", "DLSS Ultra Performance", dlss ?? (engine == "foxhound" ? "Ce mode n’est pas proposé par Foxhound." : null)),
@@ -93,11 +96,11 @@ internal sealed class GraphicsProfiles(StateStore db, string root)
         db.Set("graphics-component:" + component, found);
     }
 
-    public void Apply(PortSpec port, PortInstall install, ProcessStartInfo launch)
+    public void Apply(PortSpec port, PortInstall install, ProcessStartInfo launch, string? consoleProfile = null)
     {
         var engine = Engine(port, install);
         var p = Read(port);
-        if (engine is null || p is { Upscaler: null, Frames: null }) return;
+        if (engine is null || p is { Upscaler: null, Frames: null } && (engine != "trust" || consoleProfile is null)) return;
         var view = Describe(port, install, p);
         var up = Resolve(view.Upscalers, p.Upscaler, "native");
         var fg = Resolve(view.FrameGeneration, p.Frames, "off");
@@ -109,7 +112,7 @@ internal sealed class GraphicsProfiles(StateStore db, string root)
         {
             if (dlss && sl is not null) launch.Environment["VICTORY_STREAMLINE_DIR"] = sl;
             if (dlss) launch.Environment["VICTORY_ADAPTER"] = hardware.Name;
-            ApplyTrustMenu(install, launch, up, fg, dlss);
+            ApplyTrustMenu(install, launch, up, fg, dlss, consoleProfile);
             return;
         }
 
@@ -138,7 +141,7 @@ internal sealed class GraphicsProfiles(StateStore db, string root)
         }
     }
 
-    private static void ApplyTrustMenu(PortInstall install, ProcessStartInfo launch, string? up, string? fg, bool dlss)
+    private static void ApplyTrustMenu(PortInstall install, ProcessStartInfo launch, string? up, string? fg, bool dlss, string? consoleProfile)
     {
         launch.Environment.TryGetValue("VICTORY_HOME", out var home);
         if (string.IsNullOrWhiteSpace(home)) launch.Environment["VICTORY_HOME"] = home = install.Profile;
@@ -151,6 +154,7 @@ internal sealed class GraphicsProfiles(StateStore db, string root)
             }
         };
         if (up is null) values.Clear();
+        if (consoleProfile is not null) values["VICTORY_MENU_CONSOLE"] = consoleProfile;
         if (fg is not null || up == "native")
         {
             values["VICTORY_MENU_FRAMEGEN"] = fg?.StartsWith("dlss-", StringComparison.Ordinal) == true ? fg[5..] : "0";
@@ -173,7 +177,7 @@ internal sealed class GraphicsProfiles(StateStore db, string root)
         return port.Id switch
         {
             "foxhound" when version >= new Version(0, 8, 1) && runtime.Args.FirstOrDefault() == "run" => "foxhound",
-            "victory-nvidia" when version >= new Version(2026, 11, 29, 3) && runtime.Args.FirstOrDefault() == "play" => "trust",
+            "victory-nvidia" when ConsoleProfiles.UsesTrustMenu(port, install) => "trust",
             "vilocity" when version >= new Version(0, 2, 0) && runtime.Path == "vilocity-native.exe" => "vilocity",
             _ => null
         };

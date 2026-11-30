@@ -34,3 +34,10 @@
 - [x] Publier le paquet Windows, vérifier le ZIP public et relire le profil graphique après redémarrage du service.
 
 [VicePort 0.6.4](https://github.com/delysidemanYT1/viceport/releases/tag/v0.6.4)
+
+## Profils Xbox
+
+- [x] Ajouter le choix Series S / Series X par port selon la version active.
+- [x] Transmettre le profil à la commande du port et au réglage de VIctory-NVIDIA.
+- [x] Vérifier la persistance, les versions compatibles et les arguments de lancement.
+- [ ] Publier et vérifier le ZIP Windows.
