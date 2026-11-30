@@ -9,6 +9,7 @@ namespace PortCatalog;
 
 internal sealed class PortManager(StateStore db, string root, string library)
 {
+    public GraphicsProfiles Graphics { get; } = new(db, root);
     public static string DefaultLibrary => @"C:\Game\Ports GTA VI";
     public static string DefaultRoot
     {
@@ -317,6 +318,7 @@ internal sealed class PortManager(StateStore db, string root, string library)
         if (Output(port) is { } output) launch.Environment["VICTORY_OUTPUT"] = output;
         foreach (var arg in runtime.Args)
             launch.ArgumentList.Add(arg switch { "{exe}" => game, "{build}" => build, "{profile}" => install.Profile, _ => arg });
+        Graphics.Apply(port, install, launch);
         return LaunchAndLog(port, install, launch);
     }
 

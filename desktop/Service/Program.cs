@@ -168,6 +168,14 @@ internal sealed class LibraryService : IAsyncDisposable
             case "resolution":
                 ports.SetOutput(Port(), Arg("value"));
                 break;
+            case "graphics":
+                var graphicsPort = Port();
+                var graphicsInstall = ports.Active(graphicsPort) ?? throw new IOException("Installe d’abord une version du port.");
+                ports.Graphics.Set(graphicsPort, graphicsInstall, Required("field"), Arg("value"));
+                break;
+            case "graphics-component":
+                ports.Graphics.SetComponent(Required("component"), Required("folder"));
+                break;
             case "copy-save":
                 if (AnyGameRunning()) throw new IOException("Ferme les ports avant de copier une sauvegarde.");
                 var destination = catalog.Ports.FirstOrDefault(p => p.Id == Required("target") && ports.Active(p) is not null)
@@ -223,13 +231,18 @@ internal sealed class LibraryService : IAsyncDisposable
                 progress,
                 error = transferError
             },
-            ports = currentCatalog.Ports.Where(p => p.Adapter != "tracked").ToDictionary(p => p.Id, p => new
+            ports = currentCatalog.Ports.Where(p => p.Adapter != "tracked").ToDictionary(p => p.Id, p =>
             {
-                active = ports.Active(p), installed = ports.Installed(p), choice = ports.Choice(p),
-                candidate = InstallJob(p), remote = ports.Remote(p), playing = games.ContainsKey(p.Id),
-                output = ports.Output(p), saves = ports.Saves(p),
-                canSyncSaves = SupportsSaveSync(p),
-                hasSaveBackups = Directory.Exists(SaveSync.Backups(ports.Saves(p)))
+                var active = ports.Active(p);
+                return new
+                {
+                    active, installed = ports.Installed(p), choice = ports.Choice(p),
+                    candidate = InstallJob(p), remote = ports.Remote(p), playing = games.ContainsKey(p.Id),
+                    output = ports.Output(p), saves = ports.Saves(p),
+                    graphics = active is null ? null : ports.Graphics.Describe(p, active),
+                    canSyncSaves = SupportsSaveSync(p),
+                    hasSaveBackups = Directory.Exists(SaveSync.Backups(ports.Saves(p)))
+                };
             }),
             settings = new
             {

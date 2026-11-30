@@ -25,3 +25,9 @@
 - [x] Vérifier le ZIP public, la synchronisation du catalogue GitHub et les tests Windows de GitHub Actions.
 
 [VicePort 0.6.3](https://github.com/delysidemanYT1/viceport/releases/tag/v0.6.3) · [Vérification Windows](https://github.com/delysidemanYT1/viceport/actions/runs/46303059554)
+
+## Réglages graphiques
+
+- [x] Vérifier les commandes et les dépendances des versions prises en charge.
+- [x] Ajouter les réglages graphiques par port, la détection du matériel et les motifs d’indisponibilité.
+- [ ] Vérifier les commandes de lancement et publier le paquet Windows.

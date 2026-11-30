@@ -828,7 +828,7 @@ public partial class MainWindow : Window
                 }
             }
             foreach (var port in catalog.Ports) ports.Detect(port);
-            await Task.WhenAll(catalog.Ports.Select(ports.CheckRemoteAsync));
+            await Task.WhenAll(catalog.Ports.Select(port => ports.CheckRemoteAsync(port)));
             foreach (var port in catalog.Ports)
             {
                 var choice = ports.Choice(port);

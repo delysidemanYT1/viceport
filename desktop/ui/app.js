@@ -244,12 +244,45 @@ function versions(port, local) {
       '<label>Résolution de sortie<select data-change="resolution" data-port="' + code(port.id) + '">' +
       ["", "1280x720", "1600x900", "1920x1080"].map(x => '<option value="' + code(x) + '"' +
         ((local.output ?? "") === x ? " selected" : "") + '>' + esc(x || "Profil du port") + '</option>').join("") +
-      "</select></label>" +
+      "</select></label>" + graphicsOptions(port.id, local.graphics) +
       (local.canSyncSaves ? "" : "<p>Ce moteur utilise un autre format de sauvegarde.</p>") +
       action("Copier une sauvegarde", "copy-save", port.id) +
       (local.hasSaveBackups ? action("Ouvrir les copies de secours", "save-backups", port.id) : "");
   }
   return out + "</section>";
+}
+
+function graphicsOptions(id, graphics) {
+  if (!graphics) return "";
+  function select(field, label, options, value) {
+    const disabled = !options.some(option => option.value && !option.reason);
+    const choices = options.map(option => '<option value="' + code(option.value) + '"' +
+      (option.value === (value ?? "") ? " selected" : "") +
+      (option.reason ? ' disabled title="' + code(option.reason) + '"' : '') + '>' +
+      esc(option.label + (option.reason ? " · indisponible" : "")) + '</option>').join("");
+    return '<label>' + esc(label) + '<select data-change="graphics" data-field="' + code(field) +
+      '" data-port="' + code(id) + '"' + (disabled ? " disabled" : "") + '>' + choices + '</select></label>';
+  }
+  const u = graphics.upscalers;
+  const f = graphics.frameGeneration;
+  const reasons = new Set([u.find(o => o.value === "native")?.reason]);
+  if (!u.find(o => o.value === "native")?.reason) {
+    reasons.add(u.find(o => o.value === "dlss-quality")?.reason);
+    if (graphics.fidelityFx) reasons.add(u.find(o => o.value === "fsr")?.reason);
+    if (graphics.streamline) reasons.add(f.find(o => o.value === "dlss-2")?.reason);
+    if (graphics.streamline && !f.find(o => o.value === "dlss-2")?.reason)
+      reasons.add(f.find(o => o.value === "dlss-3")?.reason);
+    if (graphics.fidelityFx) reasons.add(f.find(o => o.value === "fsr-2")?.reason);
+    for (const [options, value] of [[u, graphics.preference.upscaler], [f, graphics.preference.frames]]) {
+      if (value) reasons.add(options.find(o => o.value === value)?.reason);
+    }
+  }
+  return '<div class="graphics-controls"><h4>Graphismes</h4><p>' + esc(graphics.gpu) + ' · au prochain lancement</p>' +
+    select("upscaler", "Upscaling et anticrénelage", u, graphics.preference.upscaler) +
+    select("frames", "Génération d’images", f, graphics.preference.frames) +
+    [...reasons].filter(Boolean).map(reason => '<p>' + esc(reason) + '</p>').join("") +
+    (graphics.streamline ? action("Dossier NVIDIA Streamline", "graphics-streamline", id) : "") +
+    (graphics.fidelityFx ? action("Dossier AMD FidelityFX", "graphics-fidelityfx", id) : "") + '</div>';
 }
 
 function fpsByGpu(measures) {
@@ -463,6 +496,13 @@ async function act(name, button) {
       await dispatch("scan");
       toast("Recherche lancée. Les versions détectées apparaissent dans les fiches.");
       return;
+    case "graphics-streamline":
+    case "graphics-fidelityfx": {
+      const component = name.slice("graphics-".length);
+      const folder = await pick(true, component === "streamline" ? "Choisir le dossier NVIDIA Streamline" : "Choisir le dossier AMD FidelityFX");
+      if (folder) await dispatch("graphics-component", { component, folder });
+      return;
+    }
     default:
       if (name.startsWith("setting-")) {
         const key = name.slice(8);
@@ -496,7 +536,8 @@ document.addEventListener("change", async event => {
   const name = control.dataset.change;
   if (!name) return;
   try {
-    await dispatch(name, { port: control.dataset.port, enabled: control.checked, version: control.value, value: control.value || null });
+    await dispatch(name, { port: control.dataset.port, field: control.dataset.field,
+      enabled: control.checked, version: control.value, value: control.value || null });
   } catch (error) { toast(errorText(error)); }
 });
 $("search").addEventListener("input", renderLibrary);

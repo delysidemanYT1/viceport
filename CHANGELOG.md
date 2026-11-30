@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 0.6.4
+
+Réglages graphiques par port avec upscaling, DLAA et génération d’images. La disponibilité tient compte de la version active, du GPU et des composants requis.
+
 ## 0.6.3
 
 Synchronisation du catalogue public avec GitHub, cache hors ligne et détection des paquets amont vérifiables. Nouveaux paquets de Foxhound, VIctory-NVIDIA, Vilocity et ScarlettPort. La liste affiche la version disponible et permet de mettre à jour un port directement.

@@ -7,12 +7,13 @@
     <AssemblyName>VicePort.Service</AssemblyName>
     <Product>VicePort</Product>
     <AssemblyTitle>VicePort Service</AssemblyTitle>
-    <Version>0.6.3</Version>
+    <Version>0.6.4</Version>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../src/PortCatalog/Models.cs" Link="Models.cs" />
     <Compile Include="../../src/PortCatalog/StateStore.cs" Link="StateStore.cs" />
     <Compile Include="../../src/PortCatalog/Ports.cs" Link="Ports.cs" />
+    <Compile Include="../../src/PortCatalog/GraphicsProfiles.cs" Link="GraphicsProfiles.cs" />
     <Compile Include="../../src/PortCatalog/SourceInstaller.cs" Link="SourceInstaller.cs" />
     <Compile Include="../../src/PortCatalog/Transfers.cs" Link="Transfers.cs" />
     <Compile Include="../../src/PortCatalog/TorrentEngine.cs" Link="TorrentEngine.cs" />
