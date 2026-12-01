@@ -333,6 +333,9 @@ internal sealed class Transfers(string root, string? aria2)
     internal Task FetchFileAsync(PreparedFile source, string path, IProgress<TransferProgress> progress, CancellationToken token) =>
         DownloadAsync(new(source.Uri, "file", null, source.Sha256, null), path, "Composant de compilation", progress, token);
 
+    internal Task FetchReleaseAsync(SourceSpec source, string path, IProgress<TransferProgress> progress, CancellationToken token) =>
+        DownloadAsync(source, path, "Mise à jour de VicePort", progress, token);
+
     private async Task DownloadAsync(SourceSpec source, string path, string stage, IProgress<TransferProgress> progress, CancellationToken token)
     {
         var demo = IsDemo(source.Uri);

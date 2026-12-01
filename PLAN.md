@@ -52,3 +52,11 @@
 - [x] Tester le ZIP Windows, vérifier l’icône intégrée et confirmer l’empreinte du paquet publié.
 
 [VicePort 0.6.6](https://github.com/delysidemanYT1/viceport/releases/tag/v0.6.6)
+
+## Mise à jour de VicePort
+
+- [x] Vérifier les publications stables de GitHub et afficher la mise à jour dans Réglages.
+- [x] Télécharger et vérifier le paquet Windows avec reprise du téléchargement.
+- [x] Fermer l’application à la demande, remplacer les fichiers du paquet et redémarrer avec le même profil.
+- [x] Vérifier le remplacement, le retour arrière sur fichier verrouillé et la conservation des fichiers locaux.
+- [ ] Publier et vérifier le ZIP Windows sur GitHub.

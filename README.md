@@ -18,6 +18,8 @@ The portable package targets Windows 10 and 11 x64 with the [Microsoft Edge WebV
 
 ## Use
 
+To update VicePort itself, open **Réglages → Mise à jour de VicePort** and download the latest official Windows package. Select **Installer et redémarrer** when ready. The update verifies the GitHub SHA-256 digest and keeps your local library, save profiles, and settings. This feature is available starting with 0.6.7.
+
 Select **Series S** or **Series X** under **Profil Xbox** on a compatible installed port. The choice applies when the port next starts. Output resolution has its own setting.
 
 Open an installed port’s **Graphismes** section to set upscaling, DLAA and frame generation for the next launch. Controls depend on the active port version, the detected GPU and installed components. On compatible versions, Foxhound and VIctory-NVIDIA expose DLSS, and Vilocity exposes DLSS or AMD FidelityFX. Choose an existing SDK folder if VicePort cannot find it.
@@ -36,7 +38,7 @@ On Windows x64, install PowerShell 7, the [.NET 8 SDK](https://dotnet.microsoft.
 
 ```powershell
 pwsh -File scripts/Build-Windows.ps1
-pwsh -File scripts/Test-Windows.ps1 -PackageDirectory artifacts/VicePort-0.6.6-Windows-x64
+pwsh -File scripts/Test-Windows.ps1 -PackageDirectory artifacts/VicePort-0.6.7-Windows-x64
 ```
 
 The build script writes the ZIP and its checksum to `artifacts/`. The smoke test checks that the packaged service responds and that a demo transfer can pause, resume, and finish in an isolated profile. [Windows build and test results](https://github.com/delysidemanYT1/viceport/actions/workflows/windows.yml)

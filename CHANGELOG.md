@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 0.6.7
+
+Mise à jour de VicePort depuis Réglages, téléchargement du ZIP officiel vérifié par SHA-256 et redémarrage à la demande sans déplacer les données locales.
+
 ## 0.6.6
 
 Nouveau logo VicePort dans la fenêtre et les icônes Windows. Visuels assortis dans la documentation GitHub.

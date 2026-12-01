@@ -33,6 +33,7 @@ let tableKey;
 let settingsKey;
 let loading = true;
 let polling = false;
+let updateShown;
 let noticeShown;
 let toastTimer;
 
@@ -352,10 +353,11 @@ function renderSettings() {
   const feed = state?.feed;
   const published = state?.publishedCatalog;
   const scanning = state?.scanningVersions;
-  const key = JSON.stringify([model.version, feed, published, scanning, s, !!state?.transfer]);
+  const key = JSON.stringify([model.version, feed, published, scanning, s, !!state?.transfer, state?.appUpdate, state?.lastAppUpdate]);
   if (settingsKey === key) return;
   settingsKey = key;
   $("settings").innerHTML = '<h1 id="settings-title">Réglages</h1>' +
+    appUpdateSection(state?.appUpdate) +
     '<section class="section"><h2>Catalogue en direct</h2><p>Actualisation au démarrage et toutes les ' +
     esc(feed?.intervalMinutes ?? 15) + ' minutes.</p><p>' +
     esc(feed?.error || (feed?.updating ? "Actualisation en cours…" : feed?.lastSuccess
@@ -383,6 +385,36 @@ function renderSettings() {
     action("Tester un transfert", "demo", "", state?.transfer ? " disabled" : "") + '</section>' +
     '<section class="section"><h2>Mesures et journaux</h2>' + action("Importer des mesures JSON", "import-measures") +
     action("Ouvrir le modèle de mesures", "open-template") + action("Ouvrir l’état et les journaux", "open-root") + '</section>';
+}
+
+function appUpdateSection(update) {
+  if (!update) return "";
+  const phase = update.phase;
+  const busy = ["checking", "downloading", "restarting"].includes(phase);
+  const messages = {
+    checking: "Recherche sur GitHub…", current: "VicePort est à jour.",
+    available: "Version " + update.available + " disponible.",
+    downloading: "Téléchargement de VicePort " + update.available + "…",
+    ready: "VicePort " + update.available + " téléchargé et vérifié.",
+    restarting: "Installation et redémarrage de VicePort…"
+  };
+  const status = update.error || messages[phase];
+  const transfer = update.progress;
+  let html = '<section class="section"><h2>Mise à jour de VicePort</h2><p>Version installée · ' + esc(update.current) + '</p>';
+  if (status) html += '<p role="status">' + esc(status) + '</p>';
+  if (phase === "downloading" && transfer?.total)
+    html += '<progress aria-label="Téléchargement de VicePort" max="' + Number(transfer.total) +
+      '" value="' + Number(transfer.received) + '"></progress>';
+  if (state?.lastAppUpdate) html += '<p>' + esc(state.lastAppUpdate) + '</p>';
+  if (phase === "ready")
+    html += action("Installer et redémarrer", "apply-app-update");
+  else {
+    if (update.available && !busy)
+      html += action(phase === "error" ? "Reprendre le téléchargement" : "Télécharger la mise à jour", "download-app-update");
+    html += action("Rechercher une version", "check-app-update", "", busy ? " disabled" : "");
+  }
+  if (phase === "error") html += link("Versions sur GitHub", "https://github.com/delysidemanYT1/viceport/releases/latest");
+  return html + '</section>';
 }
 
 function render() {
@@ -413,6 +445,10 @@ async function refresh(force = false) {
     }
     state = snapshot;
     loading = false;
+    if (state.appUpdate?.phase === "available" && state.appUpdate.available !== updateShown) {
+      updateShown = state.appUpdate.available;
+      toast("VicePort " + updateShown + " est disponible dans Réglages.");
+    }
     if (state.notice && state.notice !== noticeShown) {
       noticeShown = state.notice;
       if (!state.notice.includes("fichiers contrôlés")) toast(state.notice);

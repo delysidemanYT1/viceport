@@ -4,6 +4,12 @@ using System.Text;
 using System.Text.Json;
 using PortCatalog;
 
+if (args is ["--apply-viceport-update", _, _, _, _, _, _, _, _])
+{
+    await VicePortUpdate.RunWorkerAsync(args);
+    return;
+}
+
 Console.InputEncoding = Encoding.UTF8;
 Console.OutputEncoding = new UTF8Encoding(false);
 var wireJson = new JsonSerializerOptions(Catalog.Json) { WriteIndented = false };
@@ -41,6 +47,8 @@ internal sealed class LibraryService : IAsyncDisposable
     private readonly PortManager ports;
     private readonly LiveCatalogFeed feed;
     private readonly PublishedCatalog published;
+    private readonly VicePortUpdate appUpdate;
+    private readonly string? lastAppUpdate;
     private readonly bool online;
     private readonly CancellationTokenSource lifetime = new();
     private readonly Task? feedLoop;
@@ -63,6 +71,8 @@ internal sealed class LibraryService : IAsyncDisposable
         root = rootOverride ?? PortManager.DefaultRoot;
         db = new(root);
         this.online = online;
+        appUpdate = new(root, online, lifetime.Token);
+        lastAppUpdate = appUpdate.LastResult();
         published = new(db, online, rootOverride is null || online ? null : Path.Combine(root, "catalog.published.test.json"));
         catalog = published.WithCache(Catalog.Load(catalogDirectory, root));
         feed = new(db);
@@ -75,6 +85,7 @@ internal sealed class LibraryService : IAsyncDisposable
             initialImport = ImportInitiallyAsync(folder);
         if (rootOverride is null)
         {
+            appUpdate.Check();
             feedLoop = TrackFeedAsync(lifetime.Token);
             scanLoop = TrackVersionsAsync(lifetime.Token);
         }
@@ -97,6 +108,22 @@ internal sealed class LibraryService : IAsyncDisposable
                 break;
             case "snapshot":
                 return Snapshot();
+            case "check-app-update":
+                appUpdate.Check();
+                break;
+            case "download-app-update":
+                appUpdate.Download();
+                break;
+            case "apply-app-update":
+                if (!args.TryGetProperty("appPid", out var appId) || !appId.TryGetInt32(out var appPid))
+                    throw new IOException("Ouvre la mise à jour depuis la fenêtre de VicePort.");
+                if (AnyGameRunning()) throw new IOException("Ferme les ports en cours avant de redémarrer VicePort.");
+                lock (transferGate)
+                {
+                    if (cancellation is not null) throw new IOException("Attends la fin du transfert ou mets-le en pause avant de redémarrer.");
+                    appUpdate.PrepareRestart(appPid);
+                }
+                break;
             case "build":
                 if (initialImport is not null) await initialImport;
                 await ImportBuildAsync(Required("folder"));
@@ -222,6 +249,8 @@ internal sealed class LibraryService : IAsyncDisposable
         return new
         {
             version = feed.Revision(currentCatalog.Version),
+            appUpdate = appUpdate.Status,
+            lastAppUpdate,
             catalogVersion = currentCatalog.Version,
             publishedCatalog = published.Status,
             scanningVersions = scanTask is { IsCompleted: false },
@@ -316,6 +345,7 @@ internal sealed class LibraryService : IAsyncDisposable
         lock (transferGate)
         {
             lifetime.Token.ThrowIfCancellationRequested();
+            if (appUpdate.Status.Phase == "restarting") throw new IOException("VicePort redémarre pour appliquer sa mise à jour.");
             if (cancellation is not null || pending is not null && pending != job)
                 throw new IOException("Reprends ou retire le transfert en attente avant de continuer.");
             db.Set("pending", job);
@@ -539,6 +569,7 @@ internal sealed class LibraryService : IAsyncDisposable
         if (feedLoop is not null) await feedLoop;
         if (scanLoop is not null) await scanLoop;
         if (scanTask is not null) await scanTask;
+        if (appUpdate.Work is { } updateWork) await updateWork;
     }
 
     private sealed record ImportedBuild(string Path, BuildCheck Check);

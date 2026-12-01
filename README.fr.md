@@ -18,6 +18,8 @@ Le paquet vise Windows 10/11 x64 avec [Microsoft Edge WebView2 Runtime](https://
 
 ## Utiliser
 
+Pour mettre à jour l’application, ouvre **Réglages → Mise à jour de VicePort**. Télécharge le paquet officiel, puis sélectionne **Installer et redémarrer**. La mise à jour vérifie le SHA-256 publié par GitHub et conserve la bibliothèque, les sauvegardes et les réglages locaux. Cette fonction est disponible à partir de la version 0.6.7.
+
 Sur la fiche d’un port installé compatible, choisis **Series S** ou **Series X** dans **Profil Xbox**. Le choix s’applique au prochain lancement. La résolution de sortie se règle séparément.
 
 Dans **Graphismes**, sur la fiche d’un port installé, choisis l’upscaling, le DLAA ou la génération d’images pour le prochain lancement. Les options suivent la version active du port, le GPU détecté et les composants installés. Les versions compatibles de Foxhound et VIctory-NVIDIA exposent le DLSS, et Vilocity expose le DLSS ou AMD FidelityFX. Tu peux sélectionner le dossier du SDK si VicePort ne le trouve pas.
@@ -36,7 +38,7 @@ Prérequis de développement sur Windows x64 : PowerShell 7, [SDK .NET 8](https
 
 ```powershell
 pwsh -File scripts/Build-Windows.ps1
-pwsh -File scripts/Test-Windows.ps1 -PackageDirectory artifacts/VicePort-0.6.6-Windows-x64
+pwsh -File scripts/Test-Windows.ps1 -PackageDirectory artifacts/VicePort-0.6.7-Windows-x64
 ```
 
 La compilation produit le ZIP et son empreinte dans `artifacts/`. Le test rapide vérifie le dialogue avec le service publié, la pause, la reprise et la fin d’un transfert de démonstration en utilisant un état isolé.

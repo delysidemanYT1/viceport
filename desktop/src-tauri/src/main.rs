@@ -2,7 +2,7 @@
 
 use serde_json::{json, Value};
 use std::io::{BufRead, BufReader, Write};
-use std::os::windows::process::CommandExt;
+use std::os::windows::{fs::OpenOptionsExt, process::CommandExt};
 use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
 use std::sync::Mutex;
 use tauri::Manager;
@@ -74,8 +74,15 @@ type Session = Mutex<Option<Service>>;
 
 #[tauri::command]
 async fn service(app: tauri::AppHandle, action: String, args: Value) -> Result<Value, String> {
-    tauri::async_runtime::spawn_blocking(move || {
-        let state = app.state::<Session>();
+    let restart = action == "apply-app-update";
+    let args = if restart {
+        json!({ "appPid": std::process::id() })
+    } else {
+        args
+    };
+    let handle = app.clone();
+    let response = tauri::async_runtime::spawn_blocking(move || {
+        let state = handle.state::<Session>();
         let mut session = state.lock().map_err(|_| "Le service ne répond plus.")?;
         if session.is_none() {
             *session = Some(Service::open()?);
@@ -86,7 +93,11 @@ async fn service(app: tauri::AppHandle, action: String, args: Value) -> Result<V
             .exchange(&action, args)
     })
     .await
-    .map_err(|e| e.to_string())?
+    .map_err(|e| e.to_string())??;
+    if restart {
+        app.exit(0);
+    }
+    Ok(response)
 }
 
 #[tauri::command]
@@ -101,6 +112,21 @@ fn open_repository(app: tauri::AppHandle, url: String) -> Result<(), String> {
 }
 
 fn main() {
+    if let Ok(exe) = std::env::current_exe() {
+        let guard = exe.with_file_name(".viceport-update.lock");
+        for _ in 0..240 {
+            match std::fs::OpenOptions::new()
+                .read(true)
+                .share_mode(0)
+                .open(&guard)
+            {
+                Err(error) if error.raw_os_error() == Some(32) => {
+                    std::thread::sleep(std::time::Duration::from_millis(250));
+                }
+                _ => break,
+            }
+        }
+    }
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _, _| {
             if let Some(window) = app.get_webview_window("main") {
