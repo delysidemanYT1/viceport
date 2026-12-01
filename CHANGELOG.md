@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 0.6.6
+
+Nouveau logo VicePort dans la fenêtre et les icônes Windows. Visuels assortis dans la documentation GitHub.
+
 ## 0.6.5
 
 Choix du profil Xbox Series S ou Series X sur les versions compatibles. Le réglage est enregistré par port et s’applique au prochain lancement.

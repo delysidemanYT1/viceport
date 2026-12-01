@@ -45,6 +45,8 @@ Copy-Item -LiteralPath (Join-Path $cargoOutput 'release/viceport.exe') -Destinat
 foreach ($document in 'README.md', 'README.fr.md', 'LICENSE') {
     Copy-Item -LiteralPath (Join-Path $repo $document) -Destination $package
 }
+$bannerDirectory = New-Item -ItemType Directory -Path (Join-Path $package 'docs/assets') -Force
+Copy-Item -LiteralPath (Join-Path $repo 'docs/assets/viceport-banner.jpg') -Destination $bannerDirectory.FullName
 
 $zip = Join-Path $output "$name.zip"
 Compress-Archive -LiteralPath $package -DestinationPath $zip -Force

@@ -1,5 +1,7 @@
 # VicePort
 
+![VicePort — logo VP blanc sur un fond bleu et rose avec des silhouettes de palmiers](docs/assets/viceport-banner.jpg)
+
 [English](README.md)
 
 Gestionnaire Windows indépendant pour les ports communautaires de GTA VI. Il regroupe les projets en développement, leurs installations, les versions et les mesures de performance documentées.
@@ -34,7 +36,7 @@ Prérequis de développement sur Windows x64 : PowerShell 7, [SDK .NET 8](https
 
 ```powershell
 pwsh -File scripts/Build-Windows.ps1
-pwsh -File scripts/Test-Windows.ps1 -PackageDirectory artifacts/VicePort-0.6.5-Windows-x64
+pwsh -File scripts/Test-Windows.ps1 -PackageDirectory artifacts/VicePort-0.6.6-Windows-x64
 ```
 
 La compilation produit le ZIP et son empreinte dans `artifacts/`. Le test rapide vérifie le dialogue avec le service publié, la pause, la reprise et la fin d’un transfert de démonstration en utilisant un état isolé.

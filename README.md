@@ -1,5 +1,7 @@
 # VicePort
 
+![VicePort — white VP logo on a blue-to-pink background with palm silhouettes](docs/assets/viceport-banner.jpg)
+
 [Français](README.fr.md)
 
 VicePort is an independent Windows launcher and manager for GTA VI community ports. Browse active projects, compare documented in-game benchmarks, and manage installed versions from one place.
@@ -34,7 +36,7 @@ On Windows x64, install PowerShell 7, the [.NET 8 SDK](https://dotnet.microsoft.
 
 ```powershell
 pwsh -File scripts/Build-Windows.ps1
-pwsh -File scripts/Test-Windows.ps1 -PackageDirectory artifacts/VicePort-0.6.5-Windows-x64
+pwsh -File scripts/Test-Windows.ps1 -PackageDirectory artifacts/VicePort-0.6.6-Windows-x64
 ```
 
 The build script writes the ZIP and its checksum to `artifacts/`. The smoke test checks that the packaged service responds and that a demo transfer can pause, resume, and finish in an isolated profile. [Windows build and test results](https://github.com/delysidemanYT1/viceport/actions/workflows/windows.yml)
