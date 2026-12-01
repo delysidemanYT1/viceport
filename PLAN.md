@@ -49,4 +49,6 @@
 - [x] Intégrer le logo fourni dans la fenêtre et l’icône Windows.
 - [x] Ajouter une bannière assortie aux README.
 - [x] Configurer et vérifier l’aperçu de partage GitHub.
-- [ ] Vérifier et publier le ZIP Windows.
+- [x] Tester le ZIP Windows, vérifier l’icône intégrée et confirmer l’empreinte du paquet publié.
+
+[VicePort 0.6.6](https://github.com/delysidemanYT1/viceport/releases/tag/v0.6.6)
