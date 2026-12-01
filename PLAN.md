@@ -68,4 +68,6 @@
 - [x] Préparer un installateur Windows par utilisateur et un raccourci dans Démarrer.
 - [x] Faire utiliser le nouvel installateur par la mise à jour des copies installées.
 - [x] Vérifier l’installation et la mise à niveau sur le PC, le raccourci Démarrer, l’entrée Windows et la base locale.
-- [ ] Publier l’installateur avec son empreinte et vérifier les fichiers GitHub.
+- [x] Publier l’installateur et le ZIP, vérifier leurs empreintes GitHub et la sélection du paquet selon le type d’installation.
+
+[VicePort 0.6.8](https://github.com/delysidemanYT1/viceport/releases/tag/v0.6.8)
