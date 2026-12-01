@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 0.6.8
+
+Installateur Windows par utilisateur avec raccourci Démarrer, raccourci Bureau facultatif et désinstallation depuis Paramètres. La mise à jour intégrée reconnaît les installations enregistrées.
+
 ## 0.6.7
 
 Mise à jour de VicePort depuis Réglages, téléchargement du ZIP officiel vérifié par SHA-256 et redémarrage à la demande sans déplacer les données locales.

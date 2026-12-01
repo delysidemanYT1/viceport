@@ -62,3 +62,10 @@
 - [x] Publier le ZIP Windows, vérifier son empreinte sur GitHub et tester la recherche depuis le service empaqueté.
 
 [VicePort 0.6.7](https://github.com/delysidemanYT1/viceport/releases/tag/v0.6.7)
+
+## Installation Windows
+
+- [x] Préparer un installateur Windows par utilisateur et un raccourci dans Démarrer.
+- [x] Faire utiliser le nouvel installateur par la mise à jour des copies installées.
+- [x] Vérifier l’installation et la mise à niveau sur le PC, le raccourci Démarrer, l’entrée Windows et la base locale.
+- [ ] Publier l’installateur avec son empreinte et vérifier les fichiers GitHub.

@@ -3,9 +3,10 @@ using System.IO.Compression;
 using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using Microsoft.Win32;
 using PortCatalog;
 
-internal sealed record AppRelease(string Version, long Size, string Digest, string Url);
+internal sealed record AppRelease(string Version, long Size, string Digest, string Url, bool Installer);
 internal sealed record AppUpdateStatus(string Current, string? Available = null, string Phase = "idle",
     TransferProgress? Progress = null, string? Error = null);
 
@@ -50,7 +51,7 @@ internal sealed class VicePortUpdate(string root, bool online, CancellationToken
             using var response = await Transfers.Http.SendAsync(request, token);
             response.EnsureSuccessStatusCode();
             using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(token));
-            release = ReadRelease(document.RootElement, Version);
+            release = ReadRelease(document.RootElement, Version, RegisteredInstall(AppContext.BaseDirectory));
             status = release is null ? new(Version, Phase: "current") : new(Version, release.Version, "available");
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
@@ -62,13 +63,13 @@ internal sealed class VicePortUpdate(string root, bool online, CancellationToken
         }
     }
 
-    internal static AppRelease? ReadRelease(JsonElement body, string current)
+    internal static AppRelease? ReadRelease(JsonElement body, string current, bool installer = false)
     {
         var tag = body.GetProperty("tag_name").GetString();
         if (body.GetProperty("draft").GetBoolean() || body.GetProperty("prerelease").GetBoolean() ||
             tag is null || !Regex.IsMatch(tag, @"\Av[0-9]+\.[0-9]+\.[0-9]+\z") ||
             !System.Version.TryParse(tag[1..], out var next) || next <= System.Version.Parse(current)) return null;
-        var name = PackageName(tag[1..]) + ".zip";
+        var name = installer ? $"VicePort-{tag[1..]}-Setup-x64.exe" : PackageName(tag[1..]) + ".zip";
         var url = $"{Releases}/download/{tag}/{name}";
         foreach (var asset in body.GetProperty("assets").EnumerateArray())
         {
@@ -77,9 +78,9 @@ internal sealed class VicePortUpdate(string root, bool online, CancellationToken
                 !asset.TryGetProperty("digest", out var value) || value.GetString() is not { } digest ||
                 !Regex.IsMatch(digest, @"\Asha256:[0-9a-fA-F]{64}\z") ||
                 !asset.GetProperty("size").TryGetInt64(out var size) || size is <= 0 or > 200_000_000) continue;
-            return new(tag[1..], size, digest[7..], url);
+            return new(tag[1..], size, digest[7..], url, installer);
         }
-        throw new InvalidDataException("La version GitHub récente ne fournit pas de ZIP Windows vérifiable.");
+        throw new InvalidDataException("La version GitHub récente ne fournit pas de paquet Windows vérifiable pour cette installation.");
     }
 
     public void Download()
@@ -99,7 +100,7 @@ internal sealed class VicePortUpdate(string root, bool online, CancellationToken
         {
             var job = Job(candidate.Version);
             Directory.CreateDirectory(job);
-            var path = Path.Combine(job, "release.zip");
+            var path = Path.Combine(job, ReleaseFile(candidate.Installer));
             var transfers = new Transfers(root, null);
             await transfers.FetchReleaseAsync(new(candidate.Url, "zip", candidate.Size, candidate.Digest, null), path,
                 new InlineProgress(p => status = new(Version, candidate.Version, "downloading", p)), token);
@@ -127,7 +128,8 @@ internal sealed class VicePortUpdate(string root, bool online, CancellationToken
             var start = new ProcessStartInfo(helper) { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = job };
             foreach (var arg in new[] { "--apply-viceport-update", install, job, candidate.Version, candidate.Digest,
                          candidate.Size.ToString(System.Globalization.CultureInfo.InvariantCulture), app.Id.ToString(),
-                         Environment.ProcessId.ToString(), app.StartTime.ToUniversalTime().Ticks.ToString() })
+                         Environment.ProcessId.ToString(), app.StartTime.ToUniversalTime().Ticks.ToString(),
+                         candidate.Installer ? "setup" : "portable" })
                 start.ArgumentList.Add(arg);
             using var process = Process.Start(start) ?? throw new IOException("Impossible de démarrer la mise à jour.");
             status = new(Version, candidate.Version, "restarting");
@@ -139,6 +141,7 @@ internal sealed class VicePortUpdate(string root, bool online, CancellationToken
         var install = args[1];
         var job = args[2];
         var version = args[3];
+        var installer = args.Length == 10 && args[9] == "setup";
         var statusFile = Path.Combine(job, "..", "dernier-resultat.txt");
         var canRestart = false;
         try
@@ -146,12 +149,15 @@ internal sealed class VicePortUpdate(string root, bool online, CancellationToken
             await WaitForExitAsync(int.Parse(args[6]), long.Parse(args[8]));
             await WaitForExitAsync(int.Parse(args[7]), null);
             canRestart = true;
-            var archive = Path.Combine(job, "release.zip");
+            var archive = Path.Combine(job, ReleaseFile(installer));
             if (!await Files.Matches(archive, long.Parse(args[5]), args[4], CancellationToken.None))
-                throw new IOException("Le ZIP a changé après son téléchargement.");
+                throw new IOException("Le paquet a changé après son téléchargement.");
             var guard = Path.Combine(install, ".viceport-update.lock");
             using (var updateLock = new FileStream(guard, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None))
-                InstallArchive(archive, install, version);
+            {
+                if (installer) await InstallSetupAsync(archive, install, version);
+                else InstallArchive(archive, install, version);
+            }
             TryDelete(archive);
             TryDelete(guard);
             File.WriteAllText(statusFile, $"VicePort {version} a été installé.");
@@ -174,6 +180,27 @@ internal sealed class VicePortUpdate(string root, bool online, CancellationToken
             await process.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(45));
         }
         catch (ArgumentException) { }
+    }
+
+    internal static async Task InstallSetupAsync(string package, string install, string version)
+    {
+        if (!RegisteredInstall(install) || FileVersionInfo.GetVersionInfo(package).ProductVersion?.Trim() != version)
+            throw new InvalidDataException("L’installateur ne correspond pas à cette version de VicePort.");
+        var start = new ProcessStartInfo(package) { UseShellExecute = false, CreateNoWindow = true };
+        foreach (var arg in new[] { "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/DIR=" + install })
+            start.ArgumentList.Add(arg);
+        using var setup = Process.Start(start) ?? throw new IOException("Impossible de démarrer l’installateur.");
+        await setup.WaitForExitAsync();
+        if (setup.ExitCode != 0 || FileVersionInfo.GetVersionInfo(Path.Combine(install, "VicePort.exe")).ProductVersion != version)
+            throw new IOException($"L’installateur n’a pas appliqué cette version (code {setup.ExitCode}).");
+    }
+
+    private static bool RegisteredInstall(string install)
+    {
+        using var settings = Registry.CurrentUser.OpenSubKey(@"Software\VicePort");
+        return settings?.GetValue("InstallPath") is string registered &&
+            string.Equals(Path.TrimEndingDirectorySeparator(registered), Path.TrimEndingDirectorySeparator(install),
+                StringComparison.OrdinalIgnoreCase);
     }
 
     internal static void InstallArchive(string archive, string install, string version)
@@ -252,6 +279,7 @@ internal sealed class VicePortUpdate(string root, bool online, CancellationToken
 
     private string Job(string version) => Files.Inside(workspace, version);
     private static string PackageName(string version) => $"VicePort-{version}-Windows-x64";
+    private static string ReleaseFile(bool installer) => installer ? "release.exe" : "release.zip";
     private static void TryDelete(string path)
     {
         try { File.Delete(path); }

@@ -10,11 +10,11 @@ VicePort is an independent Windows launcher and manager for GTA VI community por
 
 ## Install
 
-1. Download the latest **VicePort-…-Windows-x64.zip** from **Releases**.
-2. Extract the entire archive and open **VicePort.exe**. Keep **VicePort.Service.exe** and the `Catalog` directory beside it.
+1. Download and run **VicePort-…-Setup-x64.exe** from **Releases**.
+2. After installation, launch **VicePort** from the Windows Start menu. Windows lists it under **Installed apps**.
 3. Import your own compatible Xbox game folder to use a port. Select **Télécharger la démo** to try a resumable download with sample data.
 
-The portable package targets Windows 10 and 11 x64 with the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download-section). It includes the .NET runtime used by the local service. Releases include a SHA-256 checksum for the ZIP. The executable is unsigned.
+VicePort installs for the current Windows user, with an optional desktop shortcut. The portable ZIP is also available. Both packages target Windows 10 and 11 x64 with the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download-section) and include the .NET runtime used by the local service. Releases include SHA-256 checksums. The executables are unsigned.
 
 ## Use
 
@@ -38,10 +38,11 @@ On Windows x64, install PowerShell 7, the [.NET 8 SDK](https://dotnet.microsoft.
 
 ```powershell
 pwsh -File scripts/Build-Windows.ps1
-pwsh -File scripts/Test-Windows.ps1 -PackageDirectory artifacts/VicePort-0.6.7-Windows-x64
+pwsh -File scripts/Test-Windows.ps1 -PackageDirectory artifacts/VicePort-0.6.8-Windows-x64
+pwsh -File scripts/Build-Installer.ps1 -PackageDirectory artifacts/VicePort-0.6.8-Windows-x64
 ```
 
-The build script writes the ZIP and its checksum to `artifacts/`. The smoke test checks that the packaged service responds and that a demo transfer can pause, resume, and finish in an isolated profile. [Windows build and test results](https://github.com/delysidemanYT1/viceport/actions/workflows/windows.yml)
+The build scripts write the ZIP, installer, and checksums to `artifacts/`. Building the installer requires [Inno Setup 6](https://jrsoftware.org/isinfo.php). The smoke test checks that the packaged service responds and that a demo transfer can pause, resume, and finish in an isolated profile. [Windows build and test results](https://github.com/delysidemanYT1/viceport/actions/workflows/windows.yml)
 
 | Directory | Contents |
 | --- | --- |

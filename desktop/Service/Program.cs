@@ -4,7 +4,7 @@ using System.Text;
 using System.Text.Json;
 using PortCatalog;
 
-if (args is ["--apply-viceport-update", _, _, _, _, _, _, _, _])
+if (args.Length is 9 or 10 && args[0] == "--apply-viceport-update")
 {
     await VicePortUpdate.RunWorkerAsync(args);
     return;
