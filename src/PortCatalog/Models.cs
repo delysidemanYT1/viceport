@@ -48,7 +48,7 @@ internal record PortSpec(string Id, string Name, string Author, string Repositor
                          string[] Options, string[] KnownIssues, PortRelease[] Packages, string? Description = null,
                          string? Milestone = null, string[]? Vendors = null, string? Platform = null,
                          SourceBuild? SourceBuild = null, string? InstallNote = null, TrackerReport? Tracker = null,
-                         string? FollowPackageAsset = null);
+                         string? FollowPackageAsset = null, DateTimeOffset? DiscoveredAt = null);
 internal record TrackerReport(int Stage, string Milestone, DateTimeOffset Updated, string[] Vendors, string? SpeedVendor,
                               double? Low, double? High);
 internal record RuntimeSpec(string Path, string[] Args, string? WorkingDirectory = null,

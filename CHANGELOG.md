@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 0.6.9
+
+- Add one-click installation and release tracking for VIctory-SandBar.
+- Discover recent public VIctory forks on GitHub and show them as unverified entries with no inferred performance data.
+
 ## 0.6.8
 
 Installateur Windows par utilisateur avec raccourci Démarrer, raccourci Bureau facultatif et désinstallation depuis Paramètres. La mise à jour intégrée reconnaît les installations enregistrées.

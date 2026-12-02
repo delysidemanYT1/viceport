@@ -71,3 +71,13 @@
 - [x] Publier l’installateur et le ZIP, vérifier leurs empreintes GitHub et la sélection du paquet selon le type d’installation.
 
 [VicePort 0.6.8](https://github.com/delysidemanYT1/viceport/releases/tag/v0.6.8)
+
+## Nouveaux forks
+
+- [x] Intégrer le ZIP officiel de VIctory-SandBar, son profil séparé et sa mesure externe au catalogue.
+- [x] Repérer les forks publics récents de VIctory sur GitHub, les mettre en cache et éviter les doublons avec le catalogue existant.
+- [x] Afficher la provenance et le statut des forks repérés et laisser les résultats de performance inconnus.
+- [x] Installer VIctory-SandBar dans le profil VicePort local et passer les tests Windows de reprise et de retour de version.
+- [ ] Vérifier la première recherche GitHub avec le paquet Windows et la visibilité hors ligne.
+- [ ] Vérifier le lancement de VIctory-SandBar avec le build local.
+- [ ] Publier la mise à jour de VicePort et vérifier les empreintes des fichiers publics.

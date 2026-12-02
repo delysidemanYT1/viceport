@@ -139,7 +139,7 @@ function renderLibrary() {
       if (score) return score;
     }
     if (sort === "news") {
-      const recent = (b.port.tracker?.updated ?? "").localeCompare(a.port.tracker?.updated ?? "");
+      const recent = (b.port.tracker?.updated ?? b.port.discoveredAt ?? "").localeCompare(a.port.tracker?.updated ?? a.port.discoveredAt ?? "");
       if (recent) return recent;
     }
     if (sort === "pc" && (ma?.low ?? -1) !== (mb?.low ?? -1)) return (mb?.low ?? -1) - (ma?.low ?? -1);
@@ -210,6 +210,7 @@ function renderDetail(force = false) {
     '<p class="maturity">Dernier stade documenté · ' + esc(milestone(port)) + '</p><p>' + esc(port.description ?? "") + '</p>' +
     link("Dépôt du projet", port.repository) +
     (port.tracker ? '<p>Suivi communautaire · ' + esc(compactTime(port.tracker.updated)) + '</p>' : '') +
+    (port.discoveredAt ? '<p>Repéré sur GitHub · Dernière activité du dépôt ' + esc(compactTime(port.discoveredAt)) + '</p>' : '') +
     '<section class="section"><h3>FPS en jeu par GPU</h3>' + fpsByGpu(measures) + '</section>' +
     versions(port, local) +
     '<section class="section"><h3>Rendu et compatibilité</h3><p>' +
@@ -351,9 +352,10 @@ function renderBuild() {
 function renderSettings() {
   const s = state?.settings;
   const feed = state?.feed;
+  const forks = state?.forkDiscovery;
   const published = state?.publishedCatalog;
   const scanning = state?.scanningVersions;
-  const key = JSON.stringify([model.version, feed, published, scanning, s, !!state?.transfer, state?.appUpdate, state?.lastAppUpdate]);
+  const key = JSON.stringify([model.version, feed, forks, published, scanning, s, !!state?.transfer, state?.appUpdate, state?.lastAppUpdate]);
   if (settingsKey === key) return;
   settingsKey = key;
   $("settings").innerHTML = '<h1 id="settings-title">Réglages</h1>' +
@@ -363,7 +365,10 @@ function renderSettings() {
     esc(feed?.error || (feed?.updating ? "Actualisation en cours…" : feed?.lastSuccess
       ? "Dernière synchronisation · " + compactTime(feed.lastSuccess) : "En attente du premier relevé.")) + '</p>' +
     (feed?.published ? '<p>Relevé du flux · ' + esc(compactTime(feed.published)) + '</p>' : '') +
-    action("Actualiser le catalogue", "sync-feed", "", feed?.updating ? " disabled" : "") +
+    (forks ? '<p>' + esc("Recherche de nouveaux forks GitHub toutes les " + forks.intervalHours + " heures.") + '</p><p>' +
+      esc(forks.error || (forks.updating ? "Recherche GitHub en cours…" : forks.lastSuccess
+        ? "Dernière recherche GitHub · " + compactTime(forks.lastSuccess) : "En attente de la première recherche GitHub.")) + '</p>' : '') +
+    action("Actualiser le catalogue", "sync-feed", "", feed?.updating || forks?.updating ? " disabled" : "") +
     link("GTA VI PC Race", feed?.source) + '</section>' +
     '<section class="section"><h2>Versions installables</h2><p>Catalogue ' + esc(state?.catalogVersion ?? "—") + '</p><p>' +
     esc(scanning ? "Recherche de mises à jour en cours…" : published?.error || (published?.checked

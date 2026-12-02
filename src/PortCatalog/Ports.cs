@@ -426,18 +426,21 @@ internal sealed class PortManager(StateStore db, string root, string library)
             var revision = date.ToUnixTimeSeconds();
             if (revision <= reference.Revision || revision > int.MaxValue || revision <= latest?.Revision) continue;
             var name = pattern.Replace("{tag}", tag).Replace("{version}", tag.TrimStart('v'));
-            var expectedUrl = $"https://github.com/{repo}/releases/download/{tag}/{Uri.EscapeDataString(name)}";
-            foreach (var asset in release.GetProperty("assets").EnumerateArray())
+            var matches = release.GetProperty("assets").EnumerateArray().Where(asset =>
             {
-                if (asset.GetProperty("name").GetString() != name ||
-                    !asset.TryGetProperty("digest", out var digest) || digest.GetString() is not { } hash ||
+                var assetName = asset.GetProperty("name").GetString();
+                return assetName == name || (assetName is not null && name.Contains("{sha8}", StringComparison.Ordinal) &&
+                    Regex.IsMatch(assetName, @"\A" + Regex.Escape(name).Replace(@"\{sha8}", "[a-fA-F0-9]{8}") + @"\z"));
+            }).Take(2).ToArray();
+            if (matches.Length != 1) continue;
+            var asset = matches[0];
+            var expectedUrl = $"https://github.com/{repo}/releases/download/{tag}/{Uri.EscapeDataString(asset.GetProperty("name").GetString()!)}";
+            if (!asset.TryGetProperty("digest", out var digest) || digest.GetString() is not { } hash ||
                     !Regex.IsMatch(hash, @"\Asha256:[0-9a-fA-F]{64}\z") ||
                     !asset.GetProperty("size").TryGetInt64(out var size) || size <= 0 ||
                     !string.Equals(asset.GetProperty("browser_download_url").GetString(), expectedUrl, StringComparison.OrdinalIgnoreCase))
                     continue;
-                latest = new(tag, (int)revision, reference.Package with { Uri = expectedUrl, Bytes = size, Sha256 = hash[7..] }, runtime);
-                break;
-            }
+            latest = new(tag, (int)revision, reference.Package with { Uri = expectedUrl, Bytes = size, Sha256 = hash[7..] }, runtime);
         }
         return latest ?? reference;
     }

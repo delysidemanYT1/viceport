@@ -46,6 +46,7 @@ internal sealed class LibraryService : IAsyncDisposable
     private readonly StateStore db;
     private readonly PortManager ports;
     private readonly LiveCatalogFeed feed;
+    private readonly ForkDiscovery forks;
     private readonly PublishedCatalog published;
     private readonly VicePortUpdate appUpdate;
     private readonly string? lastAppUpdate;
@@ -76,6 +77,7 @@ internal sealed class LibraryService : IAsyncDisposable
         published = new(db, online, rootOverride is null || online ? null : Path.Combine(root, "catalog.published.test.json"));
         catalog = published.WithCache(Catalog.Load(catalogDirectory, root));
         feed = new(db);
+        forks = new(db);
         ports = new(db, root, db.Get<string>("library") ?? PortManager.DefaultLibrary);
         foreach (var port in catalog.Ports) ports.Detect(port);
         pending = db.Get<TransferJob>("pending");
@@ -101,10 +103,10 @@ internal sealed class LibraryService : IAsyncDisposable
         {
             case "catalog":
                 var currentCatalog = catalog;
-                return new { version = feed.Revision(currentCatalog.Version), ports = feed.Merge(currentCatalog.Ports),
+                return new { version = CatalogRevision(currentCatalog), ports = CatalogPorts(currentCatalog),
                     benchmarks = currentCatalog.Benchmarks.Concat(db.Get<Benchmark[]>("benchmarks") ?? []) };
             case "sync-feed":
-                _ = feed.RefreshAsync(lifetime.Token);
+                if (online) _ = RefreshFeedsAsync(lifetime.Token, force: true);
                 break;
             case "snapshot":
                 return Snapshot();
@@ -248,13 +250,14 @@ internal sealed class LibraryService : IAsyncDisposable
         var destination = Destination();
         return new
         {
-            version = feed.Revision(currentCatalog.Version),
+            version = CatalogRevision(currentCatalog),
             appUpdate = appUpdate.Status,
             lastAppUpdate,
             catalogVersion = currentCatalog.Version,
             publishedCatalog = published.Status,
             scanningVersions = scanTask is { IsCompleted: false },
             feed = feed.Status(),
+            forkDiscovery = forks.Status(),
             build = current,
             checking = initialImport is { IsCompleted: false },
             notice,
@@ -478,11 +481,18 @@ internal sealed class LibraryService : IAsyncDisposable
         using var timer = new PeriodicTimer(TimeSpan.FromMinutes(LiveCatalogFeed.IntervalMinutes));
         try
         {
-            do { await feed.RefreshAsync(token); }
+            do { await RefreshFeedsAsync(token); }
             while (await timer.WaitForNextTickAsync(token));
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
     }
+
+    private Task RefreshFeedsAsync(CancellationToken token, bool force = false) =>
+        Task.WhenAll(feed.RefreshAsync(token), forks.RefreshAsync(token, force));
+
+    private string CatalogRevision(Catalog source) => feed.Revision(source.Version) + ":" + forks.Revision;
+
+    private PortSpec[] CatalogPorts(Catalog source) => forks.Merge(feed.Merge(source.Ports));
 
     private bool SaveSyncEnabled => db.Get<bool?>("syncSaves") ?? true;
 
@@ -529,7 +539,7 @@ internal sealed class LibraryService : IAsyncDisposable
     private void ImportMeasures(string path)
     {
         var incoming = JsonSerializer.Deserialize<Benchmark[]>(File.ReadAllText(path), Catalog.Json) ?? [];
-        var visiblePorts = feed.Merge(catalog.Ports).Select(port => port.Id).ToHashSet(StringComparer.Ordinal);
+        var visiblePorts = CatalogPorts(catalog).Select(port => port.Id).ToHashSet(StringComparer.Ordinal);
         if (incoming.Length == 0 || incoming.Any(b => b is null || !visiblePorts.Contains(b.Port)
             || new[] { b.Version, b.Reference, b.Gpu, b.Cpu, b.Scene, b.Resolution }.Any(string.IsNullOrWhiteSpace)
             || b.Origin is not ("Test local" or "Rapport externe")

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2026.11.29.2",
+  "version": "2026.12.2.1",
   "xbox": {
     "id": "1.0.2.1",
     "defaultPath": "C:\\Game\\GTA_VI\\GTA6.Xbox.v1.0.2.1",
@@ -756,6 +756,46 @@
       "platform": "Xbox Series → Windows",
       "releaseRepo": "voidopcode/vilocity",
       "followPackageAsset": "vilocity-native-{tag}-windows-x64.zip"
+    },
+    {
+      "id": "victory-sandbar",
+      "name": "VIctory-SandBar",
+      "author": "SandBar-developer",
+      "repository": "https://github.com/SandBar-developer/VIctory-SandBar",
+      "releaseRepo": "SandBar-developer/VIctory-SandBar",
+      "adapter": "runtime",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": ["RTX 3080 10 Go"],
+      "prerequisites": "GPU NVIDIA RTX, CPU AVX2, 32 Go de RAM et SSD. Le mode mémoire ReBAR demande Windows 11 24H2 ou plus récent, une RTX 30 ou plus récente et ReBAR activé.",
+      "options": ["Profils Series S / Series X et réglages DLSS dans le menu F1 du port", "Panneau de statistiques F3"],
+      "knownIssues": [
+        "Des visages gris et des reflets étalés sont signalés par le développeur.",
+        "Le cache shaders est régénéré au premier lancement de la 0.3.0."
+      ],
+      "packages": [
+        {
+          "version": "v0.3.0",
+          "revision": 1796194282,
+          "runtime": {
+            "path": "victory.exe",
+            "args": ["play", "{exe}"],
+            "environment": { "VICTORY_HOME": "{profile}" }
+          },
+          "package": {
+            "uri": "https://github.com/SandBar-developer/VIctory-SandBar/releases/download/v0.3.0/VIctory-SandBar-0.3.0-e8d65e5a.zip",
+            "format": "zip",
+            "bytes": 7623157,
+            "sha256": "e10142e7df945476e5b2d5ee1f1a635bd4941b09547d8a28fb3003a2e39c93b0"
+          }
+        }
+      ],
+      "description": "Fork Windows Direct3D 12 qui utilise Resizable BAR pour réduire les copies entre la RAM et la carte graphique. Mesures du développeur sur RTX 3080.",
+      "milestone": "En jeu (rapport externe)",
+      "vendors": ["NVIDIA"],
+      "platform": "Xbox Series → Windows",
+      "followPackageAsset": "VIctory-SandBar-{version}-{sha8}.zip"
     },
     {
       "id": "victory-nvidia",
@@ -1944,6 +1984,20 @@
     }
   ],
   "benchmarks": [
+    {
+      "port": "victory-sandbar",
+      "version": "v0.3.0",
+      "origin": "Rapport du développeur",
+      "reference": "https://github.com/SandBar-developer/VIctory-SandBar/releases/tag/v0.3.0",
+      "gpu": "RTX 3080 10 Go",
+      "cpu": "Ryzen 9 7900X3D",
+      "ram": null,
+      "scene": "En jeu, immobile. Emplacement non renseigné.",
+      "resolution": "1280 × 720 · Series S · DLSS désactivé",
+      "date": "2026-12-02",
+      "fps": 28.9,
+      "notes": "Resizable BAR activé. Minimum de FPS et résultats AMD non renseignés pour ce relevé."
+    },
     {
       "port": "coldfox",
       "version": "f4b48ad",
