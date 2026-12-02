@@ -78,6 +78,8 @@
 - [x] Repérer les forks publics récents de VIctory sur GitHub, les mettre en cache et éviter les doublons avec le catalogue existant.
 - [x] Afficher la provenance et le statut des forks repérés et laisser les résultats de performance inconnus.
 - [x] Installer VIctory-SandBar dans le profil VicePort local et passer les tests Windows de reprise et de retour de version.
-- [ ] Vérifier la première recherche GitHub avec le paquet Windows et la visibilité hors ligne.
-- [ ] Vérifier le lancement de VIctory-SandBar avec le build local.
-- [ ] Publier la mise à jour de VicePort et vérifier les empreintes des fichiers publics.
+- [x] Vérifier la recherche GitHub avec le paquet Windows et la visibilité hors ligne après redémarrage.
+- [x] Vérifier que VicePort démarre le processus VIctory-SandBar avec le build Xbox local.
+- [x] Publier la mise à jour de VicePort, vérifier les empreintes des fichiers publics et installer la 0.6.9 sur le PC.
+
+[VicePort 0.6.9](https://github.com/delysidemanYT1/viceport/releases/tag/v0.6.9)
