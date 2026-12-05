@@ -88,4 +88,4 @@
 
 - [x] Identifier la dernière version stable et faire correspondre l’empreinte du miroir à la publication de TrustNo1.
 - [x] Ajouter Darner au catalogue avec un profil distinct et le suivi de ses publications.
-- [ ] Vérifier son installation depuis le service Windows et sa disponibilité via le catalogue public.
+- [x] Vérifier son installation et son SHA-256 depuis le service Windows en profil isolé, puis vérifier sa disponibilité via le catalogue public.
