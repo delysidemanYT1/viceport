@@ -83,3 +83,9 @@
 - [x] Publier la mise à jour de VicePort, vérifier les empreintes des fichiers publics et installer la 0.6.9 sur le PC.
 
 [VicePort 0.6.9](https://github.com/delysidemanYT1/viceport/releases/tag/v0.6.9)
+
+## Darner
+
+- [x] Identifier la dernière version stable et faire correspondre l’empreinte du miroir à la publication de TrustNo1.
+- [x] Ajouter Darner au catalogue avec un profil distinct et le suivi de ses publications.
+- [ ] Vérifier son installation depuis le service Windows et sa disponibilité via le catalogue public.

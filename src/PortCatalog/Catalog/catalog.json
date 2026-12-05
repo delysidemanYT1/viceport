@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2026.12.2.1",
+  "version": "2026.12.5.1",
   "xbox": {
     "id": "1.0.2.1",
     "defaultPath": "C:\\Game\\GTA_VI\\GTA6.Xbox.v1.0.2.1",
@@ -796,6 +796,54 @@
       "vendors": ["NVIDIA"],
       "platform": "Xbox Series → Windows",
       "followPackageAsset": "VIctory-SandBar-{version}-{sha8}.zip"
+    },
+    {
+      "id": "darner",
+      "name": "Darner",
+      "author": "TrustNo1",
+      "repository": "https://git.gtahub.st/TrustNo1/Darner",
+      "releaseRepo": "tyr0nsur/Darner",
+      "adapter": "runtime",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": ["Radeon RX 7900 XTX", "Intel Arc A770"],
+      "prerequisites": "Windows x64, GPU Direct3D 12 et build Xbox compatible. Le DLSS et la génération d’images dépendent du GPU et des composants installés.",
+      "options": [
+        "Menu F1 avec profils Series S et Series X, DLSS et FSR selon le GPU",
+        "Formats d’image multiples en Series X 1440p",
+        "Retour haptique et gâchettes adaptatives DualSense"
+      ],
+      "knownIssues": [
+        "Le cache shaders est régénéré au premier lancement de cette version. Des saccades sont possibles pendant la compilation."
+      ],
+      "packages": [
+        {
+          "version": "v2026.12.04.01",
+          "revision": 1796445621,
+          "runtime": {
+            "path": "darner.exe",
+            "args": ["play", "{exe}"],
+            "environment": {
+              "DARNER_HOME": "{profile}",
+              "DARNER_GAME_DIR": "{build}",
+              "DARNER_DATA_DIR": "{data}",
+              "DARNER_CACHE_DIR": "{cache}"
+            }
+          },
+          "package": {
+            "uri": "https://github.com/tyr0nsur/Darner/releases/download/v2026.12.04.01/darner.exe",
+            "format": "file",
+            "bytes": 21650432,
+            "sha256": "21882f3e20f6462fb3d7ebfad295f9defde65593789289eb0adaaf88ff026669"
+          }
+        }
+      ],
+      "description": "Suite de VIctory-NVIDIA maintenue par TrustNo1. Cette version apporte des corrections de ray tracing, de textures et de cache shaders. Le binaire est fourni par le miroir GitHub du projet et contrôlé avec l’empreinte publiée par TrustNo1.",
+      "milestone": "Jouabilité rapportée",
+      "vendors": ["NVIDIA", "AMD", "Intel"],
+      "platform": "Xbox Series → Windows",
+      "followPackageAsset": "darner.exe"
     },
     {
       "id": "victory-nvidia",
