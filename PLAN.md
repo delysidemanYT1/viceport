@@ -94,4 +94,6 @@
 
 - [x] Identifier GIMZZY et ajouter sa fiche de suivi. L’installation reste en attente d’un paquet autonome de provenance vérifiable.
 - [x] Retirer les commandes de démonstration de l’interface et ouvrir le sélecteur de dossier si aucune source de build n’est configurée.
-- [ ] Vérifier le paquet Windows et publier la mise à jour.
+- [x] Vérifier le paquet Windows, publier la mise à jour, comparer les empreintes GitHub et confirmer la présence de GIMZZY dans l’installation locale.
+
+[VicePort 0.6.10](https://github.com/delysidemanYT1/viceport/releases/tag/v0.6.10)
