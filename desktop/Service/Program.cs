@@ -286,6 +286,7 @@ internal sealed class LibraryService : IAsyncDisposable
             {
                 torrent = db.Get<string>("torrentPath") ?? (spec is null ? null : TorrentPath()),
                 destination, exe = ExecutableSource(),
+                executableSourceConfigured = catalog.Xbox.Binary is not null || File.Exists(ExecutableSource()),
                 engine = db.Get<string>("aria2") ?? TorrentEngine.BundledLocation,
                 torrentBytes = spec?.Bytes,
                 buildSourceConfigured = spec is not null || catalog.Xbox.Data is not null,
@@ -332,7 +333,8 @@ internal sealed class LibraryService : IAsyncDisposable
                 throw new IOException($"Espace insuffisant sur {Path.GetPathRoot(destination)}. {free / 1e9:0.0} Go libres, {need / 1e9:0.0} Go requis. Choisis un autre disque dans Réglages.");
             _ = Begin(new("torrent", Target: destination));
         }
-        else _ = Begin(new(catalog.Xbox.Data is null ? "demo" : "build"));
+        else if (catalog.Xbox.Data is not null) _ = Begin(new("build"));
+        else throw new IOException("Aucune source de téléchargement configurée. Sélectionne le dossier de ton build Xbox dans le catalogue.");
     }
 
     private TransferJob? InstallJob(PortSpec port)

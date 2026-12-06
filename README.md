@@ -12,7 +12,7 @@ VicePort is an independent Windows launcher and manager for GTA VI community por
 
 1. Download and run **VicePort-…-Setup-x64.exe** from **Releases**.
 2. After installation, launch **VicePort** from the Windows Start menu. Windows lists it under **Installed apps**.
-3. Import your own compatible Xbox game folder to use a port. Select **Télécharger la démo** to try a resumable download with sample data.
+3. Select **Importer le build** and choose your own compatible Xbox game folder. **Installer le build** appears when a download source is configured.
 
 VicePort installs for the current Windows user, with an optional desktop shortcut. The portable ZIP is also available. Both packages target Windows 10 and 11 x64 with the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download-section) and include the .NET runtime used by the local service. Releases include SHA-256 checksums. The executables are unsigned.
 

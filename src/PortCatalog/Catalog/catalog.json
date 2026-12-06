@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2026.12.5.1",
+  "version": "2026.12.6.1",
   "xbox": {
     "id": "1.0.2.1",
     "defaultPath": "C:\\Game\\GTA_VI\\GTA6.Xbox.v1.0.2.1",
@@ -796,6 +796,26 @@
       "vendors": ["NVIDIA"],
       "platform": "Xbox Series → Windows",
       "followPackageAsset": "VIctory-SandBar-{version}-{sha8}.zip"
+    },
+    {
+      "id": "gimzzy",
+      "name": "GIMZZY",
+      "author": "Projet communautaire",
+      "repository": "",
+      "adapter": "tracked",
+      "localVersion": "",
+      "localFolder": "",
+      "libraryMarker": "",
+      "gpus": ["RTX 5060 Ti 16 Go (rapport externe)"],
+      "prerequisites": "Configuration minimale à confirmer.",
+      "options": ["Ray tracing et DLSS observés dans un essai externe"],
+      "knownIssues": [],
+      "packages": [],
+      "description": "Fork de CNF pour Windows. Des essais externes montrent du jeu sur NVIDIA, mais la révision testée et le parcours d’installation restent à confirmer.",
+      "milestone": "En jeu (rapport externe)",
+      "vendors": ["NVIDIA"],
+      "platform": "Xbox Series → Windows",
+      "installNote": "Aucun paquet autonome de provenance vérifiée pour le moment. Installation en un clic en attente."
     },
     {
       "id": "darner",

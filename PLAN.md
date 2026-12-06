@@ -89,3 +89,9 @@
 - [x] Identifier la dernière version stable et faire correspondre l’empreinte du miroir à la publication de TrustNo1.
 - [x] Ajouter Darner au catalogue avec un profil distinct et le suivi de ses publications.
 - [x] Vérifier son installation et son SHA-256 depuis le service Windows en profil isolé, puis vérifier sa disponibilité via le catalogue public.
+
+## GIMZZY et import du build
+
+- [x] Identifier GIMZZY et ajouter sa fiche de suivi. L’installation reste en attente d’un paquet autonome de provenance vérifiable.
+- [x] Retirer les commandes de démonstration de l’interface et ouvrir le sélecteur de dossier si aucune source de build n’est configurée.
+- [ ] Vérifier le paquet Windows et publier la mise à jour.

@@ -78,7 +78,12 @@ try {
         throw 'Le paquet public contient une source de jeu ou une installation préconfigurée.'
     }
 
-    $null = Invoke-Service 'acquire'
+    $noSource = $null
+    try { $null = Invoke-Service 'acquire' } catch { $noSource = $_.Exception.Message }
+    if ($noSource -notlike '*Aucune source de téléchargement*' -or (Invoke-Service 'snapshot').transfer) {
+        throw 'Sans source, le build ne doit démarrer aucun transfert.'
+    }
+    $null = Invoke-Service 'demo'
     $null = Wait-ForSnapshot { param($s) $s.transfer.progress.received -gt 0 }
     $null = Invoke-Service 'pause'
     $paused = Wait-ForSnapshot { param($s) $s.transfer -and -not $s.transfer.active }

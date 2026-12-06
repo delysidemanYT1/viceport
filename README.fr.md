@@ -12,7 +12,7 @@ Gestionnaire Windows indépendant pour les ports communautaires de GTA VI. Il re
 
 1. Télécharge et lance **VicePort-…-Setup-x64.exe** depuis les versions GitHub.
 2. Une fois installé, ouvre **VicePort** depuis le menu **Démarrer**. Windows liste le programme dans **Applications installées**.
-3. Pour utiliser un port, importe dans l’application ton propre dossier Xbox compatible. **Télécharger la démo** teste le transfert avec des données synthétiques.
+3. Choisis **Importer le build** et sélectionne ton propre dossier Xbox compatible. **Installer le build** apparaît quand une source de téléchargement est configurée.
 
 VicePort s’installe pour l’utilisateur Windows actuel, avec un raccourci Bureau facultatif. Le ZIP portable reste disponible. Les deux paquets visent Windows 10/11 x64 avec [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download-section) et incluent le runtime .NET du service. Ils sont accompagnés de leur SHA-256. Les exécutables sont distribués sans signature de code.
 

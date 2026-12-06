@@ -321,7 +321,10 @@ function measureHtml(b) {
 }
 
 function renderBuild() {
-  $("acquire-label").textContent = state?.settings?.buildSourceConfigured ? "Télécharger le build" : "Télécharger la démo";
+  const canDownload = state?.settings?.buildSourceConfigured === true;
+  $("acquire-label").textContent = canDownload ? "Installer le build" : "Importer le build";
+  document.querySelector('[data-act="choose-build"]').hidden = !canDownload;
+  document.querySelector('[data-act="choose-exe"]').hidden = state?.settings?.executableSourceConfigured !== true;
   const check = state?.build?.check;
   $("build-title").textContent = check?.ready ? "Build Xbox vérifié" : check?.status ?? "Build Xbox";
   const target = $("build-meta");
@@ -386,8 +389,7 @@ function renderSettings() {
     '<p class="path">Destination · ' + esc(s?.destination ?? "—") + (s?.free == null ? "" : " · " + disk(s.free) + " libres") + '</p>' +
     action("Changer le dossier de téléchargement", "setting-torrentDestination") +
     '<p class="path">Exécutable · ' + esc(s?.exe ?? "À sélectionner") + '</p>' + action("Choisir l’exécutable source", "setting-torrentExecutable") +
-    '<p class="path">Moteur BitTorrent · ' + esc(s?.engine ?? "—") + '</p>' + action("Choisir aria2c.exe", "setting-aria2") +
-    action("Tester un transfert", "demo", "", state?.transfer ? " disabled" : "") + '</section>' +
+    '<p class="path">Moteur BitTorrent · ' + esc(s?.engine ?? "—") + '</p>' + action("Choisir aria2c.exe", "setting-aria2") + '</section>' +
     '<section class="section"><h2>Mesures et journaux</h2>' + action("Importer des mesures JSON", "import-measures") +
     action("Ouvrir le modèle de mesures", "open-template") + action("Ouvrir l’état et les journaux", "open-root") + '</section>';
 }
@@ -510,11 +512,18 @@ async function act(name, button) {
       $("toast").hidden = true;
       showPage("settings");
       return;
+    case "acquire":
+      if (state?.settings?.buildSourceConfigured) {
+        await dispatch("acquire");
+        return;
+      }
+      // With no download configured, the primary action imports an existing folder.
     case "choose-build":
     case "choose-exe": {
-      const folder = await pick(true, name === "choose-build" ? "Dossier du build Xbox" : "Dossier de destination de l’exécutable",
+      const importing = name !== "choose-exe";
+      const folder = await pick(true, importing ? "Dossier du build Xbox" : "Dossier de destination de l’exécutable",
         [], state?.build?.path);
-      if (folder) await dispatch(name === "choose-build" ? "build" : "exe", { folder });
+      if (folder) await dispatch(importing ? "build" : "exe", { folder });
       return;
     }
     case "import-port": {

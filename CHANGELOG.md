@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 0.6.10
+
+- Add a catalogue listing for GIMZZY.
+- Offer build import when no download source is configured and remove demo controls from the interface.
+
 ## 0.6.9
 
 - Add one-click installation and release tracking for VIctory-SandBar.
